@@ -1,0 +1,146 @@
+name: Desktop macOS release
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      APPLE_CERTIFICATE_P12:
+        required: false
+      APPLE_CERTIFICATE_PASSWORD:
+        required: false
+      APPLE_API_KEY_P8:
+        required: false
+      APPLE_API_KEY_ID:
+        required: false
+      APPLE_API_ISSUER_ID:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+
+concurrency:
+  group: desktop-macos-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: Signed macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    environment: desktop-production
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the accessibility addon
+        run: pnpm --filter @mimik/capture-native build
+
+      - name: Build the app
+        run: pnpm build:desktop
+
+      - name: Stage the notarization key
+        env:
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          printf '%s' "$APPLE_API_KEY_P8" | base64 --decode > "$RUNNER_TEMP/notarization.p8"
+          chmod 600 "$RUNNER_TEMP/notarization.p8"
+
+      - name: Package, sign and notarize
+        env:
+          ARCH: ${{ matrix.arch }}
+          CSC_LINK: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+          CSC_KEY_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY: ${{ runner.temp }}/notarization.p8
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: pnpm --filter @mimik/desktop exec electron-builder --mac --"$ARCH" --config electron-builder.signed.yml --publish never
+
+      - name: Notarize and staple the disk image
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          for image in apps/desktop/dist/*.dmg; do
+            xcrun notarytool submit "$image" \
+              --key "$RUNNER_TEMP/notarization.p8" \
+              --key-id "$APPLE_API_KEY_ID" \
+              --issuer "$APPLE_API_ISSUER_ID" \
+              --wait
+            xcrun stapler staple "$image"
+          done
+
+      - name: Discard the notarization key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/notarization.p8"
+
+      - name: Verify the signatures
+        env:
+          AUTHORITY: "Developer ID Application: Westpoint Software Solutions Limited (N742U286P2)"
+        run: |
+          set -euo pipefail
+          app=$(find apps/desktop/dist -maxdepth 2 -name 'Mimik.app' -print -quit)
+          if [ -z "$app" ]; then echo "No Mimik.app in apps/desktop/dist"; exit 1; fi
+
+          codesign --verify --deep --strict --verbose=2 "$app"
+
+          details=$(codesign -dvv "$app" 2>&1)
+          authority=$(grep -m1 '^Authority=' <<<"$details" | cut -d= -f2-)
+          if [ "$authority" != "$AUTHORITY" ]; then
+            echo "Signed by '$authority', expected '$AUTHORITY'"
+            exit 1
+          fi
+
+          checked=0
+          while IFS= read -r candidate; do
+            case "$(file -b "$candidate")" in
+              *Mach-O*) ;;
+              *) continue ;;
+            esac
+            case "$(codesign -dv "$candidate" 2>&1)" in
+              *flags=*runtime*) ;;
+              *) echo "$candidate is not signed with the hardened runtime"; exit 1 ;;
+            esac
+            checked=$((checked + 1))
+          done < <(find "$app" -type f)
+          echo "hardened runtime verified on $checked Mach-O files"
+          if [ "$checked" -lt 2 ]; then echo "too few Mach-O files checked"; exit 1; fi
+
+          spctl --assess --type execute --verbose=4 "$app"
+          xcrun stapler validate "$app"
+
+          for image in apps/desktop/dist/*.dmg; do
+            xcrun stapler validate "$image"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mimik-macos-${{ matrix.arch }}-signed
+          path: |
+            apps/desktop/dist/*.dmg
+            apps/desktop/dist/*.dmg.blockmap
+            apps/desktop/dist/*.zip
+            apps/desktop/dist/*.zip.blockmap
+            apps/desktop/dist/latest-mac.yml
+          if-no-files-found: error

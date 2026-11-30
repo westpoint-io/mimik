@@ -48,6 +48,18 @@ jobs:
       AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
 
+  desktop-macos:
+    needs: release-pr
+    if: needs.release-pr.outputs.desktop == 'true'
+    uses: $/.github/workflows/desktop-macos-release.yml
+    secrets:
+      APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
   desktop-linux:
     needs: release-pr
     if: needs.release-pr.outputs.desktop == 'true'
@@ -55,7 +67,7 @@ jobs:
 
   desktop:
     name: Desktop installers
-    needs: [release-pr, desktop-windows, desktop-linux]
+    needs: [release-pr, desktop-windows, desktop-macos, desktop-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -70,6 +82,46 @@ jobs:
           name: mimik-linux
           path: dist
 
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mimik-macos-arm64-signed
+          path: mac/arm64
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mimik-macos-x64-signed
+          path: mac/x64
+
+      - name: Merge the macOS update feed
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || sudo apt-get install -y python3-yaml
+          find mac -type f ! -name latest-mac.yml -exec cp {} dist/ \;
+          python3 - mac/arm64/latest-mac.yml mac/x64/latest-mac.yml dist/latest-mac.yml <<'PY'
+          import sys, yaml
+
+          arm, intel, out = sys.argv[1], sys.argv[2], sys.argv[3]
+          with open(arm) as handle:
+              a = yaml.safe_load(handle)
+          with open(intel) as handle:
+              b = yaml.safe_load(handle)
+
+          if a["version"] != b["version"]:
+              sys.exit(f"version mismatch: {a['version']} and {b['version']}")
+
+          merged = dict(a)
+          merged["files"] = a["files"] + b["files"]
+          merged["releaseDate"] = max(a["releaseDate"], b["releaseDate"])
+
+          zips = [f["url"] for f in merged["files"] if f["url"].endswith(".zip")]
+          if not any("arm64" in name for name in zips):
+              sys.exit("latest-mac.yml has no arm64 zip")
+          if not any("arm64" not in name for name in zips):
+              sys.exit("latest-mac.yml has no x64 zip")
+
+          with open(out, "w") as handle:
+              yaml.safe_dump(merged, handle, default_flow_style=False, sort_keys=False)
+          PY
+
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-pr.outputs.desktop-tag }}
@@ -77,6 +129,10 @@ jobs:
           gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY"
           {
             gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body -q .body
+            printf '\n\n### macOS\n\n'
+            printf 'Pick the arm64 disk image on Apple silicon and the x64 one on an Intel Mac. '
+            printf 'macOS 11 Big Sur or later. The app is signed and notarised, so it opens without a security warning, '
+            printf 'and it asks for Accessibility and Screen Recording the first time you record.\n'
             printf '\n\n### Linux (beta)\n\n'
             printf 'The AppImage, deb and rpm are a beta for x86_64. Recording needs an X11 session; on Wayland, pick an Xorg or X11 session at the login screen. '
             printf 'On Ubuntu 24.04 and later, install the deb: the AppImage cannot set up the sandbox there and closes at launch. '
