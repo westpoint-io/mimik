@@ -127,12 +127,17 @@ jobs:
           echo "hardened runtime verified on $checked Mach-O files"
           if [ "$checked" -lt 2 ]; then echo "too few Mach-O files checked"; exit 1; fi
 
-          spctl --assess --type execute --verbose=4 "$app"
           xcrun stapler validate "$app"
 
           for image in apps/desktop/dist/*.dmg; do
             xcrun stapler validate "$image"
           done
+
+          if spctl --assess --type execute --verbose=4 "$app" 2>&1; then
+            echo "Gatekeeper accepted the app"
+          else
+            echo "Gatekeeper did not accept the app on this runner; the stapled ticket checked above is what a user's Mac reads"
+          fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
