@@ -13,8 +13,8 @@ const RETRY_INTERVAL_MS = 1000;
 export class GuideMeController {
   private overlay: GuideMeOverlay | null = null;
   private storageListener: ((changes: Record<string, { newValue?: unknown }>) => void) | null = null;
-  private clickHandler: ((e: Event) => void) | null = null;
-  private clickEvent: 'click' | 'change' = 'click';
+  private actionHandler: ((e: Event) => void) | null = null;
+  private actionEvent: 'click' | 'change' | 'focusout' = 'click';
   private currentTarget: HTMLElement | null = null;
   private currentStepIndex = -1;
   private watchTimer: ReturnType<typeof setInterval> | null = null;
@@ -109,32 +109,29 @@ export class GuideMeController {
   private setupActionDetection(step: Step, target: HTMLElement) {
     this.currentTarget = target;
 
-    if (step.action === 'input' && !step.inputValue) {
-      this.clickHandler = () => this.advanceStep();
-      this.clickEvent = 'change';
-      target.addEventListener('change', this.clickHandler, { once: true });
-      return;
-    }
-
-    if (step.action === 'input' && step.inputValue) {
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
-        const proto =
-          target instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-        const nativeSetter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
-        if (nativeSetter) nativeSetter.call(target, step.inputValue);
-        else target.value = step.inputValue;
-      } else if (target.getAttribute('contenteditable') !== null) {
-        target.textContent = step.inputValue;
+    if (step.action === 'input') {
+      const host = target.closest('[contenteditable]');
+      if (host instanceof HTMLElement && host.getAttribute('contenteditable') !== 'false') {
+        const typedBefore = host.textContent ?? '';
+        this.currentTarget = host;
+        this.actionHandler = (event) => {
+          const next = (event as FocusEvent).relatedTarget;
+          if (next instanceof Node && host.contains(next)) return;
+          if ((host.textContent ?? '') !== typedBefore) this.advanceStep();
+        };
+        this.actionEvent = 'focusout';
+        host.addEventListener('focusout', this.actionHandler);
+        return;
       }
-      target.dispatchEvent(new Event('input', { bubbles: true }));
-      target.dispatchEvent(new Event('change', { bubbles: true }));
-      setTimeout(() => this.advanceStep(), 500);
+      this.actionHandler = () => this.advanceStep();
+      this.actionEvent = 'change';
+      target.addEventListener('change', this.actionHandler, { once: true });
       return;
     }
 
-    this.clickHandler = () => this.advanceStep();
-    this.clickEvent = 'click';
-    target.addEventListener('click', this.clickHandler, { once: true });
+    this.actionHandler = () => this.advanceStep();
+    this.actionEvent = 'click';
+    target.addEventListener('click', this.actionHandler, { once: true });
   }
 
   private advanceStep() {
@@ -144,10 +141,10 @@ export class GuideMeController {
   }
 
   private removeActionDetection() {
-    if (this.clickHandler && this.currentTarget) {
-      this.currentTarget.removeEventListener(this.clickEvent, this.clickHandler);
+    if (this.actionHandler && this.currentTarget) {
+      this.currentTarget.removeEventListener(this.actionEvent, this.actionHandler);
     }
-    this.clickHandler = null;
+    this.actionHandler = null;
     this.currentTarget = null;
   }
 
