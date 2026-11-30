@@ -81,7 +81,13 @@ Account Holder can reissue it.
 `release.yml` keeps a desktop release PR open against `main` beside the extension's. It works out
 the next version from the `feat` and `fix` commits since the last `desktop-v` tag, skipping commits
 that only touch `apps/extension`, and writes the changelog into `apps/desktop/CHANGELOG.md`.
-Merging that PR tags `desktop-v<version>` and opens a draft release. The signed Windows build waits
-for approval in the `desktop-production` environment, then attaches the installer, its blockmap and
-`latest.yml` and publishes the release as Latest, because the updater reads `latest.yml` from
-whichever release holds that flag. The config is in `.github/release-please/`.
+Merging that PR tags `desktop-v<version>` and opens a draft release. The signed Windows and macOS
+builds wait for approval in the `desktop-production` environment, then the installers, their
+blockmaps and the update feeds are attached and the release is published as Latest, because the
+updater reads those feeds from whichever release holds that flag. The config is in
+`.github/release-please/`.
+
+macOS builds on two runners, one per architecture, so each writes its own `latest-mac.yml` listing
+only its own files. The release job merges them into one feed, because the updater reads a single
+manifest per platform and picks a file by looking for `arm64` in its name. An Intel build must
+therefore never carry `arm64` in its filename.
