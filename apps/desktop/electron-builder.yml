@@ -53,6 +53,7 @@ mac:
   entitlementsInherit: resources/entitlements.mac.plist
   extendInfo:
     NSMicrophoneUsageDescription: Mimik listens while you narrate a recording, when you turn narration on.
+    LSMinimumSystemVersion: "11.0"
 win:
   target:
     - nsis

@@ -1,4 +1,7 @@
 extends: ./electron-builder.yml
+mac:
+  hardenedRuntime: true
+  notarize: true
 win:
   azureSignOptions:
     endpoint: https://eus.codesigning.azure.net/

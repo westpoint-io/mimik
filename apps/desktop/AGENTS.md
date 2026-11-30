@@ -70,8 +70,11 @@ real windows. Run them under `xvfb-run` on Linux. `check:pipeline` covers captur
 exporter and the `.mimik` round trip. CI runs them on Linux (`desktop.yml`), and on Windows and
 macOS (`desktop-windows.yml`, `desktop-macos.yml`) when desktop or shared code changes.
 
-Only `desktop-windows-release.yml` signs, through `electron-builder.signed.yml`. Every other build
-is unsigned, so the base config never gets signing options.
+Only `desktop-windows-release.yml` and `desktop-macos-release.yml` sign, through
+`electron-builder.signed.yml`. Every other build is unsigned, so the base config never gets signing
+options. macOS signing needs a Developer ID certificate and a notarization key, both held in the
+`desktop-production` environment; the certificate is issued for a year at a time and only the Apple
+Account Holder can reissue it.
 
 ## Releasing
 
