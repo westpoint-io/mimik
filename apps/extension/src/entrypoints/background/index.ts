@@ -341,7 +341,7 @@ export default defineBackground(() => {
 
   onMessage('captureStep', async ({ data, sender }) => {
     await waitUntilReady();
-    return handleCaptureStep(data, sender.tab?.id);
+    return handleCaptureStep(data, sender.tab?.id, sender.tab?.url);
   });
 
   onMessage('removeStep', async ({ data }) => {
