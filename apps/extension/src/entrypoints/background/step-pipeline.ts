@@ -70,12 +70,17 @@ const narration: StepNarration = {
   },
 };
 
-export async function handleCaptureStep(data: CaptureStepData, tabId?: number): Promise<CaptureStepResponse> {
+export async function handleCaptureStep(
+  data: CaptureStepData,
+  tabId?: number,
+  tabUrl?: string,
+): Promise<CaptureStepResponse> {
   const snap = getActor().getSnapshot();
   if (snap.value !== CaptureState.RECORDING) return { ignored: true };
 
   getActor().send({ type: 'USER_ACTION' });
 
+  const stepUrl = tabUrl || snap.context.currentUrl;
   const stepId = crypto.randomUUID();
   const shot = await takeScreenshot(stepId, data.elementMeta, tabId);
   const domContext = data.domContext;
@@ -87,7 +92,7 @@ export async function handleCaptureStep(data: CaptureStepData, tabId?: number): 
       action: data.action,
       elementMeta: data.elementMeta,
       screenshotId: shot.id,
-      place: { url: snap.context.currentUrl },
+      place: { url: stepUrl },
       describable: data.action !== 'input' && domContext !== undefined,
       describe: () => (domContext ? describeDomStep(stepId, domContext) : Promise.resolve()),
       narration: getVoiceUpdate().phase === 'recording' ? narration : null,
@@ -99,7 +104,7 @@ export async function handleCaptureStep(data: CaptureStepData, tabId?: number): 
       src: shot.src,
       source: 'heuristic',
       pending: written.pending,
-      url: snap.context.currentUrl ?? '',
+      url: stepUrl,
     });
   } finally {
     cardFeed.setBusy(false);

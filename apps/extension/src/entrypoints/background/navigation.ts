@@ -1,4 +1,5 @@
 import { logger } from '@mimik/core/logger';
+import { isRecordableUrl } from '@/capture/recordable-tabs';
 import { isLive } from '@/core/capture/is-live';
 import { getTab } from '@/lib/browser-api/get-tab';
 import { onHistoryStateUpdated } from '@/lib/browser-api/on-history-state-updated';
@@ -10,25 +11,30 @@ import { TabMessage } from '@/lib/tab-messages';
 import { getActor, waitUntilReady } from './actor';
 import { injectContentScript, isInjectableTab } from './tab-manager';
 
+async function inForegroundTab(tabId: number): Promise<boolean> {
+  const tab = await getTab(tabId).catch(() => undefined);
+  return tab?.active === true;
+}
+
 export function registerNavigationListeners() {
   onNavigationCompleted(async (details) => {
     if (details.frameId !== 0) return;
     await waitUntilReady();
     const state = getActor().getSnapshot();
-    if (isLive(state.value)) {
-      logger.debug('URL changed (navigation) →', details.url);
-      getActor().send({ type: 'URL_CHANGED', url: details.url });
-    }
+    if (!isLive(state.value)) return;
+    if (!(await inForegroundTab(details.tabId))) return;
+    logger.debug('URL changed (navigation) →', details.url);
+    getActor().send({ type: 'URL_CHANGED', url: details.url });
   });
 
   onHistoryStateUpdated(async (details) => {
     if (details.frameId !== 0) return;
     await waitUntilReady();
     const state = getActor().getSnapshot();
-    if (isLive(state.value)) {
-      logger.debug('URL changed (SPA pushState) →', details.url);
-      getActor().send({ type: 'URL_CHANGED', url: details.url });
-    }
+    if (!isLive(state.value)) return;
+    if (!(await inForegroundTab(details.tabId))) return;
+    logger.debug('URL changed (SPA pushState) →', details.url);
+    getActor().send({ type: 'URL_CHANGED', url: details.url });
   });
 
   onTabActivated(async (activeInfo) => {
@@ -37,14 +43,19 @@ export function registerNavigationListeners() {
     if (!isLive(state.value)) return;
     if (!state.context.currentGuideId) return;
 
+    const tab = await getTab(activeInfo.tabId).catch(() => undefined);
+    if (tab?.url && isRecordableUrl(tab.url)) {
+      logger.debug('URL changed (tab switch) →', tab.url);
+      getActor().send({ type: 'URL_CHANGED', url: tab.url });
+    }
+
     try {
       await sendMessageToTab(activeInfo.tabId, { type: TabMessage.PING });
       logger.debug('Tab switched → content script alive on tab', activeInfo.tabId);
     } catch {
       logger.debug('Tab switched → injecting content script on tab', activeInfo.tabId);
       try {
-        const tab = await getTab(activeInfo.tabId);
-        if (isInjectableTab(tab)) {
+        if (tab && isInjectableTab(tab)) {
           await injectContentScript(activeInfo.tabId);
         }
       } catch {}
