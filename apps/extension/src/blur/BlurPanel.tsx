@@ -1,6 +1,6 @@
 import { Button, Switch } from '@mimik/ui';
-import { EyeOff, MousePointer2, X } from 'lucide-react';
-import { type PointerEvent, useRef, useState } from 'react';
+import { Bookmark, EyeOff, MousePointer2, X } from 'lucide-react';
+import { type PointerEvent, useEffect, useRef, useState } from 'react';
 import { i18n } from '#imports';
 import { PRESET_LABELS, type PresetKey } from '@/core/blur/patterns';
 
@@ -9,8 +9,16 @@ const PRESET_KEYS: PresetKey[] = ['email', 'phone', 'ssn', 'creditCard', 'ipAddr
 export function BlurPanel({ initial }: { initial: Record<PresetKey, boolean> }) {
   const [presets, setPresets] = useState(initial);
   const [manual, setManual] = useState(PRESET_KEYS.some((key) => initial[key]));
+  const [saved, setSaved] = useState(false);
   const [place, setPlace] = useState({ left: 20, top: 20 });
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+  const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (savedTimer.current) clearTimeout(savedTimer.current);
+    };
+  }, []);
 
   const emit = (name: string, detail?: unknown) => document.dispatchEvent(new CustomEvent(name, { detail }));
   const apply = (next: Record<PresetKey, boolean>) => {
@@ -20,6 +28,12 @@ export function BlurPanel({ initial }: { initial: Record<PresetKey, boolean> }) 
   const toggleManual = (on: boolean) => {
     setManual(on);
     if (!on) apply(Object.fromEntries(PRESET_KEYS.map((key) => [key, false])) as Record<PresetKey, boolean>);
+  };
+  const saveRules = () => {
+    emit('mimik-blur:save-rules');
+    setSaved(true);
+    if (savedTimer.current) clearTimeout(savedTimer.current);
+    savedTimer.current = setTimeout(() => setSaved(false), 1500);
   };
   const grab = (event: PointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest('button')) return;
@@ -95,13 +109,23 @@ export function BlurPanel({ initial }: { initial: Record<PresetKey, boolean> }) 
           <MousePointer2 size={13} />
           {i18n.t('blurPanel.clickToBlur')}
         </Button>
-        <button
-          type="button"
-          onClick={() => emit('mimik-blur:reset')}
-          className="self-center py-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
-        >
-          {i18n.t('blurPanel.resetAll')}
-        </button>
+        <div className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={saveRules}
+            className="flex items-center gap-1 py-1 text-[11px] font-semibold text-primary transition-colors hover:opacity-80"
+          >
+            <Bookmark size={12} />
+            {saved ? i18n.t('settings.saved') : i18n.t('common.save')}
+          </button>
+          <button
+            type="button"
+            onClick={() => emit('mimik-blur:reset')}
+            className="py-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {i18n.t('blurPanel.resetAll')}
+          </button>
+        </div>
       </div>
 
       <div className="border-t border-lavender px-4 py-3">

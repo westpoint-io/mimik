@@ -9,7 +9,17 @@ import { BUNDLE_EXTENSION } from '@mimik/core/transfer/schema';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { exportProgress, MUX_PROGRESS_SHARE, VOICE_PROGRESS_SHARE } from '../lib/export-progress';
 
-export type ExportFormat = 'bundle' | 'docx' | 'gif' | 'html' | 'markdown' | 'pdf' | 'video';
+export type ExportFormat =
+  | 'bundle'
+  | 'cypress'
+  | 'docx'
+  | 'gif'
+  | 'html'
+  | 'interactiveHtml'
+  | 'markdown'
+  | 'pdf'
+  | 'playwright'
+  | 'video';
 
 export interface GuideExport {
   html: string;
@@ -66,6 +76,18 @@ export function useGuideExport({ active, guide, steps, screenshots, options, voi
       if (format === 'html') {
         const built = await exportGuideAsHTML(guide, steps, screenshots, options);
         downloadText(built, safeFilename(guide.title, 'html'), 'text/html');
+      } else if (format === 'interactiveHtml') {
+        const { exportGuideAsInteractiveHTML } = await import('@mimik/core/export/interactive-html-export');
+        const built = await exportGuideAsInteractiveHTML(guide, steps, screenshots);
+        downloadText(built, safeFilename(guide.title, 'interactive.html'), 'text/html');
+      } else if (format === 'playwright') {
+        const { exportGuideAsPlaywright } = await import('@mimik/core/export/playwright-export');
+        const spec = exportGuideAsPlaywright(guide, steps);
+        downloadText(spec, safeFilename(guide.title, 'spec.ts'), 'text/typescript');
+      } else if (format === 'cypress') {
+        const { exportGuideAsCypress } = await import('@mimik/core/export/cypress-export');
+        const spec = exportGuideAsCypress(guide, steps);
+        downloadText(spec, safeFilename(guide.title, 'cy.ts'), 'text/typescript');
       } else if (format === 'pdf') {
         downloadBlob(await exportGuideAsPDF(guide, steps, screenshots, options), safeFilename(guide.title, 'pdf'));
       } else if (format === 'docx') {

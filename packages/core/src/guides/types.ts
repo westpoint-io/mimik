@@ -1,3 +1,4 @@
+import type { BlurRule } from '@/core/blur/rules';
 import type { CustomPrompts } from '@/core/capture/ai/custom-prompts';
 import type { AIApiKeys, AiChoice, ApiKeys, ServerHeader } from '@/core/capture/ai/keys';
 import type { AIProtocol } from '@/core/capture/ai/models';
@@ -98,6 +99,7 @@ export interface Settings {
   voiceoverVoiceId: string;
   voiceoverModelId: string;
   blurPresets: Record<string, boolean>;
+  blurRules?: BlurRule[];
   targetColor: string;
   brandColor: string;
   brandLogo: BrandLogo | null;

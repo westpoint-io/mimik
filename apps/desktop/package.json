@@ -27,6 +27,7 @@
     "node-screenshots": "^0.2.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0",
     "uiohook-napi": "^1.5.5",
     "xstate": "^5.33.4"
   },
@@ -36,6 +37,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^6.3.0",
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8",
