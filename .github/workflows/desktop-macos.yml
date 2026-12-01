@@ -65,6 +65,15 @@ jobs:
           pnpm build:desktop
           pnpm --filter @mimik/desktop exec electron-builder --mac dmg --"$ARCH" --publish never
 
+      - name: Check the bundle carries no foreign binaries
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          app=$(find apps/desktop/dist -maxdepth 2 -name 'Mimik.app' -print -quit)
+          if [ -z "$app" ]; then echo "No Mimik.app in apps/desktop/dist"; exit 1; fi
+          node apps/desktop/scripts/foreign-binaries.cjs "$app" darwin "$ARCH"
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mimik-macos-${{ matrix.arch }}

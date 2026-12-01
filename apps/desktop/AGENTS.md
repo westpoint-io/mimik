@@ -86,6 +86,10 @@ options. macOS signing needs a Developer ID certificate and a notarization key, 
 `desktop-production` environment; the certificate is issued for a year at a time and only the Apple
 Account Holder can reissue it.
 
+The macOS release gates on `spctl --assess`, not only on the signature. Signing, notarisation and
+stapling can all pass on a bundle macOS still refuses, so a green `codesign` and a stapled ticket
+prove nothing on their own. Keep that assessment a hard failure.
+
 ## Releasing
 
 `release.yml` keeps a desktop release PR open against `main` beside the extension's. It works out
