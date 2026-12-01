@@ -18,7 +18,21 @@ function classify(file) {
     if (readSync(fd, head, 0, 64, 0) < 20) return null;
     const magic = head.readUInt32BE(0);
 
-    if (magic === 0xcafebabe || magic === 0xbebafeca) return { format: 'macho', arch: 'universal' };
+    if (magic === 0xcafebabe || magic === 0xcafebabf) {
+      const entry = magic === 0xcafebabf ? 32 : 20;
+      const count = head.readUInt32BE(4);
+      if (count === 0 || count > 32) return { format: 'macho', arch: 'universal', slices: null };
+      const table = Buffer.alloc(count * entry);
+      if (readSync(fd, table, 0, table.length, 8) < table.length) {
+        return { format: 'macho', arch: 'universal', slices: null };
+      }
+      const slices = [];
+      for (let i = 0; i < count; i += 1) {
+        slices.push(MACHO_ARCH[table.readUInt32BE(i * entry)] ?? 'unknown');
+      }
+      return { format: 'macho', arch: 'universal', slices };
+    }
+    if (magic === 0xbebafeca) return { format: 'macho', arch: 'universal', slices: null };
     if (magic === 0xcffaedfe || magic === 0xcefaedfe) {
       return { format: 'macho', arch: MACHO_ARCH[head.readUInt32LE(4)] ?? 'unknown' };
     }
@@ -31,7 +45,7 @@ function classify(file) {
     if (head.readUInt16BE(0) === 0x4d5a) {
       const peOffset = head.readUInt32LE(0x3c);
       const coff = Buffer.alloc(6);
-      if (readSync(fd, coff, 0, 6, peOffset) < 6) return { format: 'pe', arch: 'unknown' };
+      if (readSync(fd, coff, 0, 6, peOffset) < 6) return null;
       if (coff.readUInt32BE(0) !== 0x50450000) return null;
       return { format: 'pe', arch: PE_ARCH[coff.readUInt16LE(4)] ?? 'unknown' };
     }
@@ -64,7 +78,10 @@ function findForeignBinaries(root, platform, arch) {
   for (const file of walk(root, [])) {
     const info = classify(file);
     if (!info) continue;
-    if (info.format === wanted && (info.arch === arch || info.arch === 'universal')) continue;
+    const fits =
+      info.arch === arch ||
+      (info.arch === 'universal' && (info.slices === null || info.slices.includes(arch)));
+    if (info.format === wanted && fits) continue;
     foreign.push({ file, relative: relative(root, file), ...info });
   }
   return foreign;

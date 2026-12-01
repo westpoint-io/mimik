@@ -76,6 +76,15 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: pnpm --filter @mimik/desktop exec electron-builder --mac --"$ARCH" --config electron-builder.signed.yml --publish never
 
+      - name: Check the bundle carries no foreign binaries
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          app=$(find apps/desktop/dist -maxdepth 2 -name 'Mimik.app' -print -quit)
+          if [ -z "$app" ]; then echo "No Mimik.app in apps/desktop/dist"; exit 1; fi
+          node apps/desktop/scripts/foreign-binaries.cjs "$app" darwin "$ARCH"
+
       - name: Notarize and staple the disk image
         env:
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
@@ -133,8 +142,6 @@ jobs:
           for image in apps/desktop/dist/*.dmg; do
             xcrun stapler validate "$image"
           done
-
-          node apps/desktop/scripts/foreign-binaries.cjs "$app" darwin "$ARCH"
 
           assessment=$(spctl --assess --type execute --verbose=4 "$app" 2>&1) || {
             echo "$assessment"
