@@ -19,8 +19,18 @@ exactly as the extension does. The preload exposes `window.mimik` with context i
   `.node`, which cannot be loaded from inside an asar. Build the addon before packaging or the
   hook fails. Without all three the app installs with no addon and every element lookup on Linux
   returns null.
-- A packed app has its Electron fuses flipped (`scripts/flip-fuses.cjs`): no run-as-node, no
-  `NODE_OPTIONS` and no `--inspect`. Pack with `MIMIK_INSPECTABLE=1` to keep the inspector.
+- `afterPack` is `scripts/after-pack.cjs`, which prunes foreign binaries and then flips the Electron
+  fuses (`scripts/flip-fuses.cjs`): no run-as-node, no `NODE_OPTIONS` and no `--inspect`. Pack with
+  `MIMIK_INSPECTABLE=1` to keep the inspector.
+- Several dependencies ship prebuilt binaries for every platform at once (`uiohook-napi` carries
+  seven, `get-windows` carries both Mac architectures), and `asarUnpack` lifts them all out of the
+  asar where Gatekeeper can see them. macOS walks every code item in a bundle and rejects the whole
+  app when it meets one it cannot evaluate, so a Windows DLL or an arm64 binary inside an Intel
+  build makes a correctly signed, notarised app refuse to open with "Apple could not verify Mimik is
+  free of malware". `scripts/foreign-binaries.cjs` classifies by Mach-O, PE and ELF magic rather
+  than by path, because upstream directory names lie: `uiohook-napi/prebuilds/linux-arm64` holds an
+  x86-64 binary. Run it directly to check a packed app, which is what the macOS release does before
+  it asks Gatekeeper.
 - `out/main` stays flat (`chunkFileNames` is pinned), because main resolves `../renderer` and
   `../preload` from `__dirname`.
 - Every AI and provider request goes through main (`mimik:ai:fetch`). A renderer `fetch` to a
@@ -75,6 +85,10 @@ Only `desktop-windows-release.yml` and `desktop-macos-release.yml` sign, through
 options. macOS signing needs a Developer ID certificate and a notarization key, both held in the
 `desktop-production` environment; the certificate is issued for a year at a time and only the Apple
 Account Holder can reissue it.
+
+The macOS release gates on `spctl --assess`, not only on the signature. Signing, notarisation and
+stapling can all pass on a bundle macOS still refuses, so a green `codesign` and a stapled ticket
+prove nothing on their own. Keep that assessment a hard failure.
 
 ## Releasing
 

@@ -7,7 +7,7 @@ extraMetadata:
   homepage: https://github.com/westpoint-io/mimik
 npmRebuild: false
 beforePack: scripts/stage-addon.cjs
-afterPack: scripts/flip-fuses.cjs
+afterPack: scripts/after-pack.cjs
 directories:
   output: dist
   buildResources: resources
