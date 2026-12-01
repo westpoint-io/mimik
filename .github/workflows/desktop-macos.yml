@@ -74,6 +74,13 @@ jobs:
           if [ -z "$app" ]; then echo "No Mimik.app in apps/desktop/dist"; exit 1; fi
           node apps/desktop/scripts/foreign-binaries.cjs "$app" darwin "$ARCH"
 
+          loose=$(/bin/ls "$app/Contents" | grep -vxE '_CodeSignature|CodeResources|Frameworks|Info\.plist|MacOS|PkgInfo|Resources|Library|XPCServices|PlugIns|Helpers|version\.plist|embedded\.provisionprofile' || true)
+          if [ -n "$loose" ]; then
+            echo "Unexpected entries directly in Contents/, which Gatekeeper evaluates as code:"
+            echo "$loose"
+            exit 1
+          fi
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mimik-macos-${{ matrix.arch }}

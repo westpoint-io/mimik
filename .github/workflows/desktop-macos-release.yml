@@ -85,6 +85,13 @@ jobs:
           if [ -z "$app" ]; then echo "No Mimik.app in apps/desktop/dist"; exit 1; fi
           node apps/desktop/scripts/foreign-binaries.cjs "$app" darwin "$ARCH"
 
+          loose=$(/bin/ls "$app/Contents" | grep -vxE '_CodeSignature|CodeResources|Frameworks|Info\.plist|MacOS|PkgInfo|Resources|Library|XPCServices|PlugIns|Helpers|version\.plist|embedded\.provisionprofile' || true)
+          if [ -n "$loose" ]; then
+            echo "Unexpected entries directly in Contents/, which Gatekeeper evaluates as code:"
+            echo "$loose"
+            exit 1
+          fi
+
       - name: Notarize and staple the disk image
         env:
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
