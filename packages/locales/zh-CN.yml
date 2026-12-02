@@ -666,7 +666,10 @@ videoPlayer:
 exportMenu:
   docx: DOCX
   html: HTML
+  interactiveHtml: 交互式 HTML
   markdown: Markdown
+  playwright: Playwright
+  cypress: Cypress
   pdf: PDF
   gif: GIF
   video: 视频

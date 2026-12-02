@@ -17,6 +17,7 @@ import {
 } from '../src/main/capture/recorder';
 import { clampToDisplays } from '../src/main/capture/region';
 import { registerScreenshotProtocol, SCREENSHOT_SCHEME, sweepScreenshots } from '../src/main/capture/screenshot-store';
+import { registerStorageIpc } from '../src/main/storage/ipc';
 import {
   DEFAULT_CAPTURE_SETTINGS,
   loadSettings,
@@ -44,6 +45,7 @@ app.on('window-all-closed', () => {});
 
 app.whenReady().then(async () => {
   registerScreenshotProtocol();
+  registerStorageIpc();
   const win = new BrowserWindow({
     show: false,
     webPreferences: { preload: join(__dirname, '../preload/index.cjs'), contextIsolation: true },

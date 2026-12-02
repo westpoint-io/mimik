@@ -1,5 +1,6 @@
 import type { BlurDetector } from './detector';
 import { type PresetKey, patternsFor, sensitiveSpans, type TextSpan } from './patterns';
+import { applyBlurRulesToDocument, type BlurRule } from './rules';
 import { addRedactStyles, PICKED_CLASS, REDACT_CLASS, SHOWN_CLASS } from './styles';
 
 export const REDACT_ATTR = 'data-mimik-redact';
@@ -22,6 +23,7 @@ function readableText(root: Node): Text[] {
 
 export class PageRedactor implements BlurDetector {
   private kinds: PresetKey[] = [];
+  private rules: BlurRule[] = [];
   private peeking = false;
   private watcher: MutationObserver | null = null;
   private pending: ReturnType<typeof setTimeout> | undefined;
@@ -30,8 +32,9 @@ export class PageRedactor implements BlurDetector {
     this.pending = setTimeout(() => this.redact(), RESCAN_AFTER_MS);
   };
 
-  start(kinds: PresetKey[]) {
+  start(kinds: PresetKey[], rules: BlurRule[] = []) {
     this.kinds = kinds;
+    this.rules = rules;
     this.peeking = true;
     addRedactStyles();
     this.redact();
@@ -43,6 +46,11 @@ export class PageRedactor implements BlurDetector {
   updatePresets(kinds: PresetKey[]) {
     this.unblurAll();
     this.kinds = kinds;
+    this.redact();
+  }
+
+  updateRules(rules: BlurRule[]) {
+    this.rules = rules;
     this.redact();
   }
 
@@ -61,7 +69,7 @@ export class PageRedactor implements BlurDetector {
   }
 
   unblurAll() {
-    for (const mark of Array.from(document.querySelectorAll(`span[${REDACT_ATTR}]`))) {
+    for (const mark of Array.from(document.querySelectorAll(`span[${REDACT_ATTR}="text"]`))) {
       const parent = mark.parentNode;
       mark.replaceWith(mark.textContent ?? '');
       parent?.normalize();
@@ -69,6 +77,10 @@ export class PageRedactor implements BlurDetector {
     for (const field of Array.from(document.querySelectorAll<HTMLElement>(`[${REDACT_ATTR}="field"]`))) {
       field.style.removeProperty('filter');
       field.removeAttribute(REDACT_ATTR);
+    }
+    for (const ruled of Array.from(document.querySelectorAll(`[${REDACT_ATTR}="rule"], [${REDACT_ATTR}="manual"]`))) {
+      ruled.classList.remove(PICKED_CLASS);
+      ruled.removeAttribute(REDACT_ATTR);
     }
     for (const picked of Array.from(document.getElementsByClassName(PICKED_CLASS)))
       picked.classList.remove(PICKED_CLASS);
@@ -91,6 +103,7 @@ export class PageRedactor implements BlurDetector {
   }
 
   private redact() {
+    if (this.rules.length > 0) applyBlurRulesToDocument(document, this.rules);
     const patterns = patternsFor(this.kinds);
     if (patterns.length === 0) return;
     for (const text of readableText(document.body)) {

@@ -32,6 +32,7 @@ import type { Ctx } from '@/core/screenshot/draw';
 import { drawRoundedRect, TARGET_RADIUS, TARGET_STROKE } from '@/core/screenshot/draw';
 import { clamp, resolveFrameViewport, resolveTarget } from '@/core/screenshot/geometry';
 import { renderScreenshot } from '@/core/screenshot/render';
+import { DEFAULT_TARGET_COLOR } from '@/core/screenshot/types';
 
 const KEY_FRAME_INTERVAL_SEC = 2;
 
@@ -73,6 +74,20 @@ const CURSOR_MIN_SCALE = 0.9;
 const CURSOR_MAX_SCALE = 2.6;
 const CURSOR_PRESS_SEC = 0.16;
 const CURSOR_PRESS_SCALE = 0.86;
+const RIPPLE_DURATION_SEC = 0.42;
+const RIPPLE_MIN_RADIUS = 4;
+const RIPPLE_MAX_RADIUS = 28;
+const RIPPLE_STROKE = 2.5;
+const RIPPLE_ALPHA = 0.72;
+
+const VIEWPORT_INSET = 20;
+const VIEWPORT_RADIUS = 12;
+const VIEWPORT_BORDER_COLOR = '#C7D2FE';
+const VIEWPORT_BORDER_ALPHA = 0.22;
+const VIEWPORT_SHADOW_COLOR = 'rgba(0, 0, 0, 0.45)';
+const VIEWPORT_SHADOW_BLUR = 28;
+const VIEWPORT_SHADOW_OFFSET_Y = 8;
+const VIEWPORT_ZOOM_FADE = 0.35;
 
 const COVER_MARGIN = 96;
 const COVER_CELL_WIDTH = 300;
@@ -157,6 +172,10 @@ function fadeAt(frame: number, startSec: number, spanSec: number, fps: number): 
 
 export function ringProgress(frame: number, fps = FPS): number {
   return fadeAt(frame, RING_DELAY_SEC, RING_POP_SEC, fps);
+}
+
+export function rippleProgress(frame: number, fps = FPS): number {
+  return fadeAt(frame, RING_DELAY_SEC, RIPPLE_DURATION_SEC, fps);
 }
 
 export function tooltipProgress(frame: number, fps = FPS): number {
@@ -571,6 +590,73 @@ function drawCursor(ctx: Ctx, x: number, y: number, scale: number) {
   ctx.restore();
 }
 
+export function drawClickRipple(ctx: Ctx, x: number, y: number, progress: number, color: string, scale = 1): void {
+  if (progress <= 0 || progress >= 1) return;
+  const eased = 1 - (1 - progress) ** 3;
+  const radius = (RIPPLE_MIN_RADIUS + (RIPPLE_MAX_RADIUS - RIPPLE_MIN_RADIUS) * eased) * scale;
+  const alpha = (1 - eased) * RIPPLE_ALPHA;
+  ctx.save();
+  ctx.globalAlpha = (ctx.globalAlpha ?? 1) * alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(1.5, RIPPLE_STROKE * scale * (1 - eased * 0.4));
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha *= 0.25;
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+export function framedViewport(fit: Rect, zoomRatio: number): { rect: Rect; radius: number; weight: number } {
+  const weight = clamp(1 - (zoomRatio - 1) / VIEWPORT_ZOOM_FADE, 0, 1);
+  if (weight <= 0) return { rect: fit, radius: 0, weight: 0 };
+  const inset = VIEWPORT_INSET * weight;
+  const box = letterbox(
+    fit.width,
+    fit.height,
+    Math.max(1, FRAME_WIDTH - inset * 2),
+    Math.max(1, FRAME_HEIGHT - inset * 2),
+  );
+  return {
+    rect: { x: box.x + inset, y: box.y + inset, width: box.width, height: box.height },
+    radius: VIEWPORT_RADIUS * weight,
+    weight,
+  };
+}
+
+function drawFramedImage(ctx: Ctx, bitmap: ImageBitmap, crop: Rect, framedBox: ReturnType<typeof framedViewport>) {
+  const { rect, radius, weight } = framedBox;
+  if (weight <= 0) {
+    ctx.drawImage(bitmap, crop.x, crop.y, crop.width, crop.height, rect.x, rect.y, rect.width, rect.height);
+    return;
+  }
+
+  ctx.save();
+  ctx.shadowColor = VIEWPORT_SHADOW_COLOR;
+  ctx.shadowBlur = VIEWPORT_SHADOW_BLUR * weight;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = VIEWPORT_SHADOW_OFFSET_Y * weight;
+  ctx.fillStyle = FRAME_FILL;
+  drawRoundedRect(ctx, rect.x, rect.y, rect.width, rect.height, radius);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  drawRoundedRect(ctx, rect.x, rect.y, rect.width, rect.height, radius);
+  ctx.clip();
+  ctx.drawImage(bitmap, crop.x, crop.y, crop.width, crop.height, rect.x, rect.y, rect.width, rect.height);
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha = (ctx.globalAlpha ?? 1) * VIEWPORT_BORDER_ALPHA * weight;
+  ctx.strokeStyle = VIEWPORT_BORDER_COLOR;
+  ctx.lineWidth = 1.5;
+  drawRoundedRect(ctx, rect.x, rect.y, rect.width, rect.height, radius);
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawStepFrame(ctx: Ctx, layer: StepLayer, frame: number, device: Size, fps = FPS) {
   if (layer.kind === 'block') {
     drawBlockFrame(ctx, layer);
@@ -585,10 +671,12 @@ function drawStepFrame(ctx: Ctx, layer: StepLayer, frame: number, device: Size, 
       : layer.target;
 
   const crop = zoomCrop(layer.bitmap, framed, easeInOut(zoomProgress(frame, fps)), device.width, device.height);
-  ctx.drawImage(layer.bitmap, crop.x, crop.y, crop.width, crop.height, fit.x, fit.y, fit.width, fit.height);
+  const framedBox = framedViewport(fit, layer.bitmap.width / crop.width);
+  const dest = framedBox.rect;
+  drawFramedImage(ctx, layer.bitmap, crop, framedBox);
 
-  const scale = fit.width / crop.width;
-  const project = (x: number, y: number) => ({ x: fit.x + (x - crop.x) * scale, y: fit.y + (y - crop.y) * scale });
+  const scale = dest.width / crop.width;
+  const project = (x: number, y: number) => ({ x: dest.x + (x - crop.x) * scale, y: dest.y + (y - crop.y) * scale });
 
   const anchor: Rect = layer.target
     ? {
@@ -616,8 +704,13 @@ function drawStepFrame(ctx: Ctx, layer: StepLayer, frame: number, device: Size, 
       layer.from.x + (layer.target.x + layer.target.width * 0.42 - layer.from.x) * travel,
       layer.from.y + (layer.target.y + layer.target.height * 0.55 - layer.from.y) * travel,
     );
-    const pressed = ringIn > 0 && frame < landingFrame() + toFrames(RING_DELAY_SEC + CURSOR_PRESS_SEC);
-    const size = cursorScale(layer.bitmap.height, scale) * (pressed ? CURSOR_PRESS_SCALE : 1);
+    const pointerScale = cursorScale(layer.bitmap.height, scale);
+    const ripple = rippleProgress(frame, fps);
+    if (ripple > 0 && ripple < 1) {
+      drawClickRipple(ctx, tip.x, tip.y, ripple, layer.ring?.color ?? DEFAULT_TARGET_COLOR, pointerScale);
+    }
+    const pressed = ringIn > 0 && frame < landingFrame(fps) + toFrames(RING_DELAY_SEC + CURSOR_PRESS_SEC, fps);
+    const size = pointerScale * (pressed ? CURSOR_PRESS_SCALE : 1);
     drawCursor(ctx, tip.x, tip.y, size);
   }
 }

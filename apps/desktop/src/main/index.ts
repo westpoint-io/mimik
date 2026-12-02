@@ -34,6 +34,7 @@ import { registerScreenshotProtocol, SCREENSHOT_SCHEME, sweepScreenshots } from 
 import { type CaptureMode, type CaptureSettings, loadSettings, saveSettings } from './capture/settings';
 import { mainI18n } from './i18n';
 import type { DesktopStateUpdate, UpdateStatus } from './ipc';
+import { recognizeScreenshotText } from './ocr';
 import { CaptureOverlay, type OverlayCommand } from './overlay';
 import {
   askMicrophone,
@@ -45,6 +46,7 @@ import {
   requestPermission,
 } from './permissions';
 import { bindShortcuts, type ShortcutName, shortcutMap, unbindShortcuts } from './shortcuts';
+import { closeStorageIpc, registerStorageIpc } from './storage/ipc';
 import { createUpdater } from './updater';
 
 InputHook.preferX11();
@@ -540,6 +542,8 @@ if (!app.requestSingleInstanceLock()) {
     registerScreenshotProtocol();
     registerAppIconProtocol();
     registerAiFetch();
+    registerStorageIpc();
+    ipcMain.handle('mimik:ocr:recognize', (_event, pngBytes: Uint8Array) => recognizeScreenshotText(pngBytes));
     ipcMain.handle('mimik:openAtLogin:get', () => opensAtLogin());
     ipcMain.handle('mimik:openAtLogin:set', (_event, enabled: boolean) => {
       setOpenAtLogin(Boolean(enabled));
@@ -731,6 +735,7 @@ if (!app.requestSingleInstanceLock()) {
     recorder?.stop();
     overlay?.destroy();
     leaveAccessibility();
+    closeStorageIpc();
   });
   app.on('window-all-closed', () => {});
 }

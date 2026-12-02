@@ -17,6 +17,11 @@ configureCore({
     return text === key ? translate(MESSAGES.en, key, substitutions) : text;
   },
   assetUrl: (path) => new URL(path.replace(/^\//, ''), document.baseURI).href,
+  recognizeText: async (blob) => {
+    if (!window.mimik?.ocr?.recognize) return [];
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    return window.mimik.ocr.recognize(bytes);
+  },
   storage: {
     get: async <K extends SettingsKey>(keys: readonly K[]) => {
       const out: Record<string, unknown> = {};

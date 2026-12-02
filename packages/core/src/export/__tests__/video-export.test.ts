@@ -5,15 +5,18 @@ import {
   cursorOriginFor,
   cursorProgress,
   cursorScale,
+  drawClickRipple,
   easeInOut,
   FPS,
   findIdealZoomLevel,
+  framedViewport,
   landingFrame,
   letterbox,
   normalizedTargetCenter,
   overlapFrames,
   reserveTooltip,
   ringProgress,
+  rippleProgress,
   STEP_SECONDS,
   sharpZoomCeiling,
   spannedFrames,
@@ -724,5 +727,70 @@ describe('videoChapters on a narrated timeline', () => {
 
   it('is unchanged for a guide with no narration', () => {
     expect(videoChapters(steps(4), true, FPS, uniformTimeline(4))).toEqual(videoChapters(steps(4), true));
+  });
+});
+
+describe('rippleProgress and drawClickRipple', () => {
+  const land = landingFrame();
+
+  it('starts when the cursor presses and finishes smoothly', () => {
+    expect(rippleProgress(land)).toBe(0);
+    expect(rippleProgress(land + 4)).toBe(0);
+    expect(rippleProgress(land + 8)).toBeGreaterThan(0);
+    expect(rippleProgress(land + 8)).toBeLessThan(1);
+    expect(rippleProgress(land + 20)).toBe(1);
+  });
+
+  it('draws an expanding circle during active ripple progress and skips boundaries', () => {
+    const ops: { m: string; a: unknown[] }[] = [];
+    const ctx = {
+      globalAlpha: 1,
+      strokeStyle: '',
+      fillStyle: '',
+      lineWidth: 1,
+      save: () => ops.push({ m: 'save', a: [] }),
+      restore: () => ops.push({ m: 'restore', a: [] }),
+      beginPath: () => ops.push({ m: 'beginPath', a: [] }),
+      arc: (...a: unknown[]) => ops.push({ m: 'arc', a }),
+      stroke: () => ops.push({ m: 'stroke', a: [] }),
+      fill: () => ops.push({ m: 'fill', a: [] }),
+    } as unknown as CanvasRenderingContext2D;
+
+    drawClickRipple(ctx, 100, 200, 0, '#4F46E5');
+    drawClickRipple(ctx, 100, 200, 1, '#4F46E5');
+    expect(ops).toHaveLength(0);
+
+    drawClickRipple(ctx, 100, 200, 0.2, '#4F46E5');
+    const earlyRadius = ops.find((c) => c.m === 'arc')!.a[2] as number;
+    ops.length = 0;
+
+    drawClickRipple(ctx, 100, 200, 0.8, '#4F46E5');
+    const lateRadius = ops.find((c) => c.m === 'arc')!.a[2] as number;
+
+    expect(lateRadius).toBeGreaterThan(earlyRadius);
+    expect(ops.some((c) => c.m === 'stroke')).toBe(true);
+    expect(ops.some((c) => c.m === 'fill')).toBe(true);
+  });
+});
+
+describe('framedViewport', () => {
+  const fit = { x: 0, y: 0, width: FRAME_WIDTH, height: FRAME_HEIGHT };
+
+  it('insets and rounds the viewport when zoomed out', () => {
+    const framed = framedViewport(fit, 1);
+    expect(framed.weight).toBe(1);
+    expect(framed.radius).toBeGreaterThan(0);
+    expect(framed.rect.x).toBeGreaterThan(0);
+    expect(framed.rect.y).toBeGreaterThan(0);
+    expect(framed.rect.width).toBeLessThan(FRAME_WIDTH);
+    expect(framed.rect.height).toBeLessThan(FRAME_HEIGHT);
+    expect(framed.rect.width / framed.rect.height).toBeCloseTo(FRAME_WIDTH / FRAME_HEIGHT, 6);
+  });
+
+  it('fades cleanly to full bleed once zoomed in', () => {
+    const zoomed = framedViewport(fit, 1.5);
+    expect(zoomed.weight).toBe(0);
+    expect(zoomed.radius).toBe(0);
+    expect(zoomed.rect).toEqual(fit);
   });
 });

@@ -666,7 +666,10 @@ videoPlayer:
 exportMenu:
   docx: "DOCX"
   html: "HTML"
+  interactiveHtml: "인터랙티브 HTML"
   markdown: "Markdown"
+  playwright: "Playwright"
+  cypress: "Cypress"
   pdf: "PDF"
   gif: "GIF"
   video: "동영상"
