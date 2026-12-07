@@ -382,6 +382,8 @@ confirmDelete:
 editor:
   guideHost: "웹사이트 주소"
   guideHostInvalid: "https://example.com 같은 웹 주소를 입력하세요"
+  editStepLink: "링크 편집"
+  editStepLinkHint: "이 단계가 진행되는 페이지예요. 내보내기에서 이 페이지로 연결되고, 가이드가 여기서 시작하면 따라하기가 이 페이지를 열어요."
   backToLibrary: "라이브러리로 돌아가기"
   openInDashboard: "열기"
   openInDashboardHint: "대시보드에서 열어 편집하거나 내보낼 수 있어요"

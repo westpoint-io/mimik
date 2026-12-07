@@ -382,6 +382,8 @@ confirmDelete:
 editor:
   guideHost: Website address
   guideHostInvalid: "Enter a web address like https://example.com"
+  editStepLink: "Edit link"
+  editStepLinkHint: "The page this step happens on. Exports link to it, and Guide Me opens it when the guide starts here."
   backToLibrary: Back to library
   openInDashboard: Open
   openInDashboardHint: Open in the dashboard to edit or export
