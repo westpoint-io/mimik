@@ -5,13 +5,14 @@ import { replaceScreenshot, restoreNarratedDescription } from '@mimik/core/guide
 import type { Screenshot, Step } from '@mimik/core/guides/types';
 import { logger } from '@mimik/core/logger';
 import { imageDimensions, renderScreenshot } from '@mimik/core/screenshot/render';
-import { Check, Copy, CopyPlus, Loader2, Trash2, TriangleAlert, Undo2 } from 'lucide-react';
+import { Check, Copy, CopyPlus, Link, Loader2, Trash2, TriangleAlert, Undo2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useAskAi } from '../../ai/hooks/use-ask-ai';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { Toast } from '../../common/components/Toast';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 import { DuplicateMenu } from './DuplicateMenu';
+import { EditStepLinkDialog } from './EditStepLinkDialog';
 import { ImagePlaceholder } from './ImagePlaceholder';
 import { ScreenshotView } from './ScreenshotView';
 import { StepSourceBadge } from './StepSourceBadge';
@@ -56,6 +57,7 @@ export function StepCard({
   const [copyFailed, setCopyFailed] = useState<string | null>(null);
   const dismissCopyFailed = useCallback(() => setCopyFailed(null), []);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [editingLink, setEditingLink] = useState(false);
 
   useEffect(() => {
     setDescription(step.description);
@@ -193,6 +195,20 @@ export function StepCard({
               </Tooltip>
             )}
             {askAi.trigger}
+            {!readOnly && step.url && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    onClick={() => setEditingLink(true)}
+                    aria-label={i18n.t('editor.editStepLink')}
+                    className="p-1 rounded-md transition-colors text-border hover:text-success"
+                  >
+                    <Link size={13} />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>{i18n.t('editor.editStepLink')}</TooltipContent>
+              </Tooltip>
+            )}
             {screenshot && (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -246,6 +262,17 @@ export function StepCard({
         onConfirm={handleDelete}
         onCancel={() => setConfirmDelete(false)}
       />
+      {editingLink && (
+        <EditStepLinkDialog
+          stepId={step.id}
+          url={step.url}
+          onSaved={() => {
+            setEditingLink(false);
+            onChanged?.();
+          }}
+          onCancel={() => setEditingLink(false)}
+        />
+      )}
       <Toast message={copyFailed} onDismiss={dismissCopyFailed} />
     </div>
   );
