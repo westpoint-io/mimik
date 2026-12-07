@@ -382,6 +382,8 @@ confirmDelete:
 editor:
   guideHost: Адрес сайта
   guideHostInvalid: "Введите веб-адрес, например https://example.com"
+  editStepLink: "Изменить ссылку"
+  editStepLinkHint: "Страница, на которой выполняется этот шаг. Экспорт ссылается на неё, а «Покажи, как» открывает её, если гайд начинается здесь."
   backToLibrary: Назад к библиотеке
   openInDashboard: Открыть
   openInDashboardHint: "Откройте в дашборде, чтобы редактировать или экспортировать"

@@ -382,6 +382,8 @@ confirmDelete:
 editor:
   guideHost: "網站位址"
   guideHostInvalid: "請輸入網址，例如 https://example.com"
+  editStepLink: "編輯連結"
+  editStepLinkHint: "此步驟所在的頁面。匯出內容會連結到該頁面；若指南從這裡開始，「引導我」會開啟它。"
   backToLibrary: "返回指南庫"
   openInDashboard: "開啟"
   openInDashboardHint: "在儀表板中開啟以編輯或匯出"
