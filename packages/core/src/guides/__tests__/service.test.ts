@@ -42,6 +42,7 @@ import {
   toggleStar,
   updateGuideDescription,
   updateGuideTitle,
+  updateStepUrl,
 } from '../service';
 import type { Guide, Screenshot, Step } from '../types';
 
@@ -53,6 +54,20 @@ function makeStep(overrides: Partial<Step> & { id: string; guideId: string }): S
     url: 'https://example.com',
     timestamp: Date.now(),
     ...overrides,
+  };
+}
+
+function meta(href: string): NonNullable<Step['elementMeta']> {
+  return {
+    textContent: null,
+    ariaLabel: null,
+    placeholder: null,
+    altText: null,
+    name: null,
+    role: null,
+    rect: { x: 0, y: 0, width: 1, height: 1 },
+    devicePixelRatio: 1,
+    href,
   };
 }
 
@@ -273,17 +288,6 @@ describe('replaceGuideHost', () => {
   });
 
   it('moves link targets on the guide domain with the steps', async () => {
-    const meta = (href: string) => ({
-      textContent: null,
-      ariaLabel: null,
-      placeholder: null,
-      altText: null,
-      name: null,
-      role: null,
-      rect: { x: 0, y: 0, width: 1, height: 1 },
-      devicePixelRatio: 1,
-      href,
-    });
     await seedGuide('g1', { stepIds: ['s1', 's2'] });
     await db.steps.bulkAdd([
       makeStep({
@@ -328,12 +332,112 @@ describe('replaceGuideHost', () => {
     'https://app.example.com/staging',
     'app.example.com?tab=1',
     'app.example.com#top',
+    'a!b.com',
   ])('rejects %s and leaves the steps alone', async (host) => {
     await seedGuide('g1', { stepIds: ['s1'] });
     await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
 
     await expect(replaceGuideHost('g1', 'http://localhost:3000', host)).rejects.toThrow();
     expect((await db.steps.get('s1'))!.url).toBe('http://localhost:3000/orders');
+  });
+});
+
+describe('updateStepUrl', () => {
+  it('changes only that step to the full address typed', async () => {
+    await seedGuide('g1', { stepIds: ['s1', 's2'] });
+    await db.steps.bulkAdd([
+      makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }),
+      makeStep({ id: 's2', guideId: 'g1', index: 1, url: 'http://localhost:3000/orders' }),
+    ]);
+
+    await updateStepUrl('s1', 'https://accounts.example.com/signin?next=%2F#form');
+
+    expect((await db.steps.get('s1'))!.url).toBe('https://accounts.example.com/signin?next=%2F#form');
+    expect((await db.steps.get('s2'))!.url).toBe('http://localhost:3000/orders');
+    expect(broadcastMessages).toContainEqual({ type: 'mutated' });
+  });
+
+  it('keeps the step scheme when none is typed', async () => {
+    await seedGuide('g1', { stepIds: ['s1'] });
+    await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
+
+    await updateStepUrl('s1', 'devbox:8080/orders/7');
+
+    expect((await db.steps.get('s1'))!.url).toBe('http://devbox:8080/orders/7');
+  });
+
+  it.each([
+    ['bücher.de/k', 'http://xn--bcher-kva.de/k'],
+    ['192.168.1.10:8080/admin', 'http://192.168.1.10:8080/admin'],
+    ['[::1]:3000/a', 'http://[::1]:3000/a'],
+    ['my_box.local/a', 'http://my_box.local/a'],
+  ])('takes the host in %s', async (typed, url) => {
+    await seedGuide('g1', { stepIds: ['s1'] });
+    await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
+
+    await updateStepUrl('s1', typed);
+
+    expect((await db.steps.get('s1'))!.url).toBe(url);
+  });
+
+  it('moves the link target only when it was on the step address', async () => {
+    await seedGuide('g1', { stepIds: ['s1', 's2'] });
+    await db.steps.bulkAdd([
+      makeStep({
+        id: 's1',
+        guideId: 'g1',
+        url: 'http://localhost:3000/a',
+        elementMeta: meta('http://localhost:3000/b'),
+      }),
+      makeStep({
+        id: 's2',
+        guideId: 'g1',
+        index: 1,
+        url: 'http://localhost:3000/a',
+        elementMeta: meta('https://docs.example.com/'),
+      }),
+    ]);
+
+    await updateStepUrl('s1', 'https://app.example.com/a');
+    await updateStepUrl('s2', 'https://app.example.com/a');
+
+    expect((await db.steps.get('s1'))!.elementMeta?.href).toBe('https://app.example.com/b');
+    expect((await db.steps.get('s2'))!.elementMeta?.href).toBe('https://docs.example.com/');
+  });
+
+  it('keeps the step site when only a path is typed', async () => {
+    await seedGuide('g1', { stepIds: ['s1'] });
+    await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
+
+    await updateStepUrl('s1', '/orders/7?tab=items');
+
+    expect((await db.steps.get('s1'))!.url).toBe('http://localhost:3000/orders/7?tab=items');
+  });
+
+  it.each([
+    'not a host',
+    'ftp://app.example.com',
+    'javascript:alert(1)',
+    'mailto:a@b.com',
+    'https://user:pw@app.example.com/',
+    "app.exa'mple.com/a",
+    'a!b.com',
+    'http://',
+    '.com',
+    'app..com/a',
+  ])('rejects %s and leaves the step alone', async (typed) => {
+    await seedGuide('g1', { stepIds: ['s1'] });
+    await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
+
+    await expect(updateStepUrl('s1', typed)).rejects.toThrow();
+    expect((await db.steps.get('s1'))!.url).toBe('http://localhost:3000/orders');
+  });
+
+  it('rejects a step without an address', async () => {
+    await seedGuide('g1', { stepIds: ['s1'] });
+    await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: '' }));
+
+    await expect(updateStepUrl('s1', 'https://app.example.com')).rejects.toThrow();
   });
 });
 
