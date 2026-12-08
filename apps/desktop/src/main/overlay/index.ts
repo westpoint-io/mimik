@@ -374,12 +374,19 @@ export class CaptureOverlay {
   private async begin(): Promise<void> {
     if (this.starting) return;
     this.starting = true;
-    this.arm();
-    const frame = await (this.options.introFrame?.() ?? Promise.resolve(this.displayUnderCursor())).catch(() =>
-      this.displayUnderCursor(),
-    );
-    const finished = await this.playIntro(frame);
-    this.starting = false;
+    let finished = false;
+    try {
+      this.arm();
+      const frame = await (this.options.introFrame?.() ?? Promise.resolve(this.displayUnderCursor())).catch(() =>
+        this.displayUnderCursor(),
+      );
+      finished = await this.playIntro(frame);
+    } catch (error) {
+      process.stderr.write(`overlay failed to start capture: ${error}\n`);
+    } finally {
+      this.starting = false;
+      this.broadcast();
+    }
     if (!finished || this.state !== CaptureState.ARMED) return;
     const target = this.options.insert?.();
     this.capture.send({
