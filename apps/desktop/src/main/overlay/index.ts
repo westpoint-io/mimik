@@ -198,7 +198,8 @@ export class CaptureOverlay {
 
   ignores(point: { x: number; y: number }): boolean {
     return this.windows().some((win) => {
-      if (!win.isVisible() || win === this.boundary) return false;
+      if (win === this.boundary) return false;
+      if (!win.isVisible() && !this.hiding?.shown.includes(win)) return false;
       const b = win.getBounds();
       return point.x >= b.x && point.y >= b.y && point.x < b.x + b.width && point.y < b.y + b.height;
     });

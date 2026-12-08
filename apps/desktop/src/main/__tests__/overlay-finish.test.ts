@@ -119,4 +119,23 @@ describe('finishing a recording', () => {
 
     expect(sent).toContain('stop');
   });
+
+  it.skipIf(process.platform !== 'linux')('still owns the card while it is hidden for a grab', async () => {
+    const state = { value: CaptureState.RECORDING as CaptureStateValue };
+    const { overlay, render } = harness(state);
+    render();
+
+    const card = created.at(-1);
+    if (!card) throw new Error('no overlay window was created');
+    const onCard = { x: card.bounds.x + 10, y: card.bounds.y + 10 };
+    expect(overlay.ignores(onCard)).toBe(true);
+
+    let duringGrab: boolean | null = null;
+    await overlay.withHidden(async () => {
+      expect(card.isVisible()).toBe(false);
+      duringGrab = overlay.ignores(onCard);
+    });
+
+    expect(duringGrab).toBe(true);
+  });
 });
