@@ -95,11 +95,16 @@ prove nothing on their own. Keep that assessment a hard failure.
 `release.yml` keeps a desktop release PR open against `main` beside the extension's. It works out
 the next version from the `feat` and `fix` commits since the last `desktop-v` tag, skipping commits
 that only touch `apps/extension`, and writes the changelog into `apps/desktop/CHANGELOG.md`.
-Merging that PR tags `desktop-v<version>` and opens a draft release. The signed Windows and macOS
-builds wait for approval in the `desktop-production` environment, then the installers, their
-blockmaps and the update feeds are attached and the release is published as Latest, because the
-updater reads those feeds from whichever release holds that flag. The config is in
-`.github/release-please/`.
+Merging that PR tags `desktop-v<version>` and opens a draft release. The signed builds wait for
+approval in the `desktop-production` environment, then the installers, their blockmaps and the
+update feeds are attached and the release is published as Latest, because the updater reads those
+feeds from whichever release holds that flag. The config is in `.github/release-please/`.
+
+macOS is left out of the release unless the `RELEASE_MACOS` repository variable is `true`. It has
+to be a repository variable: the job is gated before it reaches the `desktop-production`
+environment, so a variable scoped to that environment is invisible and macOS stays out with the
+run still green. Unset, the release carries Windows and Linux only, with no disk image, zip or
+`latest-mac.yml`, and the notes say nothing about macOS.
 
 macOS builds on two runners, one per architecture, so each writes its own `latest-mac.yml` listing
 only its own files. The release job merges them into one feed, because the updater reads a single

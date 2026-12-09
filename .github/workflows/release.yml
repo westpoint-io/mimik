@@ -50,7 +50,7 @@ jobs:
 
   desktop-macos:
     needs: release-pr
-    if: needs.release-pr.outputs.desktop == 'true'
+    if: needs.release-pr.outputs.desktop == 'true' && vars.RELEASE_MACOS == 'true'
     uses: $/.github/workflows/desktop-macos-release.yml
     secrets:
       APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
@@ -68,6 +68,12 @@ jobs:
   desktop:
     name: Desktop installers
     needs: [release-pr, desktop-windows, desktop-macos, desktop-linux]
+    if: >-
+      ${{ !cancelled()
+      && needs.release-pr.outputs.desktop == 'true'
+      && needs.desktop-windows.result == 'success'
+      && needs.desktop-linux.result == 'success'
+      && (needs.desktop-macos.result == 'success' || needs.desktop-macos.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -82,17 +88,20 @@ jobs:
           name: mimik-linux
           path: dist
 
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - if: needs.desktop-macos.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: mimik-macos-arm64-signed
           path: mac/arm64
 
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - if: needs.desktop-macos.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: mimik-macos-x64-signed
           path: mac/x64
 
       - name: Merge the macOS update feed
+        if: needs.desktop-macos.result == 'success'
         run: |
           python3 -c 'import yaml' 2>/dev/null || sudo apt-get install -y python3-yaml
           find mac -type f ! -name latest-mac.yml -exec cp {} dist/ \;
@@ -125,14 +134,17 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-pr.outputs.desktop-tag }}
+          MACOS: ${{ needs.desktop-macos.result }}
         run: |
           gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY"
           {
             gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body -q .body
-            printf '\n\n### macOS\n\n'
-            printf 'Pick the arm64 disk image on Apple silicon and the x64 one on an Intel Mac. '
-            printf 'macOS 11 Big Sur or later. The app is signed and notarised, so it opens without a security warning, '
-            printf 'and it asks for Accessibility and Screen Recording the first time you record.\n'
+            if [ "$MACOS" = success ]; then
+              printf '\n\n### macOS\n\n'
+              printf 'Pick the arm64 disk image on Apple silicon and the x64 one on an Intel Mac. '
+              printf 'macOS 11 Big Sur or later. The app is signed and notarised, so it opens without a security warning, '
+              printf 'and it asks for Accessibility and Screen Recording the first time you record.\n'
+            fi
             printf '\n\n### Linux (beta)\n\n'
             printf 'The AppImage, deb and rpm are a beta for x86_64. Recording needs an X11 session; on Wayland, pick an Xorg or X11 session at the login screen. '
             printf 'On Ubuntu 24.04 and later, install the deb: the AppImage cannot set up the sandbox there and closes at launch. '
