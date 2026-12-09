@@ -71,10 +71,6 @@ export function LetterStep({
                 Windows
               </span>
               <span className="flex items-center gap-[7px]">
-                <PlatformIcon platform="macos" />
-                macOS
-              </span>
-              <span className="flex items-center gap-[7px]">
                 <PlatformIcon platform="linux" />
                 Linux
                 <span className="rounded-full bg-primary px-[7px] py-0.5 text-[10.5px] font-semibold text-primary-foreground">
