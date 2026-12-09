@@ -145,8 +145,8 @@ jobs:
               printf 'macOS 11 Big Sur or later. The app is signed and notarised, so it opens without a security warning, '
               printf 'and it asks for Accessibility and Screen Recording the first time you record.\n'
             fi
-            printf '\n\n### Linux (beta)\n\n'
-            printf 'The AppImage, deb and rpm are a beta for x86_64. Recording needs an X11 session; on Wayland, pick an Xorg or X11 session at the login screen. '
+            printf '\n\n### Linux\n\n'
+            printf 'The AppImage, deb and rpm are for x86_64. Recording needs an X11 session; on Wayland, pick an Xorg or X11 session at the login screen. '
             printf 'On Ubuntu 24.04 and later, install the deb: the AppImage cannot set up the sandbox there and closes at launch. '
             printf 'Elsewhere the AppImage needs FUSE 2: `libfuse2` on Ubuntu 22.04 and Debian, `fuse-libs` on Fedora.\n'
           } > notes.md
