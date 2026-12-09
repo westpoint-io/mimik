@@ -4,24 +4,24 @@
 
 ### Features
 
-* Linux is a supported platform rather than a beta. Recording needs an X11 session; on Wayland, starting a recording explains that
-* Edit the host a guide's steps point at, so a guide recorded on one address replays on another
+* Linux is no longer a beta, on X11 as an AppImage, deb and rpm. On Wayland, starting a recording explains that it needs an X11 session
+* Edit the host a guide's steps point at, from the editor
 * Duplicate a step inside its own guide
-* Transcribe narration on your own server, with a message when it returns no confidence scores
+* Transcribe narration on your own server, with a message when the server returns no confidence scores
 * Speak the video voice-over on your own server, and test the voice from its settings
 
 ### Bug Fixes
 
 * Finish ends the recording instead of recording one more step
-* On Linux, steps name a dropdown whether it is open or closed, and a menu item clicked outside its window
+* On Linux, steps name a dropdown whether it is open or closed, a menu item clicked outside its window, and elements inside Flatpak apps
 * On Linux, an open menu stays whole in a window capture
-* On Linux, elements inside Flatpak apps are found
-* On Linux, the accessibility bus runs off Electron's main thread and only while recording, and accessible apps are woken when a recording starts
-* The packaged app ships the capture addon, so recording works on a fresh install
-* Pressing a draggable element no longer cancels the press, so native drag works again
-* A replayed click the page ignores is flagged on its step
+* On Linux, the accessibility bus runs off Electron's main thread and only while recording, with accessible apps woken as a recording starts
+* Recording works on a fresh install, now that the packaged app ships the capture addon
+* Pressing a draggable element no longer cancels the press, and native drag works again
+* A replayed click the page ignores for 800 milliseconds flags its step, as does one that changes nothing on the page
 * Video and GIF number steps from the whole guide when a step has no screenshot, as the PDF does
-* Internal ids stay out of the step context sent to the AI, and a right-click is described as one
+* Internal ids stay out of the step context sent to the AI
+* The AI is told when a click was a right-click
 * Step screenshots are drawn only as they come near the viewport
 * Click targets and annotations stay on the screenshot
 
