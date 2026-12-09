@@ -2,32 +2,26 @@
 
 ## [1.7.0](https://github.com/westpoint-io/mimik/compare/v1.6.0...v1.7.0) (2026-12-09)
 
-
 ### Features
 
-* **capture:** say when the server sends no transcription scores ([#268](https://github.com/westpoint-io/mimik/issues/268)) ([066774a](https://github.com/westpoint-io/mimik/commit/066774abada97930bddfae0f0530843e99ac7432))
-* **capture:** transcribe narration on your own server ([#223](https://github.com/westpoint-io/mimik/issues/223)) ([0ebe2c9](https://github.com/westpoint-io/mimik/commit/0ebe2c92dbb4605f84d34bbbcbb78ca129c76137))
-* **desktop:** make linux an official platform rather than a beta ([#296](https://github.com/westpoint-io/mimik/issues/296)) ([41dd21b](https://github.com/westpoint-io/mimik/commit/41dd21b1d28b0ff43d8fa406dd8fde73c2b7f088))
-* **editor:** let the guide's host be edited ([#174](https://github.com/westpoint-io/mimik/issues/174)) ([182fdde](https://github.com/westpoint-io/mimik/commit/182fdde4168e2b9cfcd27dc814af70ba498d5de6))
-* **export:** speak the video voice-over on your own server ([#228](https://github.com/westpoint-io/mimik/issues/228)) ([a7771fc](https://github.com/westpoint-io/mimik/commit/a7771fcc8ab67fc8b37f5e653b9fe57b4533a6ab))
-* **export:** test the voice-over voice from its settings ([#269](https://github.com/westpoint-io/mimik/issues/269)) ([50e2025](https://github.com/westpoint-io/mimik/commit/50e2025915b35be7b93e45934d07537ff287e335))
-* **ui:** duplicate steps inside their own guide ([#264](https://github.com/westpoint-io/mimik/issues/264)) ([889e360](https://github.com/westpoint-io/mimik/commit/889e360b9fc8c4969b289feaf467c63b47e0cb16))
-* **ui:** offer every desktop build in the onboarding letter ([#282](https://github.com/westpoint-io/mimik/issues/282)) ([25d8fc1](https://github.com/westpoint-io/mimik/commit/25d8fc1e31ed6d9da35e018759d6cd1093ae4727))
-
+* Edit the host a guide's steps point at, so a guide recorded on one address replays on another
+* Duplicate a step inside its own guide
+* Transcribe narration on your own server, with a message when it returns no confidence scores
+* Speak the video voice-over on your own server, and test the voice from its settings
+* The onboarding letter offers every desktop build
 
 ### Bug Fixes
 
-* **capture:** keep internal ids out of the AI step context ([#250](https://github.com/westpoint-io/mimik/issues/250)) ([f6e7d97](https://github.com/westpoint-io/mimik/commit/f6e7d97e0e9e915e6b222b74750f7bda5ac1d83b))
-* **capture:** save each step with the address of the tab it happened in ([#279](https://github.com/westpoint-io/mimik/issues/279)) ([9d3fc2a](https://github.com/westpoint-io/mimik/commit/9d3fc2a26a946d9cef0527add99d5d21fd43971b))
-* **capture:** tell the AI a right-click is one ([#249](https://github.com/westpoint-io/mimik/issues/249)) ([cb57c6d](https://github.com/westpoint-io/mimik/commit/cb57c6d1c6695700141185c08781f924484534e2))
-* **ci:** check the stapled ticket before asking Gatekeeper on macOS ([#283](https://github.com/westpoint-io/mimik/issues/283)) ([f30b269](https://github.com/westpoint-io/mimik/commit/f30b2693cb20e7893f7885847cf4fafdd52eef21))
-* correct what a review of recent releases found ([#273](https://github.com/westpoint-io/mimik/issues/273)) ([aa38ada](https://github.com/westpoint-io/mimik/commit/aa38ada7c90ee8177304b2aca95f898e55e8b861))
-* **desktop:** keep the licence files out of the bundle's Contents directory ([#286](https://github.com/westpoint-io/mimik/issues/286)) ([5b95e79](https://github.com/westpoint-io/mimik/commit/5b95e791d4a56757eea17d8baa297159b5175099))
-* **desktop:** ship only the target platform's native binaries ([#284](https://github.com/westpoint-io/mimik/issues/284)) ([8e9897c](https://github.com/westpoint-io/mimik/commit/8e9897cc08f14a816b38ce2841b5cacb23ea825e))
-* **desktop:** ship the capture addon in the packaged app ([#276](https://github.com/westpoint-io/mimik/issues/276)) ([2bfd08e](https://github.com/westpoint-io/mimik/commit/2bfd08e155d244fc9e5e104a95cca250193d5f5c))
-* **guideme:** wait for the user to type instead of filling the step ([#281](https://github.com/westpoint-io/mimik/issues/281)) ([cf5dc08](https://github.com/westpoint-io/mimik/commit/cf5dc0889bd337216fa8e1e564b7cd587eb03445))
-* **ui:** draw step screenshots only when they come near the viewport ([#267](https://github.com/westpoint-io/mimik/issues/267)) ([3ec0a30](https://github.com/westpoint-io/mimik/commit/3ec0a307451f8b3d8bf06e1d27cc326857da7d7c))
-* **ui:** keep click targets and annotations on the screenshot ([#266](https://github.com/westpoint-io/mimik/issues/266)) ([d029cc9](https://github.com/westpoint-io/mimik/commit/d029cc967f96f8d1c4011392478a7ca7167d6743))
+* Clicking a field Smart Blur covered no longer lifts its mask into the screenshot. Peeking needs the blur panel open, and closing it covers every mask again
+* Guide Me waits for you to type instead of filling the step in itself
+* Each step is saved with the address of the tab it happened in
+* Pressing a draggable element no longer cancels the press, so native drag works again
+* A replayed click the page ignores is flagged on its step
+* Video and GIF number steps from the whole guide when a step has no screenshot, as the PDF does
+* Internal ids stay out of the step context sent to the AI, and a right-click is described as one
+* Step screenshots are drawn only as they come near the viewport
+* Click targets and annotations stay on the screenshot
+* The library's grey text follows dark mode
 
 ## [1.6.0](https://github.com/westpoint-io/mimik/compare/v1.5.0...v1.6.0) (2026-11-05)
 
