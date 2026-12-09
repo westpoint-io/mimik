@@ -73,9 +73,6 @@ export function LetterStep({
               <span className="flex items-center gap-[7px]">
                 <PlatformIcon platform="linux" />
                 Linux
-                <span className="rounded-full bg-primary px-[7px] py-0.5 text-[10.5px] font-semibold text-primary-foreground">
-                  {i18n.t('onboarding.letterNewsBeta')}
-                </span>
               </span>
             </div>
             <Button onClick={() => void tabs.create(DOWNLOAD_URL)} className="w-full rounded-[10px]">
