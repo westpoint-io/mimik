@@ -1,9 +1,12 @@
 import { coreFetch } from '@/core/env';
 import type { VoiceoverConfig } from './config';
 import { type VoiceoverProviderKey, type VoiceoverVoice, voiceoverProvider } from './providers';
+import { SpeechError } from './speech-error';
 
 const ERROR_BODY_LIMIT = 200;
 const REQUEST_TIMEOUT_MS = 60_000;
+const STATUS_PHRASE =
+  /^(bad request|unprocessable (entity|content)|internal server error|bad gateway|service unavailable|gateway timeout)\.?$/i;
 
 export interface SpeechRequest {
   url: string;
@@ -12,12 +15,18 @@ export interface SpeechRequest {
 }
 
 function authHeaders(provider: VoiceoverProviderKey, apiKey: string): Record<string, string> {
+  if (provider === 'server' && !apiKey) return {};
   return provider === 'elevenlabs' ? { 'xi-api-key': apiKey } : { Authorization: `Bearer ${apiKey}` };
 }
 
 export function speechRequest(config: VoiceoverConfig, text: string): SpeechRequest {
-  const base = voiceoverProvider(config.provider).defaultBaseUrl;
-  const headers = { ...authHeaders(config.provider, config.apiKey), 'Content-Type': 'application/json' };
+  const base =
+    config.provider === 'server' ? (config.baseUrl ?? '') : voiceoverProvider(config.provider).defaultBaseUrl;
+  const headers = {
+    ...authHeaders(config.provider, config.apiKey),
+    ...config.headers,
+    'Content-Type': 'application/json',
+  };
 
   if (config.provider === 'elevenlabs') {
     return {
@@ -32,6 +41,23 @@ export function speechRequest(config: VoiceoverConfig, text: string): SpeechRequ
     headers,
     body: JSON.stringify({ model: config.modelId, voice: config.voiceId, input: text, response_format: 'mp3' }),
   };
+}
+
+function errorMessage(body: string): string | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    return /^[<{[]/.test(body) ? null : body.trim() || null;
+  }
+  if (typeof parsed !== 'object' || parsed === null) return null;
+  const { error, detail } = parsed as { error?: unknown; detail?: unknown };
+  const text = (value: unknown) =>
+    typeof value === 'object' && value !== null ? (value as { message?: unknown }).message : value;
+  const message = [text(error), text(detail)].find(
+    (found): found is string => typeof found === 'string' && found.trim() !== '',
+  );
+  return message?.trim() ?? null;
 }
 
 function timeout(signal?: AbortSignal): AbortSignal {
@@ -55,10 +81,15 @@ export async function synthesizeSpeech(
   if (!response.ok) {
     const label = voiceoverProvider(config.provider).label;
     if (response.status === 401 || response.status === 403) {
-      throw new Error(`${label} rejected the API key (${response.status})`);
+      throw new SpeechError(`${label} rejected the API key (${response.status})`, response.status, true);
     }
     const body = await response.text().catch(() => '');
-    throw new Error(`${label} returned ${response.status}: ${body.slice(0, ERROR_BODY_LIMIT)}`);
+    const message = errorMessage(body);
+    throw new SpeechError(
+      `${label} returned ${response.status}: ${(message ?? body).slice(0, ERROR_BODY_LIMIT)}`,
+      response.status,
+      message !== null && !STATUS_PHRASE.test(message),
+    );
   }
 
   return response.arrayBuffer();

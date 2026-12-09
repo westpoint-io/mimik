@@ -33,11 +33,14 @@ export const clearStepAiPending: GuideStore['clearStepAiPending'] = (...args) =>
 export const getStep: GuideStore['getStep'] = (...args) => store.getStep(...args);
 export const updateStepInputValue: GuideStore['updateStepInputValue'] = (...args) =>
   store.updateStepInputValue(...args);
+export const markReplayUnconfirmed: GuideStore['markReplayUnconfirmed'] = (...args) =>
+  store.markReplayUnconfirmed(...args);
 export const updateStepCapture: GuideStore['updateStepCapture'] = (...args) => store.updateStepCapture(...args);
 export const getStepsForGuide: GuideStore['getStepsForGuide'] = (...args) => store.getStepsForGuide(...args);
 export const findExistingStepIds: GuideStore['findExistingStepIds'] = (...args) => store.findExistingStepIds(...args);
 export const deleteSteps: GuideStore['deleteSteps'] = (...args) => store.deleteSteps(...args);
 export const deleteStep: GuideStore['deleteStep'] = (...args) => store.deleteStep(...args);
+export const replaceGuideHost: GuideStore['replaceGuideHost'] = (...args) => store.replaceGuideHost(...args);
 export const getGuideDomain: GuideStore['getGuideDomain'] = (...args) => store.getGuideDomain(...args);
 export const allScreenshotIds: GuideStore['allScreenshotIds'] = (...args) => store.allScreenshotIds(...args);
 export const saveScreenshot: GuideStore['saveScreenshot'] = (...args) => store.saveScreenshot(...args);

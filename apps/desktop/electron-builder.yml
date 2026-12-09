@@ -6,7 +6,8 @@ extraMetadata:
   productName: Mimik
   homepage: https://github.com/westpoint-io/mimik
 npmRebuild: false
-afterPack: scripts/flip-fuses.cjs
+beforePack: scripts/stage-addon.cjs
+afterPack: scripts/after-pack.cjs
 directories:
   output: dist
   buildResources: resources
@@ -14,16 +15,23 @@ files:
   - out/**
   - "!out/THIRD_PARTY_NOTICES.txt"
   - package.json
-  - "!**/capture-native/{target,src}{,/**}"
-  - "!**/capture-native/{Cargo.*,build.rs,rustfmt.toml,*.md}"
-extraFiles:
+  - "!packages/**"
+  - from: staging/addon
+    to: node_modules/@mimik/capture-native
+    filter:
+      - package.json
+      - index.js
+      - index.d.ts
+      - "*.node"
+asarUnpack:
+  - "**/*.node"
+extraResources:
+  - from: resources
+    to: .
   - from: out/THIRD_PARTY_NOTICES.txt
     to: THIRD_PARTY_NOTICES.txt
   - from: ../../LICENSE
     to: LICENSE.txt
-extraResources:
-  - from: resources
-    to: .
 fileAssociations:
   - ext: mimik
     name: Mimik guide
@@ -44,6 +52,7 @@ mac:
   entitlementsInherit: resources/entitlements.mac.plist
   extendInfo:
     NSMicrophoneUsageDescription: Mimik listens while you narrate a recording, when you turn narration on.
+    LSMinimumSystemVersion: "11.0"
 win:
   target:
     - nsis
@@ -58,8 +67,9 @@ nsis:
 linux:
   executableName: mimik
   category: Utility
+  synopsis: Step-by-step guides from your clicks
   artifactName: ${productName}-${version}-${arch}.${ext}
-  icon: linux/icon512.png
+  icon: linux/icons
   target:
     - AppImage
     - deb

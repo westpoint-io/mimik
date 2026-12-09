@@ -42,14 +42,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: pnpm
 
-      - run: sudo apt-get update && sudo apt-get install -y xvfb libxkbcommon-dev
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libxkbcommon-dev openbox at-spi2-core dbus-x11 x11-utils
 
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
@@ -90,3 +90,9 @@ jobs:
 
       - name: Overlay check
         run: xvfb-run -a pnpm --filter @mimik/desktop check:overlay
+
+      - name: Capture check on X11, with a stale Wayland variable
+        run: dbus-run-session -- xvfb-run -a sh -c 'openbox & pnpm --filter @mimik/desktop check:capture'
+        env:
+          XDG_SESSION_TYPE: x11
+          WAYLAND_DISPLAY: wayland-0

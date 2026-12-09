@@ -198,7 +198,8 @@ export class CaptureOverlay {
 
   ignores(point: { x: number; y: number }): boolean {
     return this.windows().some((win) => {
-      if (!win.isVisible() || win === this.boundary) return false;
+      if (win === this.boundary) return false;
+      if (!win.isVisible() && !this.hiding?.shown.includes(win)) return false;
       const b = win.getBounds();
       return point.x >= b.x && point.y >= b.y && point.x < b.x + b.width && point.y < b.y + b.height;
     });
@@ -374,12 +375,19 @@ export class CaptureOverlay {
   private async begin(): Promise<void> {
     if (this.starting) return;
     this.starting = true;
-    this.arm();
-    const frame = await (this.options.introFrame?.() ?? Promise.resolve(this.displayUnderCursor())).catch(() =>
-      this.displayUnderCursor(),
-    );
-    const finished = await this.playIntro(frame);
-    this.starting = false;
+    let finished = false;
+    try {
+      this.arm();
+      const frame = await (this.options.introFrame?.() ?? Promise.resolve(this.displayUnderCursor())).catch(() =>
+        this.displayUnderCursor(),
+      );
+      finished = await this.playIntro(frame);
+    } catch (error) {
+      process.stderr.write(`overlay failed to start capture: ${error}\n`);
+    } finally {
+      this.starting = false;
+      this.broadcast();
+    }
     if (!finished || this.state !== CaptureState.ARMED) return;
     const target = this.options.insert?.();
     this.capture.send({

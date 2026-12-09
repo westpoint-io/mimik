@@ -160,12 +160,22 @@ settings:
   protocolOpenai: OpenAI
   protocolAnthropic: Anthropic
   noServer: Адрес сервера ещё не указан.
+  voiceServerNeedsOpenai: "Для озвучки нужен сервер, совместимый с OpenAI."
+  transcriptionModel: "Модель транскрибации"
   noKeyFor: Ключа $1 ещё нет.
   addOneInKeys: Добавьте его в разделе «API-ключи».
   addKey: Добавить ключ
   noKey: Нет ключа
   voiceover: Закадровый голос для видео
   voiceoverHint: Mimik зачитывает текст каждого шага поверх экспортированного видео.
+  voiceoverServerNeedsOpenai: "Для закадрового голоса нужен сервер, совместимый с OpenAI."
+  voiceSample: "Проверить голос"
+  voiceSampleStop: "Остановить"
+  voiceSampleLoading: "Создаём пробу…"
+  voiceSampleText: "Так будет звучать закадровый голос ваших руководств."
+  voiceSampleFailed: "Проверка не удалась: $1"
+  voiceSampleUnreadable: "Ответ не является звуком, который Mimik может воспроизвести."
+  voiceSampleCheckVoice: "Сервер не указал причину. Проверьте, что у этой модели есть голос с таким именем."
   voice: Голос
   voiceNarrationHint: "Проговаривайте свои действия, и Mimik напишет каждый шаг по вашим словам."
   voiceNarration: Озвучка
@@ -222,6 +232,7 @@ settings:
   reportBug: "Сообщить об ошибке"
   machineTranslated: "Этот язык переведён с помощью ИИ, поэтому некоторые фразы могут звучать неточно. Нашли ошибку? Откройте pull request на GitHub."
   fixTranslation: "Исправить перевод"
+  languageBeta: "Бета"
   aboutSection: "О Mimik"
   appearance: "Оформление"
   appearanceHint: "Светлое, тёмное или как в системе."
@@ -369,6 +380,8 @@ confirmDelete:
   confirm: Удалить безвозвратно
 
 editor:
+  guideHost: Адрес сайта
+  guideHostInvalid: "Введите веб-адрес, например https://example.com"
   backToLibrary: Назад к библиотеке
   openInDashboard: Открыть
   openInDashboardHint: "Откройте в дашборде, чтобы редактировать или экспортировать"
@@ -396,7 +409,18 @@ editor:
   stepCopied: "1 шаг скопирован из «$2»"
   stepsCopied: "Шаги ($1) скопированы из «$2»"
   newStep: Новый
+  replayUnconfirmed: "Возможно, этот клик не дошёл до страницы во время записи."
   copyScreenshot: Копировать скриншот
+  screenshotCopied: Скопировано
+  copyScreenshotFailed: Не удалось скопировать скриншот. Попробуйте ещё раз.
+  duplicate: Дублировать
+  duplicateStep: Дублировать шаг
+  duplicateBelow: Дублировать ниже
+  duplicateAbove: Дублировать выше
+  duplicateToStep: Номер шага
+  duplicateGo: ОК
+  duplicateLandsAt: "шаг $1"
+  duplicateFailed: Не удалось создать копию. Попробуйте ещё раз.
   noScreenshot: Нет скриншота
   edit: Редактировать
   done: Готово
@@ -574,7 +598,7 @@ exportPreview:
   audio: Звук
   audioSilent: Без звука
   audioNarrated: С озвучкой
-  voiceoverNoKey: "Добавьте ключ OpenAI или ElevenLabs в настройках, чтобы озвучивать видео."
+  voiceoverNoKey: "Добавьте ключ для закадрового голоса или свой сервер в настройках, чтобы озвучивать видео."
   videoLength: Длина видео $1
   videoLengthVoice: Длина видео $1 → $2 с закадровым голосом
   voiceoverCost: "Фрагментов: $1 · около $2 символов для синтеза"
@@ -660,7 +684,7 @@ onboarding:
   letterWorld: "Больше всего в работе над Mimik нас радует то, как им пользуются люди по всему миру. Надеемся, он и дальше будет экономить вам время и деньги, а ваши данные останутся там, где им место: у вас. Есть идея, пожелание или отзыв? $1. Мы читаем каждое сообщение."
   letterSayHi: "Заходите поздороваться на GitHub"
   letterNewsTitle: "🚀 Большая новость: вышел Mimik Desktop!"
-  letterNewsBody: "Всё, что вы любите в расширении Mimik, теперь прямо на вашем компьютере. Уже доступно для Windows, версия для Mac скоро."
+  letterNewsBody: "Всё, что вы любите в расширении Mimik, теперь прямо на вашем компьютере."
   letterNewsAction: "Скачать Mimik Desktop"
   letterPromiseTitle: "Сначала обещание"
   letterPromise: "Mimik всегда будет бесплатным и под лицензией MIT. Никаких подвохов и платного доступа в будущем. Это наше обещание вам и замечательному сообществу, которое растёт вокруг проекта."
@@ -786,12 +810,14 @@ voice:
   narrated: Озвучка добавлена к $1 шагу.
   narratedPlural: Озвучка добавлена к $1 шагам.
   narratedNone: "Озвучка не совпала ни с одним шагом, описания не изменились."
+  narratedUnscored: "Сервер не вернул оценки уверенности, поэтому озвучка не использована."
   guideSafe: Ваш гайд и скриншоты в порядке. Потеряна только озвучка.
   openSettings: Открыть настройки
   errorPermissionDenied: "Доступ к микрофону заблокирован, поэтому ничего не было озвучено."
   errorNoDevice: "Микрофон не найден, поэтому ничего не было озвучено."
   errorNoAudio: "Микрофон не записал звука, поэтому транскрибировать было нечего."
   errorMissingApiKey: Для озвучки нужен провайдер транскрипции и API-ключ.
+  errorServerNotReady: "Для озвучки нужен адрес сервера с протоколом OpenAI."
   errorStreamEnded: "Микрофон остановился посреди записи, поэтому озвучка закончилась раньше."
   errorNotRecording: "Озвучка не работала, поэтому транскрибировать было нечего."
   errorAlreadyRecording: "Озвучка уже работала, поэтому эта запись не была озвучена."

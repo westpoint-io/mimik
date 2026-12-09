@@ -38,8 +38,6 @@ export interface ElementRect {
   height: number
 }
 
-export declare function enableAccessibility(): void
-
 export declare function floatAboveShell(window: number): void
 
 export declare function focusedElement(): Promise<UiElement | null>
@@ -63,11 +61,19 @@ export declare function isSupported(): boolean
 
 export declare function keyLabel(keycode: number): string | null
 
+export declare function openMenus(): Array<ElementRect>
+
 export declare function releaseWebContent(): void
 
 export declare function resolveKey(keycode: number, shift: boolean, ctrl: boolean, alt: boolean): string | null
 
+export declare function restoreAccessibility(marker: string): void
+
+export declare function settleAccessibility(): void
+
 export declare function startInputHook(callback: (event: HookEvent) => void): void
+
+export declare function turnOnAccessibility(marker: string): Promise<void>
 
 export interface UiElement {
   role?: string
@@ -81,5 +87,7 @@ export interface UiElement {
   ancestors: Array<ElementNode>
   children: Array<ElementNode>
 }
+
+export declare function wakeApps(): void
 
 export declare function windowAt(x: number, y: number): ActiveWindow | null

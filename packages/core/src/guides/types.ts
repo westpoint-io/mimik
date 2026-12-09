@@ -44,6 +44,7 @@ export interface Step {
   descriptionSource?: DescriptionSource;
   narratedDescription?: string;
   aiPending?: boolean;
+  replayUnconfirmed?: boolean;
   blockType?: BlockType;
   calloutVariant?: CalloutVariant;
   calloutColor?: string;
@@ -90,6 +91,7 @@ export interface Settings {
   voiceProvider: VoiceProvider;
   voiceApiKey: string;
   voiceMicrophoneId: string;
+  voiceServerModel: string;
   voiceLanguage: string;
   voiceoverProvider: VoiceoverProviderKey;
   voiceoverApiKeys: VoiceoverApiKeys;

@@ -1,6 +1,7 @@
 #![deny(clippy::all)]
 
 use napi::bindgen_prelude::AsyncTask;
+use napi::bindgen_prelude::Object;
 use napi::{Env, Result, Task};
 use napi_derive::napi;
 
@@ -190,10 +191,49 @@ pub fn release_web_content() {
   platform::release_web_content();
 }
 
-#[napi]
-pub fn enable_accessibility() {
+fn settled(_: Env) -> Result<()> {
+  Ok(())
+}
+
+#[napi(ts_return_type = "Promise<void>")]
+pub fn turn_on_accessibility(env: &Env, marker: String) -> Result<Object<'_>> {
+  let (deferred, promise) = env.create_deferred::<(), fn(Env) -> Result<()>>()?;
   #[cfg(target_os = "linux")]
-  std::thread::spawn(atspi::enable);
+  atspi::turn_on(marker, Box::new(move || deferred.resolve(settled)));
+  #[cfg(not(target_os = "linux"))]
+  {
+    drop(marker);
+    deferred.resolve(settled);
+  }
+  Ok(promise)
+}
+
+#[napi]
+pub fn restore_accessibility(marker: String) {
+  #[cfg(target_os = "linux")]
+  atspi::restore(marker);
+  #[cfg(not(target_os = "linux"))]
+  drop(marker);
+}
+
+#[napi]
+pub fn settle_accessibility() {
+  #[cfg(target_os = "linux")]
+  atspi::settle();
+}
+
+#[napi]
+pub fn wake_apps() {
+  #[cfg(target_os = "linux")]
+  std::thread::spawn(atspi::wake_apps);
+}
+
+#[napi]
+pub fn open_menus() -> Vec<ElementRect> {
+  #[cfg(target_os = "linux")]
+  return atspi::open_menus();
+  #[cfg(not(target_os = "linux"))]
+  Vec::new()
 }
 
 #[napi]

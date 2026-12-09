@@ -98,9 +98,9 @@ export async function releaseWebContent(): Promise<void> {
   native?.releaseWebContent();
 }
 
-export async function enableAccessibility(): Promise<void> {
+export async function wakeApps(): Promise<void> {
   const native = await load();
-  native?.enableAccessibility();
+  native?.wakeApps();
 }
 
 export async function elementLookupAvailable(): Promise<boolean> {

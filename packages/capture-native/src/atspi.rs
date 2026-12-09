@@ -1,20 +1,25 @@
 use std::collections::HashMap;
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{mpsc, Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 use x11rb::connection::Connection as _;
+use x11rb::protocol::res::{ClientIdMask, ClientIdSpec, ConnectionExt as _};
 use x11rb::protocol::xproto::{AtomEnum, ConnectionExt as _, MapState, Window};
 use x11rb::rust_connection::RustConnection;
 use zbus::blocking::Connection;
 use zbus::zvariant::{DynamicType, OwnedObjectPath, OwnedValue, Value};
 
 use crate::atspimap::{
-  control_role_mask, control_roles, has_state, menu_item_mask, role, state_set, PASSWORD_TEXT, STATE_ACTIVE,
-  STATE_FOCUSED, STATE_SELECTED, STATE_SHOWING,
+  control_role_mask, control_roles, expansion, has_state, keeps_bus_on, menu_entry_mask, menu_item_mask,
+  role, state_set, PASSWORD_TEXT, STATE_ACTIVE, STATE_FOCUSED, STATE_SELECTED, STATE_SHOWING,
 };
-use crate::hit::{is_control, is_label, smallest_under, Bounds, PROMOTE_DEPTH};
+use crate::hit::{
+  dropdown_takes, in_row, is_control, is_dropdown_part, is_label, is_option, smallest_under, within, Bounds,
+  PROMOTE_DEPTH,
+};
 use crate::{ElementNode, ElementRect, UiElement};
 
 const ACCESSIBLE: &str = "org.a11y.atspi.Accessible";
@@ -32,6 +37,7 @@ const GTK4: &str = "GTK";
 const CALL_TIMEOUT: Duration = Duration::from_millis(300);
 const MAX_DEPTH: usize = 40;
 const MAX_ANCESTORS: usize = 4;
+const DROPDOWN_DEPTH: usize = 3;
 const MAX_CHILDREN: usize = 12;
 const MAX_VALUE: i32 = 2000;
 const FOCUS_SEARCH_LIMIT: usize = 600;
@@ -51,6 +57,10 @@ const SHELL_PATH: &str = "/org/gnome/Shell";
 const CONTENT_LIMIT: usize = 40;
 const WINDOW_LIMIT: usize = 8;
 const WAKE_WAIT: Duration = Duration::from_millis(2500);
+const A11Y_BUS: &str = "org.a11y.Bus";
+const A11Y_PATH: &str = "/org/a11y/bus";
+const STATUS: &str = "org.a11y.Status";
+const STATUS_TIMEOUT: Duration = Duration::from_secs(2);
 const WAKE_POLL: Duration = Duration::from_millis(100);
 const SHELL_SEARCH_LIMIT: usize = 400;
 const OVERLAY_LIMIT: usize = 12;
@@ -68,6 +78,31 @@ struct Session {
 
 static SESSION: Mutex<Option<Session>> = Mutex::new(None);
 static FOCUSED: Mutex<Option<Reference>> = Mutex::new(None);
+
+struct BusOn {
+  bus: Connection,
+  changes: Arc<Mutex<Vec<bool>>>,
+}
+
+static BUS_ON: Mutex<Option<BusOn>> = Mutex::new(None);
+
+enum BusJob {
+  TurnOn {
+    marker: String,
+    ticket: u64,
+    done: Box<dyn FnOnce() + Send>,
+  },
+  Restore {
+    marker: String,
+  },
+  Settle {
+    done: mpsc::Sender<()>,
+  },
+}
+
+static BUS_JOBS: OnceLock<mpsc::Sender<BusJob>> = OnceLock::new();
+static RESTORES: AtomicU64 = AtomicU64::new(0);
+const SETTLE_LIMIT: Duration = Duration::from_secs(5);
 
 type EventBody = (String, i32, i32, OwnedValue, HashMap<String, OwnedValue>);
 
@@ -198,13 +233,7 @@ impl Node {
 fn connect() -> Option<Connection> {
   let session = Connection::session().ok()?;
   let address: String = session
-    .call_method(
-      Some("org.a11y.Bus"),
-      "/org/a11y/bus",
-      Some("org.a11y.Bus"),
-      "GetAddress",
-      &(),
-    )
+    .call_method(Some(A11Y_BUS), A11Y_PATH, Some(A11Y_BUS), "GetAddress", &())
     .ok()?
     .body()
     .deserialize()
@@ -216,22 +245,175 @@ fn connect() -> Option<Connection> {
     .ok()
 }
 
-pub fn enable() {
-  with_session(|_| Some(()));
-  let Ok(session) = Connection::session() else {
+fn status_bus() -> Option<Connection> {
+  zbus::blocking::connection::Builder::session()
+    .ok()?
+    .method_timeout(STATUS_TIMEOUT)
+    .build()
+    .ok()
+}
+
+fn status(bus: &Connection, name: &str) -> Option<bool> {
+  let reply = bus
+    .call_method(
+      Some(A11Y_BUS),
+      A11Y_PATH,
+      Some(PROPERTIES),
+      "Get",
+      &(STATUS, name),
+    )
+    .ok()?;
+  let value: OwnedValue = reply.body().deserialize().ok()?;
+  bool::try_from(value).ok()
+}
+
+fn set_enabled(bus: &Connection, on: bool) -> bool {
+  bus
+    .call_method(
+      Some(A11Y_BUS),
+      A11Y_PATH,
+      Some(PROPERTIES),
+      "Set",
+      &(STATUS, "IsEnabled", Value::from(on)),
+    )
+    .is_ok()
+}
+
+fn watch(bus: &Connection) -> Option<Arc<Mutex<Vec<bool>>>> {
+  let rule = zbus::MatchRule::builder()
+    .msg_type(zbus::message::Type::Signal)
+    .interface(PROPERTIES)
+    .ok()?
+    .member("PropertiesChanged")
+    .ok()?
+    .path(A11Y_PATH)
+    .ok()?
+    .build();
+  let messages = zbus::blocking::MessageIterator::for_match_rule(rule, bus, None).ok()?;
+  let changes = Arc::new(Mutex::new(Vec::new()));
+  let seen = Arc::clone(&changes);
+  std::thread::spawn(move || {
+    for message in messages.flatten() {
+      let Ok((interface, changed, _)) = message
+        .body()
+        .deserialize::<(String, HashMap<String, OwnedValue>, Vec<String>)>()
+      else {
+        continue;
+      };
+      let Some(on) = changed
+        .get("IsEnabled")
+        .and_then(|value| value.try_clone().ok())
+        .and_then(|value| bool::try_from(value).ok())
+      else {
+        continue;
+      };
+      if interface == STATUS {
+        seen
+          .lock()
+          .unwrap_or_else(|poisoned| poisoned.into_inner())
+          .push(on);
+      }
+    }
+  });
+  Some(changes)
+}
+
+fn switch_on(marker: &str) {
+  let mut slot = BUS_ON.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+  if slot.is_some() {
+    return;
+  }
+  let Some(bus) = status_bus() else {
     return;
   };
-  let _ = session.call_method(
-    Some("org.a11y.Bus"),
-    "/org/a11y/bus",
-    Some(PROPERTIES),
-    "Set",
-    &("org.a11y.Status", "IsEnabled", Value::from(true)),
-  );
+  if status(&bus, "IsEnabled") != Some(false) {
+    return;
+  }
+  let Some(changes) = watch(&bus) else {
+    return;
+  };
+  if set_enabled(&bus, true) {
+    let _ = std::fs::write(marker, "");
+    *slot = Some(BusOn { bus, changes });
+  } else {
+    let _ = bus.close();
+  }
+}
+
+fn switch_back(marker: &str) {
+  let mut slot = BUS_ON.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+  let on = slot.take();
+  if on.is_none() && !std::path::Path::new(marker).exists() {
+    return;
+  }
+  let Some(bus) = on.as_ref().map(|on| on.bus.clone()).or_else(status_bus) else {
+    return;
+  };
+  let changes = on
+    .as_ref()
+    .map(|on| {
+      on.changes
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone()
+    })
+    .unwrap_or_default();
+  let screen_reader = status(&bus, "ScreenReaderEnabled").unwrap_or(false);
+  if !keeps_bus_on(&changes, screen_reader) {
+    set_enabled(&bus, false);
+  }
+  let _ = std::fs::remove_file(marker);
+  let _ = bus.close();
+}
+
+fn bus_jobs() -> &'static mpsc::Sender<BusJob> {
+  BUS_JOBS.get_or_init(|| {
+    let (jobs, queue) = mpsc::channel();
+    std::thread::spawn(move || {
+      for job in queue {
+        match job {
+          BusJob::TurnOn { marker, ticket, done } => {
+            if RESTORES.load(Ordering::SeqCst) == ticket {
+              switch_on(&marker);
+            }
+            done();
+          }
+          BusJob::Restore { marker } => switch_back(&marker),
+          BusJob::Settle { done } => {
+            let _ = done.send(());
+          }
+        }
+      }
+    });
+    jobs
+  })
+}
+
+pub fn turn_on(marker: String, done: Box<dyn FnOnce() + Send>) {
+  let ticket = RESTORES.load(Ordering::SeqCst);
+  let _ = bus_jobs().send(BusJob::TurnOn { marker, ticket, done });
+}
+
+pub fn restore(marker: String) {
+  RESTORES.fetch_add(1, Ordering::SeqCst);
+  let _ = bus_jobs().send(BusJob::Restore { marker });
+}
+
+pub fn settle() {
+  let (done, finished) = mpsc::channel();
+  if bus_jobs().send(BusJob::Settle { done }).is_ok() {
+    let _ = finished.recv_timeout(SETTLE_LIMIT);
+  }
 }
 
 fn wake(app: &Node) {
   let _: Option<HashMap<String, String>> = app.call(ACCESSIBLE, "GetAttributes", &());
+}
+
+pub fn wake_apps() {
+  for app in with_session(|session| Some(apps(session))).unwrap_or_default() {
+    wake(&app);
+  }
 }
 
 fn wake_sleeping(session: &Session) {
@@ -348,6 +530,16 @@ fn owner_of(session: &Session, app: &Node) -> Option<u32> {
     .and_then(|reply| reply.body().deserialize().ok())
 }
 
+fn sandbox_of(pid: u32) -> Option<String> {
+  let cgroup = std::fs::read_to_string(format!("/proc/{pid}/cgroup")).ok()?;
+  let scope = cgroup
+    .lines()
+    .find_map(|line| line.strip_prefix("0::"))?
+    .rsplit('/')
+    .next()?;
+  scope.starts_with("app-flatpak-").then(|| scope.to_string())
+}
+
 fn has_window(app: &Node) -> bool {
   app
     .children()
@@ -359,10 +551,20 @@ fn app_for(session: &mut Session, pid: u32) -> Option<Node> {
   if let Some(found) = session.apps.get(&pid) {
     return Node::new(&session.bus, found.clone());
   }
-  let owned: Vec<Node> = apps(session)
-    .into_iter()
+  let all = apps(session);
+  let mut owned: Vec<Node> = all
+    .iter()
     .filter(|app| owner_of(session, app) == Some(pid))
+    .cloned()
     .collect();
+  if owned.is_empty() {
+    if let Some(sandbox) = sandbox_of(pid) {
+      owned = all
+        .into_iter()
+        .filter(|app| owner_of(session, app).and_then(sandbox_of).as_deref() == Some(sandbox.as_str()))
+        .collect();
+    }
+  }
   let chosen = match owned.len() {
     0 => return None,
     1 => owned.into_iter().next()?,
@@ -372,8 +574,8 @@ fn app_for(session: &mut Session, pid: u32) -> Option<Node> {
       .cloned()
       .or_else(|| owned.into_iter().next())?,
   };
+  wake(&chosen);
   if !has_window(&chosen) {
-    wake(&chosen);
     let deadline = std::time::Instant::now() + WAKE_WAIT;
     while !has_window(&chosen) && std::time::Instant::now() < deadline {
       std::thread::sleep(WAKE_POLL);
@@ -421,6 +623,19 @@ fn contains(conn: &RustConnection, root: Window, window: Window, x: i32, y: i32)
     && (top..top + i32::from(geometry.height)).contains(&y)
 }
 
+fn client_pid(conn: &RustConnection, window: Window) -> Option<u32> {
+  let spec = ClientIdSpec {
+    client: window,
+    mask: ClientIdMask::LOCAL_CLIENT_PID,
+  };
+  let reply = conn.res_query_client_ids(&[spec]).ok()?.reply().ok()?;
+  reply
+    .ids
+    .iter()
+    .find(|id| id.spec.mask == ClientIdMask::LOCAL_CLIENT_PID)
+    .and_then(|id| id.value.first().copied())
+}
+
 struct Target {
   pid: u32,
   origin: (i32, i32),
@@ -430,7 +645,9 @@ struct Target {
 }
 
 fn target(conn: &RustConnection, root: Window, window: Window) -> Option<Target> {
-  let pid = *property32(conn, window, b"_NET_WM_PID", AtomEnum::CARDINAL)?.first()?;
+  let pid = property32(conn, window, b"_NET_WM_PID", AtomEnum::CARDINAL)
+    .and_then(|values| values.first().copied())
+    .or_else(|| client_pid(conn, window))?;
   let origin = conn
     .translate_coordinates(window, root, 0, 0)
     .ok()?
@@ -456,6 +673,53 @@ fn target(conn: &RustConnection, root: Window, window: Window) -> Option<Target>
   })
 }
 
+fn is_menu(conn: &RustConnection, window: Window) -> bool {
+  let kinds = property32(conn, window, b"_NET_WM_WINDOW_TYPE", AtomEnum::ATOM).unwrap_or_default();
+  kinds.iter().any(|atom| {
+    conn
+      .get_atom_name(*atom)
+      .ok()
+      .and_then(|cookie| cookie.reply().ok())
+      .is_some_and(|reply| {
+        let name = String::from_utf8_lossy(&reply.name);
+        name.contains("MENU") || name.contains("COMBO")
+      })
+  })
+}
+
+pub fn open_menus() -> Vec<ElementRect> {
+  let Some((conn, root)) = x_root() else {
+    return Vec::new();
+  };
+  let Some(tree) = conn.query_tree(root).ok().and_then(|cookie| cookie.reply().ok()) else {
+    return Vec::new();
+  };
+  tree
+    .children
+    .into_iter()
+    .filter_map(|window| {
+      let attributes = conn.get_window_attributes(window).ok()?.reply().ok()?;
+      if !attributes.override_redirect
+        || attributes.map_state != MapState::VIEWABLE
+        || !is_menu(&conn, window)
+      {
+        return None;
+      }
+      let found = target(&conn, root, window)?;
+      if found.pid == std::process::id() {
+        return None;
+      }
+      let geometry = conn.get_geometry(window).ok()?.reply().ok()?;
+      Some(ElementRect {
+        x: f64::from(found.origin.0),
+        y: f64::from(found.origin.1),
+        width: f64::from(geometry.width),
+        height: f64::from(geometry.height),
+      })
+    })
+    .collect()
+}
+
 fn popup_at(conn: &RustConnection, root: Window, x: i32, y: i32) -> Option<Target> {
   let tree = conn.query_tree(root).ok()?.reply().ok()?;
   for window in tree.children.into_iter().rev() {
@@ -466,18 +730,7 @@ fn popup_at(conn: &RustConnection, root: Window, x: i32, y: i32) -> Option<Targe
     if !attributes.override_redirect {
       return None;
     }
-    let kinds = property32(conn, window, b"_NET_WM_WINDOW_TYPE", AtomEnum::ATOM).unwrap_or_default();
-    let menu = kinds.iter().any(|atom| {
-      conn
-        .get_atom_name(*atom)
-        .ok()
-        .and_then(|cookie| cookie.reply().ok())
-        .is_some_and(|reply| {
-          let name = String::from_utf8_lossy(&reply.name);
-          name.contains("MENU") || name.contains("COMBO")
-        })
-    });
-    if !menu {
+    if !is_menu(conn, window) {
       continue;
     }
     let geometry = conn.get_geometry(window).ok()?.reply().ok()?;
@@ -753,11 +1006,101 @@ fn controls_under(window: &Node, x: i32, y: i32) -> Option<Node> {
   matching_under(window, control_role_mask(), x, y)
 }
 
+fn dropdown_of(part: &Node) -> Option<(Node, Node)> {
+  let mut list = part.clone();
+  let mut current = part.parent();
+  for _ in 0..DROPDOWN_DEPTH {
+    let node = current?;
+    if role_name(&node).as_deref() == Some("combobox") {
+      return Some((node, list));
+    }
+    current = node.parent();
+    list = node;
+  }
+  None
+}
+
+fn expansion_of(dropdown: &Node) -> Option<bool> {
+  dropdown
+    .call(ACCESSIBLE, "GetState", &())
+    .and_then(|states: Vec<u32>| expansion(&states))
+}
+
+fn dropdown_owning(part: &Node, x: i32, y: i32) -> Option<Node> {
+  let role = role_name(part);
+  if !is_dropdown_part(role.as_deref()) {
+    return None;
+  }
+  let (dropdown, list) = dropdown_of(part)?;
+  let expanded = expansion_of(&dropdown);
+  let on_dropdown = dropdown.extents().is_some_and(|rect| covers(&rect, x, y));
+  let on_option = is_option(role.as_deref()) && in_row(bounds(part), bounds(&list), x, y);
+  dropdown_takes(expanded, on_dropdown, on_option).then_some(dropdown)
+}
+
+fn in_open_dropdown_row(item: &Node, item_bounds: Bounds, x: i32, y: i32) -> bool {
+  dropdown_of(item).is_some_and(|(dropdown, list)| {
+    expansion_of(&dropdown) == Some(true) && in_row(item_bounds, bounds(&list), x, y)
+  })
+}
+
+fn popup_item_under(app: &Node, target: &Target, x: i32, y: i32) -> Option<Node> {
+  let (width, height) = target.popup?;
+  let window = app
+    .children()
+    .into_iter()
+    .find(|window| has_state(&window.states(), STATE_SHOWING));
+  if placement(app, window.as_ref(), target).1 == WINDOW {
+    return None;
+  }
+  let popup = (
+    target.origin.0,
+    target.origin.1,
+    target.origin.0 + width,
+    target.origin.1 + height,
+  );
+  let found: Vec<(Node, Bounds)> = showing(app, menu_entry_mask())
+    .into_iter()
+    .filter(|(item, bounds)| {
+      within(*bounds, popup)
+        && item.parent().and_then(|parent| role_name(&parent)).as_deref() != Some("menubar")
+    })
+    .collect();
+  let boxes: Vec<Bounds> = found.iter().map(|(_, bounds)| *bounds).collect();
+  smallest_under(&boxes, x, y).map(|index| found[index].0.clone())
+}
+
 fn menu_item_under(window: &Node, x: i32, y: i32) -> Option<Node> {
-  matching_under(window, menu_item_mask(), x, y)
+  let found = showing(window, menu_item_mask());
+  let boxes: Vec<Bounds> = found.iter().map(|(_, bounds)| *bounds).collect();
+  if let Some(index) = smallest_under(&boxes, x, y) {
+    let item = &found[index].0;
+    return Some(dropdown_owning(item, x, y).unwrap_or_else(|| item.clone()));
+  }
+  found
+    .into_iter()
+    .find(|(item, bounds)| in_open_dropdown_row(item, *bounds, x, y))
+    .map(|(item, _)| item)
+}
+
+fn bounds(node: &Node) -> Bounds {
+  node.extents().map_or((0, 0, 0, 0), |rect| {
+    (
+      rect.x as i32,
+      rect.y as i32,
+      (rect.x + rect.width) as i32,
+      (rect.y + rect.height) as i32,
+    )
+  })
 }
 
 fn matching_under(window: &Node, roles: Vec<i32>, x: i32, y: i32) -> Option<Node> {
+  let found = showing(window, roles);
+  let boxes: Vec<Bounds> = found.iter().map(|(_, bounds)| *bounds).collect();
+  smallest_under(&boxes, x, y).map(|index| found[index].0.clone())
+}
+
+fn showing(window: &Node, roles: Vec<i32>) -> Vec<(Node, Bounds)> {
   let rule: MatchRule = (
     state_set(STATE_SHOWING),
     MATCH_ALL,
@@ -769,29 +1112,21 @@ fn matching_under(window: &Node, roles: Vec<i32>, x: i32, y: i32) -> Option<Node
     MATCH_NONE,
     false,
   );
-  let found: Vec<Reference> = window.call(
-    COLLECTION,
-    "GetMatches",
-    &(rule, SORT_CANONICAL, CONTROL_SCAN_LIMIT, true),
-  )?;
-  let nodes: Vec<Node> = found
+  let found: Vec<Reference> = window
+    .call(
+      COLLECTION,
+      "GetMatches",
+      &(rule, SORT_CANONICAL, CONTROL_SCAN_LIMIT, true),
+    )
+    .unwrap_or_default();
+  found
     .into_iter()
     .filter_map(|reference| window.related(reference))
-    .collect();
-  let boxes: Vec<Bounds> = nodes
-    .iter()
     .map(|node| {
-      node.extents().map_or((0, 0, 0, 0), |rect| {
-        (
-          rect.x as i32,
-          rect.y as i32,
-          (rect.x + rect.width) as i32,
-          (rect.y + rect.height) as i32,
-        )
-      })
+      let found = bounds(&node);
+      (node, found)
     })
-    .collect();
-  smallest_under(&boxes, x, y).map(|index| nodes[index].clone())
+    .collect()
 }
 
 fn unresolved(node: &Node) -> bool {
@@ -1006,10 +1341,18 @@ pub fn element_at_point(x: i32, y: i32) -> Option<UiElement> {
     if let Some(found) = shell_overlay(session, x, y) {
       return Some(full(&promoted(found)));
     }
-    let popup = popup_at(&conn, root, x, y).and_then(|target| popup_root(session, &target));
+    let menu = popup_at(&conn, root, x, y);
+    let popup = menu.as_ref().and_then(|target| popup_root(session, target));
     let window = match popup {
       Some(found) => found,
       None => {
+        let item = menu.and_then(|target| {
+          let app = app_for(session, target.pid)?;
+          popup_item_under(&app, &target, x, y)
+        });
+        if let Some(item) = item {
+          return Some(full(&item));
+        }
         let target = target_at(&conn, root, x, y).filter(|found| found.pid != std::process::id())?;
         let app = app_for(session, target.pid)?;
         window_under(&app, &target, x, y)?
@@ -1025,6 +1368,7 @@ pub fn element_at_point(x: i32, y: i32) -> Option<UiElement> {
       hit
     };
     let hit = menu_item_under(&window, x, y).unwrap_or(hit);
+    let hit = dropdown_owning(&hit, x, y).unwrap_or(hit);
     Some(full(&hit))
   })
 }

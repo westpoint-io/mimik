@@ -39,9 +39,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: pnpm
@@ -64,6 +64,22 @@ jobs:
         run: |
           pnpm build:desktop
           pnpm --filter @mimik/desktop exec electron-builder --mac dmg --"$ARCH" --publish never
+
+      - name: Check the bundle carries no foreign binaries
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          app=$(find apps/desktop/dist -maxdepth 2 -name 'Mimik.app' -print -quit)
+          if [ -z "$app" ]; then echo "No Mimik.app in apps/desktop/dist"; exit 1; fi
+          node apps/desktop/scripts/foreign-binaries.cjs "$app" darwin "$ARCH"
+
+          loose=$(/bin/ls "$app/Contents" | grep -vxE '_CodeSignature|CodeResources|Frameworks|Info\.plist|MacOS|PkgInfo|Resources|Library|XPCServices|PlugIns|Helpers|version\.plist|embedded\.provisionprofile' || true)
+          if [ -n "$loose" ]; then
+            echo "Unexpected entries directly in Contents/, which Gatekeeper evaluates as code:"
+            echo "$loose"
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

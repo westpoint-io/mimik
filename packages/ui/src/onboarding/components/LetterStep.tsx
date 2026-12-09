@@ -2,11 +2,13 @@ import { client, i18n } from '@mimik/core/env';
 import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { MascotIcon } from '../../common/components/MascotIcon';
+import { PlatformIcon } from '../../common/components/PlatformIcon';
 import { Button } from '../../components/ui/button';
 import { tabs } from '../../env';
 import { StepNav } from './StepNav';
 
 const REPO_URL = 'https://github.com/westpoint-io/mimik';
+const DOWNLOAD_URL = 'https://mimik.westpoint.io/#install';
 const SLOT = '[[slot]]';
 const PARAGRAPH = 'text-[13.5px] leading-relaxed text-foreground/80';
 const LINK = 'font-semibold text-foreground underline underline-offset-[3px]';
@@ -58,12 +60,22 @@ export function LetterStep({
         </p>
         <p className={PARAGRAPH}>{withSlot('onboarding.letterWorld', link(REPO_URL, 'onboarding.letterSayHi'))}</p>
         {client() === 'extension' && (
-          <div className="flex flex-wrap items-center gap-3.5 rounded-[14px] bg-gradient-to-br from-secondary to-lavender/50 p-4">
-            <div className="min-w-[200px] flex-1">
+          <div className="flex flex-col gap-3 rounded-[14px] bg-gradient-to-br from-secondary to-lavender/50 p-4">
+            <div>
               <p className="text-[15px] font-bold text-foreground">{i18n.t('onboarding.letterNewsTitle')}</p>
               <p className="text-[12.5px] text-foreground/80">{i18n.t('onboarding.letterNewsBody')}</p>
             </div>
-            <Button onClick={() => void tabs.create(`${REPO_URL}/releases/latest`)} className="rounded-[10px]">
+            <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[12.5px] font-medium text-foreground">
+              <span className="flex items-center gap-[7px]">
+                <PlatformIcon platform="windows" />
+                Windows
+              </span>
+              <span className="flex items-center gap-[7px]">
+                <PlatformIcon platform="linux" />
+                Linux
+              </span>
+            </div>
+            <Button onClick={() => void tabs.create(DOWNLOAD_URL)} className="w-full rounded-[10px]">
               {i18n.t('onboarding.letterNewsAction')}
               <ArrowRight size={15} />
             </Button>

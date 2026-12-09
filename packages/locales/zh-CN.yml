@@ -160,12 +160,22 @@ settings:
   protocolOpenai: "OpenAI"
   protocolAnthropic: "Anthropic"
   noServer: "尚未填写服务器地址。"
+  voiceServerNeedsOpenai: "语音讲解需要兼容 OpenAI 的服务器。"
+  transcriptionModel: "转录模型"
   noKeyFor: "尚未添加 $1 密钥。"
   addOneInKeys: "请在 API 密钥中添加。"
   addKey: "添加密钥"
   noKey: "无密钥"
   voiceover: "视频配音"
   voiceoverHint: "Mimik 会在导出的视频中朗读每个步骤的文本。"
+  voiceoverServerNeedsOpenai: "配音需要兼容 OpenAI 的服务器。"
+  voiceSample: "试听声音"
+  voiceSampleStop: "停止"
+  voiceSampleLoading: "正在生成试听…"
+  voiceSampleText: "这就是你的指南配音听起来的效果。"
+  voiceSampleFailed: "试听失败：$1"
+  voiceSampleUnreadable: "返回的内容不是 Mimik 能播放的音频。"
+  voiceSampleCheckVoice: "服务器没有说明原因。请确认该模型提供此名称的声音。"
   voice: "语音"
   voiceNarrationHint: "边录边讲，Mimik 会根据你说的内容写出每个步骤。"
   voiceNarration: 语音讲解
@@ -222,6 +232,7 @@ settings:
   reportBug: "报告问题"
   machineTranslated: "此语言由 AI 翻译，部分措辞可能不够准确。发现错误？欢迎在 GitHub 上提交 pull request。"
   fixTranslation: "修正翻译"
+  languageBeta: "测试版"
   aboutSection: "关于"
   appearance: "外观"
   appearanceHint: "浅色、深色或跟随系统。"
@@ -369,6 +380,8 @@ confirmDelete:
   confirm: 永久删除
 
 editor:
+  guideHost: 网站地址
+  guideHostInvalid: "请输入网址，例如 https://example.com"
   backToLibrary: 返回资料库
   openInDashboard: 打开
   openInDashboardHint: 在仪表盘中打开以编辑或导出
@@ -396,7 +409,18 @@ editor:
   stepCopied: "已从“$2”复制 1 个步骤"
   stepsCopied: "已从“$2”复制 $1 个步骤"
   newStep: 新
+  replayUnconfirmed: "录制时这次点击可能没有传到页面。"
   copyScreenshot: 复制截图
+  screenshotCopied: 已复制
+  copyScreenshotFailed: "无法复制截图，请重试。"
+  duplicate: 创建副本
+  duplicateStep: 创建步骤副本
+  duplicateBelow: 在下方创建副本
+  duplicateAbove: 在上方创建副本
+  duplicateToStep: 步骤序号
+  duplicateGo: 确定
+  duplicateLandsAt: "第 $1 步"
+  duplicateFailed: "无法创建副本，请重试。"
   noScreenshot: 无截图
   edit: 编辑
   done: 完成
@@ -574,7 +598,7 @@ exportPreview:
   audio: "音频"
   audioSilent: "静音"
   audioNarrated: "配音"
-  voiceoverNoKey: "在设置中添加 OpenAI 或 ElevenLabs 密钥即可为视频配音。"
+  voiceoverNoKey: "在设置中添加配音密钥或自己的服务器即可为视频配音。"
   videoLength: "视频时长 $1"
   videoLengthVoice: "视频时长 $1 → $2（含配音）"
   voiceoverCost: "$1 段音频 · 约 $2 个字符待合成"
@@ -660,7 +684,7 @@ onboarding:
   letterWorld: "打造 Mimik 最开心的事，就是看到世界各地的人都在用它。希望它继续帮你们省时省钱，也让你们的数据留在该在的地方：你们自己手里。有想法、功能需求或反馈？$1，每一条我们都会认真看。"
   letterSayHi: "来 GitHub 打个招呼"
   letterNewsTitle: "🚀 好消息：Mimik Desktop 来了！"
-  letterNewsBody: "你们喜爱的 Mimik 扩展，现在直接来到桌面。现已支持 Windows，Mac 版即将推出。"
+  letterNewsBody: "你们喜爱的 Mimik 扩展，现在直接来到桌面。"
   letterNewsAction: "下载 Mimik Desktop"
   letterPromiseTitle: "首先，一个承诺"
   letterPromise: "Mimik 将永远免费，并采用 MIT 许可。以后也不会有任何套路或付费墙。这是我们对你们，以及围绕它成长起来的出色社区的承诺。"
@@ -786,12 +810,14 @@ voice:
   narrated: "已为 $1 个步骤添加语音讲解。"
   narratedPlural: "已为 $1 个步骤添加语音讲解。"
   narratedNone: "没有语音讲解匹配到任何步骤。"
+  narratedUnscored: "你的服务器没有返回置信度分数，因此未使用语音讲解。"
   guideSafe: "你的指南和截图不受影响。"
   openSettings: 打开设置
   errorPermissionDenied: "麦克风访问被阻止。"
   errorNoDevice: "未找到麦克风。"
   errorNoAudio: "麦克风没有采集到声音。"
   errorMissingApiKey: "语音讲解需要转写 API 密钥。"
+  errorServerNotReady: "语音讲解需要使用 OpenAI 协议的服务器地址。"
   errorStreamEnded: "麦克风中途断开。"
   errorNotRecording: "语音讲解未在运行。"
   errorAlreadyRecording: "语音讲解已在运行。"
