@@ -50,7 +50,7 @@
     {
       "name": "content script",
       "path": ".output/chrome-mv3/content-scripts/*.js",
-      "limit": "115 kB"
+      "limit": "113 kB"
     },
     {
       "name": "pages",
