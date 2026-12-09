@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.3.0](https://github.com/westpoint-io/mimik/compare/desktop-v1.2.0...desktop-v1.3.0) (2026-12-09)
+
+### Features
+
+* Linux is a supported platform rather than a beta. Recording needs an X11 session; on Wayland, starting a recording explains that
+* Edit the host a guide's steps point at, so a guide recorded on one address replays on another
+* Duplicate a step inside its own guide
+* Transcribe narration on your own server, with a message when it returns no confidence scores
+* Speak the video voice-over on your own server, and test the voice from its settings
+
+### Bug Fixes
+
+* Finish ends the recording instead of recording one more step
+* On Linux, steps name a dropdown whether it is open or closed, and a menu item clicked outside its window
+* On Linux, an open menu stays whole in a window capture
+* On Linux, elements inside Flatpak apps are found
+* On Linux, the accessibility bus runs off Electron's main thread and only while recording, and accessible apps are woken when a recording starts
+* The packaged app ships the capture addon, so recording works on a fresh install
+* Pressing a draggable element no longer cancels the press, so native drag works again
+* A replayed click the page ignores is flagged on its step
+* Video and GIF number steps from the whole guide when a step has no screenshot, as the PDF does
+* Internal ids stay out of the step context sent to the AI, and a right-click is described as one
+* Step screenshots are drawn only as they come near the viewport
+* Click targets and annotations stay on the screenshot
+
 ## [1.2.0](https://github.com/westpoint-io/mimik/compare/desktop-v1.1.0...desktop-v1.2.0) (2026-11-05)
 
 ### Features
