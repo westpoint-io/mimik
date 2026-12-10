@@ -6,7 +6,7 @@
 
 [English](../../README.md) · [Español](./README.es.md) · [Português (BR)](./README.pt-BR.md) · [Français](./README.fr.md) · **简体中文**
 
-**自动捕获任何浏览器工作流，并生成分步指南。无需账号，没有云端，也不做追踪。**
+**自动捕获任何工作流，无论在浏览器里还是在桌面上，并生成分步指南。无需账号，没有云端，也不做追踪。**
 
 点击录制，完成你的操作，Mimik 会生成一份带标注截图的精美指南。你可以边录边讲解，录完后编辑，然后 replay 或导出。
 
@@ -16,6 +16,7 @@
 [![Manifest V3][mv3-shield]][mv3-link]
 [![100% Local][local-shield]][local-link]
 [![No Account][no-account-shield]][no-account-link]
+[![Desktop][desktop-shield]][desktop-link]
 <br/>
 [![Stars][star-shield]][star-link]
 [![Contributors][contributors-shield]][contributors-link]
@@ -53,7 +54,7 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 开始使用
 
-Mimik 可以在几秒内把任何重复性的浏览器任务变成一份可分享的文档化指南。它完全运行在你的浏览器里。没有后端、没有账号、没有遥测，任何内容都不会离开你的设备。
+Mimik 可以在几秒内把任何重复性的任务变成一份可分享的文档化指南。浏览器扩展录制标签页，桌面应用录制你屏幕上的任何程序。两者都完全运行在你自己的机器上。没有后端、没有账号、没有遥测，任何内容都不会离开你的设备。
 
 无论你是在记录内部工具流程、编写产品教程，还是帮助同事入门，Mimik 都会自动捕获每一次点击、按键和导航，让你专注于真正要完成的工作。
 
@@ -69,7 +70,17 @@ Mimik 可以在几秒内把任何重复性的浏览器任务变成一份可分�
 | Firefox | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-支持英语、西班牙语、巴西葡萄牙语、法语、德语和简体中文。AI 描述语言可以单独设置，所以你可以用英文界面运行 Mimik，同时生成中文指南，或使用任意组合。
+| 桌面端 | 下载 |
+| ------ | ---- |
+| Windows | [`.exe`][desktop-link] |
+| Linux   | [`.deb`、`.AppImage` 或 `.rpm`][desktop-link] |
+| macOS   | 即将推出 |
+
+Linux 安装包仅支持 x86_64，录制需要 X11 会话。在 Ubuntu 24.04 及更高版本上请安装 deb：AppImage 在那里会在启动时关闭。
+
+智能模糊和引导我需要一个实时网页，所以只有扩展支持。其余功能两端都可用。
+
+支持德语、英语、西班牙语、法语、日语、韩语、巴西葡萄牙语、俄语、简体中文和繁体中文。AI 描述语言可以单独设置，所以你可以用英文界面运行 Mimik，同时生成中文指南，或使用任意组合。
 
 > \[!IMPORTANT]
 >
@@ -88,6 +99,8 @@ Mimik 可以在几秒内把任何重复性的浏览器任务变成一份可分�
 ## ✨ 功能
 
 ### 🔒 智能模糊
+
+> 仅扩展支持。智能模糊需要一个实时网页。
 
 智能模糊是录制过程中你主动进入的模式，而不是一直生效的过滤器。点击 **智能模糊** 后捕获会暂停，Mimik 会检测并遮盖页面上的敏感数据（邮箱、电话号码、SSN、信用卡、IP 地址、MAC 地址），点击**完成**之后，该页面的截图会保持遮盖。每个类别都可以独立开关。
 
@@ -141,6 +154,8 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 </div>
 
 ### ▶️ 引导我回放
+
+> 仅扩展支持。引导我需要一个实时网页。
 
 在真实页面上实时回放任何指南。Mimik 会高亮下一步要点击的元素，逐步跟踪进度，并在你完成操作后自动前进。它很适合团队入门培训，也适合自己跟着流程走一遍。
 
@@ -217,11 +232,11 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 ## 🔐 隐私与存储
 
-你的指南、步骤和截图都保存在你的设备上。没有后端、没有账号、没有遥测。你的 API key（如果配置了）不会离开浏览器；它们只会保存在本地，并用于直接调用你选择的服务商。
+你的指南、步骤和截图都保存在你的设备上。没有后端、没有账号、没有遥测。你的 API key（如果配置了）不会离开你的机器；它们只会保存在本地，并用于直接调用你选择的服务商。
 
 如果你在分享指南前需要遮盖个人数据，请先读一下[智能模糊覆盖不到的内容](#-智能模糊)：它无法触及 iframe、shadow DOM，也无法触及画在图片里的文字。
 
-有两类内容会离开浏览器，并且都已在[隐私政策](https://mimik.westpoint.io/privacy/)中说明：网站图标会从 Google favicon 服务获取，这会发送对应网站的域名；可选的 AI、语音讲解和视频配音功能会把文本或音频发送给你配置的服务商 —— 视频配音会在导出时发送每个步骤的文本，且仅在你开启后才会发送。
+有两类内容会离开你的机器，并且都已在[隐私政策](https://mimik.westpoint.io/privacy/)中说明：网站图标会从 Google favicon 服务获取，这会发送对应网站的域名；可选的 AI、语音讲解和视频配音功能会把文本或音频发送给你配置的服务商 —— 视频配音会在导出时发送每个步骤的文本，且仅在你开启后才会发送。
 
 <div align="right">
 
@@ -277,6 +292,9 @@ MIT © [Westpoint](https://github.com/westpoint-io)。详情见 [LICENSE](../../
 
 [issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
 [issues-link]: https://github.com/westpoint-io/mimik/issues
+
+[desktop-shield]: https://img.shields.io/github/v/release/westpoint-io/mimik?filter=desktop-v*&style=flat-square&label=desktop&color=4F46E5&labelColor=1E1B4B
+[desktop-link]: https://github.com/westpoint-io/mimik/releases/latest
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

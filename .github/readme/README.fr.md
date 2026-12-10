@@ -6,7 +6,7 @@
 
 [English](../../README.md) · [Español](./README.es.md) · [Português (BR)](./README.pt-BR.md) · **Français** · [简体中文](./README.zh-CN.md)
 
-**Capture n'importe quel flux dans ton navigateur et transforme-le en guide étape par étape. Pas de compte, pas de cloud, pas de tracking.**
+**Capture n'importe quel flux, dans ton navigateur ou sur ton bureau, et transforme-le en guide étape par étape. Pas de compte, pas de cloud, pas de tracking.**
 
 Clique sur enregistrer, fais ce que tu as à faire, et récupère un guide soigné avec des captures annotées. Modifie, rejoue ou exporte.
 
@@ -16,6 +16,7 @@ Clique sur enregistrer, fais ce que tu as à faire, et récupère un guide soign
 [![Manifest V3][mv3-shield]][mv3-link]
 [![100% Local][local-shield]][local-link]
 [![No Account][no-account-shield]][no-account-link]
+[![Desktop][desktop-shield]][desktop-link]
 <br/>
 [![Stars][star-shield]][star-link]
 [![Contributors][contributors-shield]][contributors-link]
@@ -53,7 +54,7 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 Pour commencer
 
-Mimik transforme n'importe quelle tâche répétitive dans le navigateur en un guide documenté et partageable en quelques secondes. Tout tourne dans ton navigateur. Pas de backend, pas de compte, pas de télémétrie, et rien ne quitte ton appareil.
+Mimik transforme n'importe quelle tâche répétitive en un guide documenté et partageable en quelques secondes. L'extension navigateur enregistre un onglet, et l'application de bureau enregistre n'importe quelle application à l'écran. Les deux tournent entièrement sur ta machine. Pas de backend, pas de compte, pas de télémétrie, et rien ne quitte ton appareil.
 
 Que tu documentes des outils internes, que tu rédiges des tutoriels, ou que tu formes un collègue, Mimik capture chaque clic, frappe et navigation pour que tu puisses te concentrer sur le reste.
 
@@ -69,7 +70,17 @@ Besoin que l'enregistrement regarde ailleurs un instant ? **Pause** arrête la c
 | Firefox    | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge       | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-Disponible en anglais, espagnol, portugais brésilien, français, allemand et chinois simplifié. La langue des descriptions IA se règle séparément, donc tu peux lancer Mimik en anglais et générer les guides en français, ou n'importe quelle combinaison.
+| Bureau | Téléchargement |
+| ------ | -------------- |
+| Windows | [`.exe`][desktop-link] |
+| Linux   | [`.deb`, `.AppImage` ou `.rpm`][desktop-link] |
+| macOS   | Bientôt |
+
+Les paquets Linux sont en x86_64, et l'enregistrement a besoin d'une session X11. Sur Ubuntu 24.04 et plus récent, installe le deb : l'AppImage s'y ferme au lancement.
+
+Le flou intelligent et Guidez-moi ont besoin d'une page web en direct, ils sont donc réservés à l'extension. Tout le reste marche sur les deux.
+
+Disponible en allemand, anglais, espagnol, français, japonais, coréen, portugais brésilien, russe, chinois simplifié et chinois traditionnel. La langue des descriptions IA se règle séparément, donc tu peux lancer Mimik en anglais et générer les guides en français, ou n'importe quelle combinaison.
 
 > \[!IMPORTANT]
 >
@@ -88,6 +99,8 @@ Disponible en anglais, espagnol, portugais brésilien, français, allemand et ch
 ## ✨ Fonctionnalités
 
 ### 🔒 Flou intelligent
+
+> Extension uniquement. Le flou intelligent a besoin d'une page web en direct.
 
 Flou intelligent est un mode que tu actives pendant l'enregistrement, pas un filtre toujours actif. Clique sur **Flou intelligent** et la capture se met en pause, Mimik détecte et masque les données sensibles de la page — e-mails, numéros de téléphone, numéros de sécu, cartes bancaires, IPs, adresses MAC — et les captures de cette page les gardent masquées une fois que tu cliques sur **Terminé**. Active ou désactive chaque catégorie indépendamment.
 
@@ -141,6 +154,8 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 </div>
 
 ### ▶️ Lecture avec Guidez-moi
+
+> Extension uniquement. Guidez-moi a besoin d'une page web en direct.
 
 Rejoue n'importe quel guide en direct sur une vraie page. Mimik met en évidence l'élément suivant, suit ta progression étape par étape, et avance tout seul au fur et à mesure. Parfait pour former un collègue ou se guider soi-même dans un process.
 
@@ -227,11 +242,11 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 ## 🔐 Confidentialité et stockage
 
-Tes guides, étapes et captures restent sur ton appareil. Pas de backend, pas de compte, pas de télémétrie. Tes clés API (si tu en utilises) ne quittent jamais le navigateur. Elles sont stockées localement et servent à appeler directement le fournisseur que tu as choisi.
+Tes guides, étapes et captures restent sur ton appareil. Pas de backend, pas de compte, pas de télémétrie. Tes clés API (si tu en utilises) ne quittent jamais ta machine. Elles sont stockées localement et servent à appeler directement le fournisseur que tu as choisi.
 
 Si tu masques des données personnelles avant de partager un guide, lis d'abord [ce que Flou intelligent ne couvre pas](#-flou-intelligent) : il n'atteint ni les iframes, ni le shadow DOM, ni le texte dessiné dans une image.
 
-Deux choses sortent bien du navigateur, toutes deux documentées dans la [politique de confidentialité](https://mimik.westpoint.io/privacy/) : les icônes de sites sont récupérées via le service de favicons de Google, ce qui envoie le domaine du site, et les fonctions optionnelles d'IA, de narration vocale et de voix off envoient du texte ou de l'audio au fournisseur que tu as configuré — la voix off envoie le texte de chaque étape au moment de l'export, et seulement si tu l'actives.
+Deux choses sortent bien de ta machine, toutes deux documentées dans la [politique de confidentialité](https://mimik.westpoint.io/privacy/) : les icônes de sites sont récupérées via le service de favicons de Google, ce qui envoie le domaine du site, et les fonctions optionnelles d'IA, de narration vocale et de voix off envoient du texte ou de l'audio au fournisseur que tu as configuré — la voix off envoie le texte de chaque étape au moment de l'export, et seulement si tu l'actives.
 
 <div align="right">
 
@@ -287,6 +302,9 @@ MIT © [Westpoint](https://github.com/westpoint-io). Voir [LICENSE](../../LICENS
 
 [issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
 [issues-link]: https://github.com/westpoint-io/mimik/issues
+
+[desktop-shield]: https://img.shields.io/github/v/release/westpoint-io/mimik?filter=desktop-v*&style=flat-square&label=desktop&color=4F46E5&labelColor=1E1B4B
+[desktop-link]: https://github.com/westpoint-io/mimik/releases/latest
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

@@ -6,7 +6,7 @@
 
 [English](../../README.md) · [Español](./README.es.md) · **Português (BR)** · [Français](./README.fr.md) · [简体中文](./README.zh-CN.md)
 
-**Captura qualquer fluxo no navegador e transforma num guia passo a passo. Sem conta, sem nuvem, sem rastreio.**
+**Captura qualquer fluxo, no navegador ou no desktop, e transforma num guia passo a passo. Sem conta, sem nuvem, sem rastreio.**
 
 Clica em gravar, faz o que precisa, e recebe um guia caprichado com capturas de tela anotadas. Edita, reproduz ou exporta.
 
@@ -16,6 +16,7 @@ Clica em gravar, faz o que precisa, e recebe um guia caprichado com capturas de 
 [![Manifest V3][mv3-shield]][mv3-link]
 [![100% Local][local-shield]][local-link]
 [![No Account][no-account-shield]][no-account-link]
+[![Desktop][desktop-shield]][desktop-link]
 <br/>
 [![Stars][star-shield]][star-link]
 [![Contributors][contributors-shield]][contributors-link]
@@ -53,7 +54,7 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 Começando
 
-O Mimik transforma qualquer tarefa repetitiva do navegador num guia documentado e compartilhável em segundos. Roda inteiro dentro do teu navegador. Sem backend, sem conta, sem telemetria, e nada sai do teu dispositivo.
+O Mimik transforma qualquer tarefa repetitiva num guia documentado e compartilhável em segundos. A extensão do navegador grava uma aba, e o app de desktop grava qualquer aplicativo da tua tela. Os dois rodam inteiros na tua máquina. Sem backend, sem conta, sem telemetria, e nada sai do teu dispositivo.
 
 Seja documentando ferramentas internas, escrevendo tutoriais do produto, ou integrando um colega novo, o Mimik captura cada clique, tecla e navegação automaticamente pra tu focar no que importa.
 
@@ -69,7 +70,17 @@ Precisa que a gravação olhe pro outro lado por um instante? **Pausar** para a 
 | Firefox   | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge      | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-Disponível em inglês, espanhol, português brasileiro, francês, alemão e chinês simplificado. O idioma das descrições de IA é configurado separadamente, então tu pode usar o Mimik em inglês e gerar os guias em português, ou qualquer combinação.
+| Desktop | Download |
+| ------- | -------- |
+| Windows | [`.exe`][desktop-link] |
+| Linux   | [`.deb`, `.AppImage` ou `.rpm`][desktop-link] |
+| macOS   | Em breve |
+
+Os pacotes de Linux são x86_64, e gravar precisa de uma sessão X11. No Ubuntu 24.04 e mais novos, instala o deb: lá o AppImage fecha ao abrir.
+
+O desfoque inteligente e o Me guie precisam de uma página web ao vivo, então são só da extensão. O resto funciona nos dois.
+
+Disponível em alemão, inglês, espanhol, francês, japonês, coreano, português brasileiro, russo, chinês simplificado e chinês tradicional. O idioma das descrições de IA é configurado separadamente, então tu pode usar o Mimik em inglês e gerar os guias em português, ou qualquer combinação.
 
 > \[!IMPORTANT]
 >
@@ -88,6 +99,8 @@ Disponível em inglês, espanhol, português brasileiro, francês, alemão e chi
 ## ✨ Funcionalidades
 
 ### 🔒 Desfoque inteligente
+
+> Só na extensão. O desfoque inteligente precisa de uma página web ao vivo.
 
 O Desfoque inteligente é um modo que tu ativa durante a gravação, não um filtro sempre ligado. Clica em **Desfoque inteligente** e a captura pausa, o Mimik detecta e mascara os dados sensíveis da página — e-mails, telefones, CPFs, cartões de crédito, IPs, endereços MAC — e as capturas dessa página mantêm eles escondidos depois que tu clica em **Pronto**. Liga ou desliga cada categoria do jeito que tu quiser.
 
@@ -141,6 +154,8 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 </div>
 
 ### ▶️ Reprodução com Me guie
+
+> Só na extensão. O Me guie precisa de uma página web ao vivo.
 
 Reproduz qualquer guia ao vivo numa página real. O Mimik destaca o próximo elemento, marca teu progresso passo a passo, e avança sozinho conforme tu vai interagindo. Perfeito pra integrar colegas ou pra se guiar num processo tu mesmo.
 
@@ -226,11 +241,11 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 ## 🔐 Privacidade e armazenamento
 
-Teus guias, passos e capturas ficam no teu dispositivo. Sem backend, sem conta, sem telemetria. Tuas API keys (se tu usar alguma) nunca saem do navegador. Ficam salvas localmente e são usadas pra chamar direto o provedor que tu escolheu.
+Teus guias, passos e capturas ficam no teu dispositivo. Sem backend, sem conta, sem telemetria. Tuas API keys (se tu usar alguma) nunca saem da tua máquina. Ficam salvas localmente e são usadas pra chamar direto o provedor que tu escolheu.
 
 Se tu está mascarando dados pessoais antes de compartilhar um guia, lê primeiro [o que o Desfoque inteligente não alcança](#-desfoque-inteligente): ele não chega em iframes, shadow DOM nem texto desenhado dentro de imagens.
 
-Duas coisas saem do navegador, as duas documentadas na [política de privacidade](https://mimik.westpoint.io/privacy/): os ícones dos sites são buscados no serviço de favicons do Google, o que envia o domínio daquele site, e os recursos opcionais de IA, narração por voz e narração do vídeo mandam texto ou áudio pro provedor que tu configurou — a narração do vídeo envia o texto de cada passo na hora de exportar, e só se tu ligar.
+Duas coisas saem da tua máquina, as duas documentadas na [política de privacidade](https://mimik.westpoint.io/privacy/): os ícones dos sites são buscados no serviço de favicons do Google, o que envia o domínio daquele site, e os recursos opcionais de IA, narração por voz e narração do vídeo mandam texto ou áudio pro provedor que tu configurou — a narração do vídeo envia o texto de cada passo na hora de exportar, e só se tu ligar.
 
 <div align="right">
 
@@ -286,6 +301,9 @@ MIT © [Westpoint](https://github.com/westpoint-io). Olha o [LICENSE](../../LICE
 
 [issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
 [issues-link]: https://github.com/westpoint-io/mimik/issues
+
+[desktop-shield]: https://img.shields.io/github/v/release/westpoint-io/mimik?filter=desktop-v*&style=flat-square&label=desktop&color=4F46E5&labelColor=1E1B4B
+[desktop-link]: https://github.com/westpoint-io/mimik/releases/latest
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha
