@@ -4,7 +4,7 @@
 
 # Mimik
 
-[English](../../README.md) · [Español](./README.es.md) · [Português (BR)](./README.pt-BR.md) · [Français](./README.fr.md) · **简体中文**
+[English](../../README.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · **简体中文** · [繁體中文](./README.zh-TW.md)
 
 **自动捕获任何工作流，无论在浏览器里还是在桌面上，并生成分步指南。无需账号，没有云端，也不做追踪。**
 

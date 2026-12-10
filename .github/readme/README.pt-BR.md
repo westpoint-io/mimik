@@ -4,7 +4,7 @@
 
 # Mimik
 
-[English](../../README.md) · [Español](./README.es.md) · **Português (BR)** · [Français](./README.fr.md) · [简体中文](./README.zh-CN.md)
+[English](../../README.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · **Português (BR)** · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
 
 **Captura qualquer fluxo, no navegador ou no desktop, e transforma num guia passo a passo. Sem conta, sem nuvem, sem rastreio.**
 
