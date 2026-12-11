@@ -375,7 +375,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                       <div className="text-[12px] font-semibold text-foreground">
                         {i18n.t('exportPreview.videoReady', [
                           String(countedSteps),
-                          String(Math.round((steps.length * STEP_SECONDS) / 60)),
+                          String(Math.round((countedSteps * STEP_SECONDS) / 60)),
                         ])}
                       </div>
                       <div className="text-[11px] text-muted-foreground leading-snug">
