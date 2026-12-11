@@ -437,7 +437,7 @@ export class DesktopRecorder {
     if (MODIFIER_KEYS.has(action.keycode)) return;
     const settings = this.settings();
     if (this.boundShortcut(action)) {
-      this.finalizeInput();
+      this.finalizeInput(true);
       return;
     }
     if (isTextKey(action)) {
