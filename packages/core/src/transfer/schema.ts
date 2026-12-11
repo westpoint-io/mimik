@@ -187,6 +187,14 @@ function edits(value: unknown, img: { width: number; height: number }): Screensh
   return Object.keys(result).length > 0 ? result : undefined;
 }
 
+function parseApp(value: unknown): Step['app'] {
+  if (!isObject(value)) return undefined;
+  const name = str(value.name);
+  if (!name) return undefined;
+  const id = str(value.id);
+  return id ? { name, id } : { name };
+}
+
 function parseStep(value: unknown, index: number, stripInputValues: boolean): BundleStep | null {
   if (!isObject(value)) return null;
   const id = str(value.id);
@@ -201,6 +209,8 @@ function parseStep(value: unknown, index: number, stripInputValues: boolean): Bu
     timestamp: num(value.timestamp) ?? 0,
   };
 
+  const app = parseApp(value.app);
+  if (app) step.app = app;
   const source = oneOf(value.descriptionSource, DESCRIPTION_SOURCES);
   if (source) step.descriptionSource = source;
   const blockType = oneOf(value.blockType, BLOCK_TYPES);
