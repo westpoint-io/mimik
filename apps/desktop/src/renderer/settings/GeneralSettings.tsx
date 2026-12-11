@@ -1,5 +1,5 @@
 import { i18n } from '@mimik/core/env';
-import { AppearanceSettings, GitHubCard, Switch, TranslationNotice } from '@mimik/ui';
+import { AppearanceSettings, GitHubCard, StepTextSettings, Switch, TranslationNotice } from '@mimik/ui';
 import { Languages, Power } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AppLanguage } from './AppLanguage';
@@ -25,6 +25,8 @@ export function GeneralSettings({ onSaved }: { onSaved: () => void }) {
       </Card>
 
       <AppearanceSettings />
+
+      <StepTextSettings />
 
       <Card icon={Power} title={i18n.t('desktop.cardStartup')}>
         <Row label={i18n.t('desktop.startAtLogin')} hint={i18n.t(LOGIN_HINT)}>

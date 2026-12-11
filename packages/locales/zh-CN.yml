@@ -243,6 +243,10 @@ settings:
   themeSystem: "跟随系统"
   themeLight: "浅色"
   themeDark: "深色"
+  stepText: "步骤文字"
+  stepTextHint: "将步骤编号和描述显示在截图的上方或下方。"
+  stepTextAbove: "上方"
+  stepTextBelow: "下方"
   starCtaTitle: "喜欢 Mimik 吗？"
   starCtaMessage: "在 GitHub 上加星能帮助更多人发现 Mimik。"
   starOnGithub: 在 GitHub 上加星
