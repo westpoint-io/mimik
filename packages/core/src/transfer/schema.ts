@@ -187,12 +187,14 @@ function edits(value: unknown, img: { width: number; height: number }): Screensh
   return Object.keys(result).length > 0 ? result : undefined;
 }
 
+const PATH_LIKE = /^([/\\]|[A-Za-z]:)/;
+
 function parseApp(value: unknown): Step['app'] {
   if (!isObject(value)) return undefined;
   const name = str(value.name);
   if (!name) return undefined;
   const id = str(value.id);
-  return id ? { name, id } : { name };
+  return id && !PATH_LIKE.test(id) ? { name, id } : { name };
 }
 
 function parseStep(value: unknown, index: number, stripInputValues: boolean): BundleStep | null {

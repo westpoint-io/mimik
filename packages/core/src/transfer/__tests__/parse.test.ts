@@ -353,6 +353,27 @@ describe('parseManifest', () => {
     expect(parsed.steps[0]?.app).toEqual({ name: 'Finder' });
   });
 
+  it('drops an app id that is a path on the machine it came from', () => {
+    for (const id of ['/Users/someone/Documents/private.pdf', 'C:\\Users\\someone\\secret.docx', '\\\\server\\share']) {
+      const parsed = parseManifest(
+        manifest({
+          steps: [
+            {
+              id: 'step-1',
+              index: 0,
+              description: 'Click save',
+              action: 'click',
+              url: '',
+              timestamp: 1,
+              app: { name: 'TextEdit', id },
+            },
+          ],
+        }),
+      );
+      expect(parsed.steps[0]?.app).toEqual({ name: 'TextEdit' });
+    }
+  });
+
   it('drops an app with no usable name', () => {
     const parsed = parseManifest(
       manifest({
