@@ -21,6 +21,7 @@ import {
 } from 'docx';
 import { i18n } from '@/core/env';
 import { type Branding, dataUrlToBytes, fitLogo, loadBranding } from '@/core/export/branding';
+import { loadStepTextPosition } from '@/core/export/load-step-text-position';
 import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
 import { blobToArrayBuffer, extractDomain, formatDate, stepContext } from '@/core/export/utils';
 import { actionSteps, calloutAccent, isBlock, stepNumbers, tint } from '@/core/guides/blocks';
@@ -294,14 +295,20 @@ async function buildStepTable(
   screenshot: Screenshot | undefined,
   brand: Branding,
   opts: ExportOptions,
+  below: boolean,
 ): Promise<Table> {
   const accent = bare(brand.accent);
   const stepNumber = String(number).padStart(2, '0');
   const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
 
+  const imageParagraph = screenshot
+    ? await buildImageParagraph(screenshot, step.index, IMAGE_SCALE_FACTORS[opts.imageScale])
+    : null;
+  const imageFirst = below && imageParagraph !== null;
+
   const textChildren: Paragraph[] = [
     new Paragraph({
-      spacing: { after: 140 },
+      spacing: imageFirst ? { before: 140 } : { after: 140 },
       children: [
         new TextRun({ text: step.description, bold: true, color: INK, size: 22, font: DOCX_FONT_FAMILY }),
         ...(stepCtx
@@ -327,9 +334,9 @@ async function buildStepTable(
     }),
   ];
 
-  if (screenshot) {
-    const imageParagraph = await buildImageParagraph(screenshot, step.index, IMAGE_SCALE_FACTORS[opts.imageScale]);
-    if (imageParagraph) textChildren.push(imageParagraph);
+  if (imageParagraph) {
+    if (imageFirst) textChildren.unshift(imageParagraph);
+    else textChildren.push(imageParagraph);
   }
 
   return new Table({
@@ -459,6 +466,7 @@ export async function exportGuideAsDOCX(
   const opts = options ?? (await loadExportOptions());
   const domain = extractDomain(steps);
   const brand = await loadBranding();
+  const below = (await loadStepTextPosition()) === 'below';
 
   const children: Array<Paragraph | Table> = opts.cover
     ? buildCover(guide, steps, domain, brand)
@@ -488,6 +496,7 @@ export async function exportGuideAsDOCX(
         opts.screenshots ? screenshots.get(step.id) : undefined,
         brand,
         opts,
+        below,
       ),
     );
     children.push(new Paragraph({ spacing: { after: 300 }, children: [] }));

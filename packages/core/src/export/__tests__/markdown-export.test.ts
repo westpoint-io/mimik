@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { localStorage } from '@/core/env';
 import { exportGuideAsMarkdown } from '@/core/export/markdown-export';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 
@@ -215,5 +216,36 @@ describe('exportGuideAsMarkdown', () => {
 
     const md = await exportGuideAsMarkdown(guide, steps, new Map());
     expect(md).toContain('export.stepsCount[2]');
+  });
+});
+
+describe('exportGuideAsMarkdown step text position', () => {
+  afterEach(async () => {
+    await localStorage.set({ stepTextPosition: 'above' });
+  });
+
+  const run = () => {
+    const step = makeStep({ description: 'Open the menu' });
+    return exportGuideAsMarkdown(makeGuide(), [step], new Map([[step.id, makeScreenshot(step.id)]]));
+  };
+
+  it('writes the text before the image by default', async () => {
+    const md = await run();
+    expect(md.indexOf('Open the menu')).toBeGreaterThan(-1);
+    expect(md.indexOf('Open the menu')).toBeLessThan(md.indexOf('!['));
+    expect(md).toContain('export.stepLabel[01]: Open the menu');
+  });
+
+  it('writes the image before the text when the text goes below', async () => {
+    await localStorage.set({ stepTextPosition: 'below' });
+    const md = await run();
+    expect(md.indexOf('![')).toBeLessThan(md.indexOf('Open the menu'));
+    expect(md).toMatch(/## export\.stepLabel\[01\]\n/);
+  });
+
+  it('keeps the heading and text together for a step without a screenshot', async () => {
+    await localStorage.set({ stepTextPosition: 'below' });
+    const md = await exportGuideAsMarkdown(makeGuide(), [makeStep({ description: 'Open the menu' })], new Map());
+    expect(md).toContain('export.stepLabel[01]: Open the menu');
   });
 });

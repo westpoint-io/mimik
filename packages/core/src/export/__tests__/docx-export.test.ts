@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { strFromU8, unzipSync } from 'fflate';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { localStorage } from '@/core/env';
 import { exportGuideAsDOCX, fitDocxImageSize } from '@/core/export/docx-export';
+import { DEFAULT_EXPORT_OPTIONS } from '@/core/export/options';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 
 const rendered = vi.hoisted(() => vi.fn(async () => new Blob(['rendered'], { type: 'image/png' })));
@@ -171,5 +173,31 @@ describe('fitDocxImageSize', () => {
     const { width, height } = fitDocxImageSize(800, 600, 900);
     expect(width).toBe(475);
     expect(height).toBe(356);
+  });
+});
+
+describe('exportGuideAsDOCX step text position', () => {
+  afterEach(async () => {
+    await localStorage.set({ stepTextPosition: 'above' });
+  });
+
+  const run = async () => {
+    const step = makeStep({ description: 'Open the menu' });
+    const blob = await exportGuideAsDOCX(makeGuide(), [step], new Map([[step.id, makeScreenshot(step.id)]]), {
+      ...DEFAULT_EXPORT_OPTIONS,
+      cover: false,
+    });
+    return readDocumentXml(blob);
+  };
+
+  it('puts the text before the image by default', async () => {
+    const xml = await run();
+    expect(xml.indexOf('Open the menu')).toBeLessThan(xml.indexOf('<w:drawing>'));
+  });
+
+  it('puts the image before the text when the text goes below', async () => {
+    await localStorage.set({ stepTextPosition: 'below' });
+    const xml = await run();
+    expect(xml.indexOf('<w:drawing>')).toBeLessThan(xml.indexOf('Open the menu'));
   });
 });

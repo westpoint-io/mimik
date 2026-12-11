@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { localStorage } from '@/core/env';
 import { exportGuideAsHTML } from '@/core/export/html-export';
 import { DEFAULT_EXPORT_OPTIONS } from '@/core/export/options';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
@@ -136,5 +137,37 @@ describe('exportGuideAsHTML mixed browser and desktop steps', () => {
     expect(html).toContain('Excel — Budget.xlsx');
     expect(html).not.toContain('<a href="">');
     expect(html.match(/Excel — Budget\.xlsx<\/a>/)).toBeNull();
+  });
+});
+
+describe('exportGuideAsHTML step text position', () => {
+  beforeEach(() => {
+    rendered.mockReset();
+    rendered.mockImplementation(async () => new Blob(['rendered'], { type: 'image/webp' }));
+  });
+
+  afterEach(async () => {
+    await localStorage.set({ stepTextPosition: 'above' });
+  });
+
+  const step = makeStep(0);
+  const shots = () => new Map([[step.id, makeScreenshot(step.id)]]);
+
+  it('puts the text before the image by default', async () => {
+    const html = await render([step], shots());
+    expect(html.indexOf('Click the button 0')).toBeLessThan(html.indexOf('<img src="data:'));
+  });
+
+  it('puts the image before the text when the text goes below', async () => {
+    await localStorage.set({ stepTextPosition: 'below' });
+    const html = await render([step], shots());
+    expect(html.indexOf('<img src="data:')).toBeLessThan(html.indexOf('Click the button 0'));
+  });
+
+  it('leaves a step without a screenshot unchanged', async () => {
+    await localStorage.set({ stepTextPosition: 'below' });
+    const html = await render([step], new Map());
+    expect(html).toContain('Click the button 0');
+    expect(html).not.toContain('<img src="data:');
   });
 });
