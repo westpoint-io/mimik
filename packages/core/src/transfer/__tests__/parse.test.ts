@@ -315,6 +315,63 @@ describe('parseManifest', () => {
     expect(parsed.guide.title).toBe('guide.untitled');
   });
 
+  it('keeps the app a step was recorded in', () => {
+    const parsed = parseManifest(
+      manifest({
+        steps: [
+          {
+            id: 'step-1',
+            index: 0,
+            description: 'Click save',
+            action: 'click',
+            url: '',
+            timestamp: 1,
+            app: { name: 'TextEdit', id: 'com.apple.TextEdit' },
+          },
+        ],
+      }),
+    );
+    expect(parsed.steps[0]?.app).toEqual({ name: 'TextEdit', id: 'com.apple.TextEdit' });
+  });
+
+  it('keeps an app that carries only a name', () => {
+    const parsed = parseManifest(
+      manifest({
+        steps: [
+          {
+            id: 'step-1',
+            index: 0,
+            description: 'Click save',
+            action: 'click',
+            url: '',
+            timestamp: 1,
+            app: { name: 'Finder' },
+          },
+        ],
+      }),
+    );
+    expect(parsed.steps[0]?.app).toEqual({ name: 'Finder' });
+  });
+
+  it('drops an app with no usable name', () => {
+    const parsed = parseManifest(
+      manifest({
+        steps: [
+          {
+            id: 'step-1',
+            index: 0,
+            description: 'Click save',
+            action: 'click',
+            url: '',
+            timestamp: 1,
+            app: { id: 'x' },
+          },
+        ],
+      }),
+    );
+    expect(parsed.steps[0]?.app).toBeUndefined();
+  });
+
   it('orders steps by their recorded index', () => {
     const parsed = parseManifest(
       manifest({
