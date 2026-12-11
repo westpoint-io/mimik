@@ -1,5 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { localStorage } from '@/core/env';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ExportOptions } from '@/core/export/options';
 import { DEFAULT_EXPORT_OPTIONS } from '@/core/export/options';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
@@ -442,42 +441,5 @@ describe('exportGuideAsPDF blocks', () => {
     await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: true }));
 
     expect(texts()).toContain('02');
-  });
-});
-
-describe('exportGuideAsPDF step text position', () => {
-  afterEach(async () => {
-    await localStorage.set({ stepTextPosition: 'above' });
-  });
-
-  const order = async () => {
-    const steps = [makeStep(0)];
-    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false }));
-    const image = state.calls.findIndex((c) => c.m === 'addImage');
-    const text = state.calls.findIndex((c) => c.m === 'text' && String(c.a[0]).includes('Step number 0'));
-    return { image, text, calls: state.calls };
-  };
-
-  it('draws the text before the image by default', async () => {
-    const { image, text } = await order();
-    expect(text).toBeGreaterThan(-1);
-    expect(image).toBeGreaterThan(text);
-  });
-
-  it('draws the image before the text when the text goes below', async () => {
-    await localStorage.set({ stepTextPosition: 'below' });
-    const { image, text, calls } = await order();
-    expect(image).toBeGreaterThan(-1);
-    expect(image).toBeLessThan(text);
-    const imageY = Number(calls[image]!.a[3]);
-    const textY = Number(calls[text]!.a[2]);
-    expect(textY).toBeGreaterThan(imageY);
-  });
-
-  it('keeps one image and one description per step', async () => {
-    await localStorage.set({ stepTextPosition: 'below' });
-    await order();
-    expect(count('addImage')).toBe(1);
-    expect(texts().filter((t) => t === 'Step number 0')).toHaveLength(1);
   });
 });

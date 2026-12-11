@@ -1,7 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { i18n } from '@/core/env';
 import { fitLogo, loadBranding } from '@/core/export/branding';
-import { loadStepTextPosition } from '@/core/export/load-step-text-position';
 import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
 import { CONTENT_BOTTOM_MM, HEAD_BAND_MM, PAGE_MARGIN_MM, STEP_TOP_MM } from '@/core/export/page';
 import { measurer, needsRaster, rasterize, wrap } from '@/core/export/pdf-text';
@@ -130,7 +129,6 @@ export async function exportGuideAsPDF(
   const numbers = stepNumbers(steps);
   const domain = extractDomain(steps);
   const brand = await loadBranding();
-  const below = (await loadStepTextPosition()) === 'below';
   const accent = hexToRgb(brand.accent) ?? [30, 27, 75];
   const logo = brand.logo ? fitLogo(brand.logo, LOGO_MAX_W, LOGO_MAX_H) : null;
   const headLogo = !opts.cover && brand.logo ? fitLogo(brand.logo, HEAD_LOGO_W, HEAD_LOGO_H) : null;
@@ -279,16 +277,6 @@ export async function exportGuideAsPDF(
     }
     pageSteps[pageSteps.length - 1]!.push(numbers.get(step.id) ?? 0);
 
-    const drawImage = (top: number) => {
-      if (!imgDataUrl) return;
-      doc.addImage(imgDataUrl, 'JPEG', TEXT_X + img.x, top + img.y, img.width, img.height);
-      const altText = screenshot?.edits?.alt || i18n.t('export.stepLabel', [stepNum]);
-      doc.text(doc.splitTextToSize(altText, frame.width), TEXT_X, top + 4, { renderingMode: 'invisible' });
-    };
-    const imageFirst = below && imgDataUrl !== null;
-    if (imageFirst) drawImage(sy + 4);
-    const textTop = imageFirst ? sy + 4 + frame.height : sy;
-
     doc.setFontSize(30);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(...accent);
@@ -298,10 +286,10 @@ export async function exportGuideAsPDF(
     doc.setLineWidth(0.3);
     doc.line(TEXT_X, sy, RIGHT, sy);
 
-    writeLines(doc, descLines, TEXT_X, textTop + 6, 11, true, INK, TEXT_LINE_H);
+    writeLines(doc, descLines, TEXT_X, sy + 6, 11, true, INK, TEXT_LINE_H);
 
     let ux = TEXT_X + widthOf(doc, descLines[descLines.length - 1]!, 11, true);
-    let uy = textTop + 6 + (descLines.length - 1) * 5;
+    let uy = sy + 6 + (descLines.length - 1) * 5;
 
     const stepCtx = opts.stepUrls ? stepContext(step, 64) : null;
     if (stepCtx) {
@@ -330,12 +318,14 @@ export async function exportGuideAsPDF(
       }
     }
 
-    if (imageFirst) {
-      sy = uy + STEP_GAP;
-    } else {
-      drawImage(uy + 4);
-      sy = uy + 4 + (imgDataUrl ? frame.height : 0) + STEP_GAP;
+    let iy = uy + 4;
+    if (imgDataUrl) {
+      doc.addImage(imgDataUrl, 'JPEG', TEXT_X + img.x, iy + img.y, img.width, img.height);
+      const altText = screenshot?.edits?.alt || i18n.t('export.stepLabel', [stepNum]);
+      doc.text(doc.splitTextToSize(altText, frame.width), TEXT_X, iy + 4, { renderingMode: 'invisible' });
+      iy += frame.height;
     }
+    sy = iy + STEP_GAP;
   }
   const totalPages = doc.getNumberOfPages();
   const attribution = brand.attribution ? i18n.t('export.madeWith') : '';

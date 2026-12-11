@@ -1,4 +1,4 @@
-import { loadStepTextPosition } from '@mimik/core/export/load-step-text-position';
+import { localStorage } from '@mimik/core/env';
 import type { StepTextPosition } from '@mimik/core/guides/types';
 import { useEffect, useState } from 'react';
 
@@ -6,7 +6,9 @@ export function useStepTextPosition(): StepTextPosition {
   const [position, setPosition] = useState<StepTextPosition>('above');
 
   useEffect(() => {
-    void loadStepTextPosition().then(setPosition);
+    void localStorage.get(['stepTextPosition']).then(({ stepTextPosition }) => {
+      if (stepTextPosition === 'below') setPosition('below');
+    });
   }, []);
 
   return position;

@@ -1,7 +1,6 @@
 import { splitAtShortcut } from '@/core/capture/split-at-shortcut';
 import { i18n } from '@/core/env';
 import { fitLogo, loadBranding } from '@/core/export/branding';
-import { loadStepTextPosition } from '@/core/export/load-step-text-position';
 import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
 import { POPPINS_FONT_FACES } from '@/core/export/poppins';
 import {
@@ -76,7 +75,6 @@ export async function exportGuideAsHTML(
 ): Promise<string> {
   const opts = options ?? (await loadExportOptions());
   const brand = await loadBranding();
-  const below = (await loadStepTextPosition()) === 'below';
   const accent = brand.accent;
   const imgWidthPct = Math.round(IMAGE_SCALE_FACTORS[opts.imageScale] * 100);
   const frameRatio = dominantRatio(screenshots);
@@ -98,7 +96,7 @@ export async function exportGuideAsHTML(
       const altText = screenshot.edits?.alt || i18n.t('export.stepLabel', [String(number)]);
       const viewport = resolveViewport(screenshot);
       const ratio = frameRatio ?? viewport.width / viewport.height;
-      imgHtml = `<div style="width:${imgWidthPct}%;aspect-ratio:${ratio};${below ? '' : 'margin-top:6px;'}border:1px solid #CBD5E1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="data:${type};base64,${b64}" alt="${escapeHtml(altText)}" style="display:block;max-width:100%;max-height:100%;" /></div>`;
+      imgHtml = `<div style="width:${imgWidthPct}%;aspect-ratio:${ratio};margin-top:6px;border:1px solid #CBD5E1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="data:${type};base64,${b64}" alt="${escapeHtml(altText)}" style="display:block;max-width:100%;max-height:100%;" /></div>`;
     }
 
     const stepNumber = String(number).padStart(2, '0');
@@ -113,11 +111,10 @@ export async function exportGuideAsHTML(
       <section data-step="${number}" style="display:flex;gap:8mm;margin-bottom:13mm;">
         <div style="flex:0 0 22mm;font-size:34px;font-weight:700;color:${accent};line-height:.9;">${stepNumber}</div>
         <div style="flex:1;min-width:0;border-top:1px solid #1E1B4B;padding-top:6px;">
-          ${below ? imgHtml : ''}
-          <p style="margin:${below && imgHtml ? '6px 0 0' : '0'};font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${titleHtml(step)}${
+          <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${titleHtml(step)}${
             urlHtml ? `<span style="color:#6B7280;font-weight:400;"> &nbsp;·&nbsp; </span>${urlHtml}` : ''
           }</p>
-          ${below ? '' : imgHtml}
+          ${imgHtml}
         </div>
       </section>`);
   }
