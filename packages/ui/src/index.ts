@@ -15,6 +15,7 @@ export { MascotIcon } from './common/components/MascotIcon';
 export { SavedBadge } from './common/components/SavedBadge';
 export { Segmented } from './common/components/Segmented';
 export { SettingsCard } from './common/components/SettingsCard';
+export { StepTextSettings } from './common/components/StepTextSettings';
 export { Switch } from './common/components/Switch';
 export { TranslationNotice } from './common/components/TranslationNotice';
 export { UpdateNotice } from './common/components/UpdateNotice';

@@ -10,6 +10,7 @@ import { Copy, CopyPlus, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { Toast } from '../../common/components/Toast';
+import { useStepTextPosition } from '../../common/hooks/use-step-text-position';
 import { Button } from '../../components/ui/button';
 import { useFullview } from '../../stores/use-fullview';
 import { openCopiedSteps } from '../lib/open-copied-steps';
@@ -71,6 +72,7 @@ export function GuideStepList({
     scrollToStep: s.scrollToStep,
   }));
 
+  const textPosition = useStepTextPosition();
   const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
   const [copyOpen, setCopyOpen] = useState(false);
   const [copyFailed, setCopyFailed] = useState<string | null>(null);
@@ -231,6 +233,7 @@ export function GuideStepList({
                   screenshot={screenshots.get(step.id)}
                   placeholderRatio={frameRatio}
                   frameRatio={frameRatio}
+                  textPosition={textPosition}
                   onDescriptionChange={onDescriptionChange}
                   onDelete={onDelete}
                   onOpenEditor={onOpenEditor}
