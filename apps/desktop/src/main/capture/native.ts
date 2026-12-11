@@ -22,6 +22,10 @@ export type Addon = {
 
 let addon: Addon | null | undefined;
 
+export function nativeNow(): Addon | null {
+  return addon ?? null;
+}
+
 export async function loadNative(): Promise<Addon | null> {
   if (addon === undefined) {
     try {

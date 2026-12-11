@@ -12,6 +12,8 @@ export interface LibrarySlice {
   setThumbnails: (thumbnails: Map<string, Screenshot>) => void;
   places: Map<string, GuidePlace>;
   setPlaces: (places: Map<string, GuidePlace>) => void;
+  stepCounts: Map<string, number>;
+  setStepCounts: (stepCounts: Map<string, number>) => void;
   sort: SortKey;
   setSort: (sort: SortKey) => void;
   display: LibraryDisplay;
@@ -35,6 +37,8 @@ export const createLibrarySlice: StateCreator<LibrarySlice, [], [], LibrarySlice
   setThumbnails: (thumbnails) => set({ thumbnails }),
   places: new Map(),
   setPlaces: (places) => set({ places }),
+  stepCounts: new Map(),
+  setStepCounts: (stepCounts) => set({ stepCounts }),
   sort: 'recent',
   setSort: (sort) => set({ sort }),
   display: localStorage.getItem(DISPLAY_KEY) === 'list' ? 'list' : 'grid',

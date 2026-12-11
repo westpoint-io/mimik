@@ -1,7 +1,7 @@
 import { i18n } from '@mimik/core/env';
 import { ExternalLink, FileText, PanelLeftClose, PanelLeftOpen, Settings, Star, Trash2, Video } from 'lucide-react';
 import { MascotIcon } from '../../common/components/MascotIcon';
-import { useFullview } from '../../stores/use-fullview';
+import { useGuideCounts } from '../hooks/use-guide-counts';
 import { navigate } from '../lib/navigate';
 import type { Route } from '../types';
 
@@ -30,7 +30,7 @@ export function Sidebar({
   settingsExternal,
   version,
 }: SidebarProps) {
-  const counts = useFullview((s) => s.counts);
+  const counts = useGuideCounts();
   const row = collapsed ? 'justify-center w-9 mx-auto' : 'gap-2.5 px-2.5';
   const toggleLabel = i18n.t(collapsed ? 'library.expandSidebar' : 'library.collapseSidebar');
   const startLabel = i18n.t('capture.startCapture');
