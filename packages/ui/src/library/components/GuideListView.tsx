@@ -26,10 +26,11 @@ export function GuideListView({
   onPermanentDelete,
   onDuplicate,
 }: GuideListViewProps) {
-  const { guides, thumbnails, places } = useFullview((s) => ({
+  const { guides, thumbnails, places, stepCounts } = useFullview((s) => ({
     guides: s.guides,
     thumbnails: s.thumbnails,
     places: s.places,
+    stepCounts: s.stepCounts,
   }));
 
   return (
@@ -37,6 +38,7 @@ export function GuideListView({
       {guides.map((guide) => {
         const thumb = thumbnails.get(guide.id);
         const place = places.get(guide.id);
+        const steps = stepCounts.get(guide.id) ?? guide.stepIds.length;
         return (
           <div
             key={guide.id}
@@ -70,9 +72,9 @@ export function GuideListView({
                   </>
                 )}
                 <span className="shrink-0">
-                  {guide.stepIds.length !== 1
-                    ? i18n.t('guide.stepCountPlural', [String(guide.stepIds.length)])
-                    : i18n.t('guide.stepCount', [String(guide.stepIds.length)])}{' '}
+                  {steps !== 1
+                    ? i18n.t('guide.stepCountPlural', [String(steps)])
+                    : i18n.t('guide.stepCount', [String(steps)])}{' '}
                   &middot; {formatDate(guide.updatedAt)}
                 </span>
               </p>
