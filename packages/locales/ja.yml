@@ -382,6 +382,8 @@ confirmDelete:
 editor:
   guideHost: "ウェブサイトのアドレス"
   guideHostInvalid: "https://example.com のようなウェブアドレスを入力してください"
+  editStepLink: "リンクを編集"
+  editStepLinkHint: "このステップが行われるページです。エクスポートはこのページにリンクし、ガイドがここから始まる場合はガイドモードがこのページを開きます。"
   backToLibrary: "ライブラリに戻る"
   openInDashboard: "開く"
   openInDashboardHint: "ダッシュボードで開いて編集またはエクスポート"
