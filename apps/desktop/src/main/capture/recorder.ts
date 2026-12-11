@@ -12,6 +12,7 @@ import {
   focusedField,
   isTextField,
   keyLabel,
+  keyLabelNow,
   releaseWebContent,
   resolveKey,
   type ScreenElement,
@@ -84,6 +85,7 @@ export interface RecorderHooks {
   focused?: () => Promise<ScreenElement | null>;
   windowAt?: (point: Point) => Promise<FocusedWindowResult>;
   label?: (keycode: number) => Promise<string | null>;
+  labelNow?: (keycode: number) => string | null;
   resolve?: (keycode: number, shift: boolean, ctrl: boolean, alt: boolean) => Promise<string | null>;
   reset?: () => Promise<void>;
   release?: () => Promise<void>;
@@ -272,6 +274,7 @@ export class DesktopRecorder {
   private readonly focused: () => Promise<ScreenElement | null>;
   private readonly windowAt: (point: Point) => Promise<FocusedWindowResult>;
   private readonly label: (keycode: number) => Promise<string | null>;
+  private readonly labelNow: (keycode: number) => string | null;
   private readonly resolve: (keycode: number, shift: boolean, ctrl: boolean, alt: boolean) => Promise<string | null>;
   private readonly reset: () => Promise<void>;
   private readonly release: () => Promise<void>;
@@ -296,6 +299,7 @@ export class DesktopRecorder {
     this.input = new InputSession(this.focused, () => this.finalizeInput(true));
     this.windowAt = hooks.windowAt ?? windowAt;
     this.label = hooks.label ?? keyLabel;
+    this.labelNow = hooks.labelNow ?? keyLabelNow;
     this.resolve = hooks.resolve ?? resolveKey;
     this.reset = hooks.reset ?? clearDeadKey;
     this.release = hooks.release ?? releaseWebContent;
@@ -423,9 +427,19 @@ export class DesktopRecorder {
     this.writePassword(watch, final);
   }
 
+  private boundShortcut(action: KeyAction): boolean {
+    const key = this.labelNow(action.keycode);
+    if (!key) return false;
+    return Object.values(this.settings().shortcuts).some((accelerator) => isBoundShortcut(accelerator, action, key));
+  }
+
   private onKey(action: KeyAction): void {
     if (MODIFIER_KEYS.has(action.keycode)) return;
     const settings = this.settings();
+    if (this.boundShortcut(action)) {
+      this.finalizeInput();
+      return;
+    }
     if (isTextKey(action)) {
       if (!settings.recordTyping) return;
       if (action.keycode === KEY.backspace) this.input.backspace();
