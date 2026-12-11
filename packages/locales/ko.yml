@@ -457,6 +457,7 @@ capture:
   moreStepsBody: "새 단계가 여기에 추가돼요. 녹화할 탭을 선택해 주세요."
   newCaptureBody: "녹화할 탭을 선택해 주세요."
   startCapture: "캡처 시작"
+  thisTab: "현재 탭"
   noRecordableTabs: "이 창에 녹화할 수 있는 탭이 없어요."
 
 blocks:

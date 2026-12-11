@@ -24,7 +24,7 @@ export async function startRecordingInTab(tabId: number, insert?: CaptureInsert)
 
   try {
     const res = await sendMessage('startRecording', {
-      url: tab?.url || '',
+      url: tab?.url || tab?.pendingUrl || '',
       ...(insert && { insertTargetGuideId: insert.insertTargetGuideId, insertAtIndex: insert.insertAtIndex }),
     });
     return res.guideId ?? null;

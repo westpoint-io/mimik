@@ -7,6 +7,7 @@ export interface RecordableTab {
   title: string;
   url: string;
   favIconUrl?: string;
+  active: boolean;
 }
 
 export function isRecordableUrl(url: string | undefined): boolean {
@@ -23,5 +24,6 @@ export async function getRecordableTabs(): Promise<RecordableTab[]> {
       title: tab.title || ((tab.url || tab.pendingUrl) as string),
       url: (tab.url || tab.pendingUrl) as string,
       favIconUrl: tab.favIconUrl,
+      active: tab.active === true,
     }));
 }
