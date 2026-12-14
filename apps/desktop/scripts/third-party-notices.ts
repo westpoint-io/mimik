@@ -59,11 +59,11 @@ const HAND_ADDED: Notice[] = [
     ],
   },
   {
-    name: 'LobeHub Icons',
-    version: 'provider logos',
-    license: 'MIT',
-    url: 'https://github.com/lobehub/lobe-icons',
-    texts: [read(join(APP, 'licenses/lobehub-icons.txt'))],
+    name: 'DejaVu Sans',
+    version: 'subset embedded in PDF exports',
+    license: 'Bitstream Vera Fonts Licence',
+    url: 'https://dejavu-fonts.github.io',
+    texts: [read(join(APP, 'licenses/dejavu-fonts.txt'))],
   },
 ];
 
