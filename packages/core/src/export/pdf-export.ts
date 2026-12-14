@@ -3,7 +3,8 @@ import { i18n } from '@/core/env';
 import { fitLogo, loadBranding } from '@/core/export/branding';
 import { type ExportOptions, IMAGE_SCALE_FACTORS, loadExportOptions } from '@/core/export/options';
 import { CONTENT_BOTTOM_MM, HEAD_BAND_MM, PAGE_MARGIN_MM, STEP_TOP_MM } from '@/core/export/page';
-import { measurer, needsRaster, rasterize, wrap } from '@/core/export/pdf-text';
+import { measurer, needsRaster, rasterize, symbolRuns, wrap } from '@/core/export/pdf-text';
+import { SYMBOL_FONT } from '@/core/export/symbol-font';
 import {
   blobToDataUrl,
   clampLines,
@@ -79,15 +80,63 @@ const PAPER: [number, number, number] = [255, 255, 255];
 
 type Rgb = readonly [number, number, number];
 
+const SYMBOL_FILE = 'mimik-symbols.ttf';
+const SYMBOL_FAMILY = 'MimikSymbols';
+const symbolFontState = new WeakMap<jsPDF, boolean>();
+
+function symbolFontReady(doc: jsPDF): boolean {
+  const known = symbolFontState.get(doc);
+  if (known !== undefined) return known;
+  const previous = doc.getFont();
+  let ready = false;
+  try {
+    doc.addFileToVFS(SYMBOL_FILE, SYMBOL_FONT);
+    doc.addFont(SYMBOL_FILE, SYMBOL_FAMILY, 'normal');
+    doc.setFont(SYMBOL_FAMILY, 'normal');
+    ready = Number.isFinite(doc.getTextWidth('\u2318'));
+  } catch (err) {
+    logger.warn('PDF: the symbol font did not load, falling back to rasterised glyphs', err);
+    ready = false;
+  }
+  doc.setFont(previous.fontName, previous.fontStyle);
+  symbolFontState.set(doc, ready);
+  return ready;
+}
+
+function hasSymbols(text: string): boolean {
+  return symbolRuns(text).some((run) => run.symbol);
+}
+
+function needsPicture(doc: jsPDF, text: string): boolean {
+  if (needsRaster(text)) return true;
+  return hasSymbols(text) && !symbolFontReady(doc);
+}
+
+function mixedWidth(doc: jsPDF, text: string, bold: boolean): number {
+  let total = 0;
+  for (const run of symbolRuns(text)) {
+    doc.setFont(run.symbol ? SYMBOL_FAMILY : 'helvetica', run.symbol ? 'normal' : bold ? 'bold' : 'normal');
+    total += doc.getTextWidth(run.text);
+  }
+  doc.setFont('helvetica', bold ? 'bold' : 'normal');
+  return total;
+}
+
 function splitFor(doc: jsPDF, text: string, maxWidth: number, size: number, bold: boolean): string[] {
-  if (!needsRaster(text)) return doc.splitTextToSize(text, maxWidth);
-  const measure = measurer(size, bold);
-  return measure ? wrap(text, maxWidth, measure) : doc.splitTextToSize(text, maxWidth);
+  if (needsPicture(doc, text)) {
+    const measure = measurer(size, bold);
+    return measure ? wrap(text, maxWidth, measure) : doc.splitTextToSize(text, maxWidth);
+  }
+  if (!hasSymbols(text)) return doc.splitTextToSize(text, maxWidth);
+  doc.setFontSize(size);
+  return wrap(text, maxWidth, (part) => mixedWidth(doc, part, bold));
 }
 
 function widthOf(doc: jsPDF, text: string, size: number, bold: boolean): number {
-  if (!needsRaster(text)) return doc.getTextWidth(text);
-  return measurer(size, bold)?.(text) ?? doc.getTextWidth(text);
+  if (needsPicture(doc, text)) return measurer(size, bold)?.(text) ?? doc.getTextWidth(text);
+  if (!hasSymbols(text)) return doc.getTextWidth(text);
+  doc.setFontSize(size);
+  return mixedWidth(doc, text, bold);
 }
 
 function writeLines(
@@ -103,7 +152,7 @@ function writeLines(
   doc.setFontSize(size);
   doc.setFont('helvetica', bold ? 'bold' : 'normal');
   doc.setTextColor(color[0], color[1], color[2]);
-  const raster = lines.some(needsRaster)
+  const raster = lines.some((line) => needsPicture(doc, line))
     ? rasterize(lines, size, bold, lineHeight, `rgb(${color[0]},${color[1]},${color[2]})`)
     : null;
   if (raster) {
@@ -114,7 +163,20 @@ function writeLines(
       logger.warn('PDF: failed to draw rasterised text, falling back to the base font', err);
     }
   }
-  doc.text(lines, x, baseline);
+  if (!lines.some(hasSymbols) || !symbolFontReady(doc)) {
+    doc.text(lines, x, baseline);
+    return;
+  }
+  const step = doc.getLineHeight() / doc.internal.scaleFactor;
+  lines.forEach((line, index) => {
+    let cursor = x;
+    for (const run of symbolRuns(line)) {
+      doc.setFont(run.symbol ? SYMBOL_FAMILY : 'helvetica', run.symbol ? 'normal' : bold ? 'bold' : 'normal');
+      doc.text(run.text, cursor, baseline + index * step);
+      cursor += doc.getTextWidth(run.text);
+    }
+  });
+  doc.setFont('helvetica', bold ? 'bold' : 'normal');
 }
 
 export async function exportGuideAsPDF(

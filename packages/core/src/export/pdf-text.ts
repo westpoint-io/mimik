@@ -1,4 +1,5 @@
 import { i18n } from '@/core/env';
+import { SYMBOL_RANGES } from '@/core/export/symbol-font';
 
 const MM_PER_PT = 25.4 / 72;
 const RASTER_SCALE = 4;
@@ -17,14 +18,33 @@ const WINANSI_EXTRAS = new Set([
   0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014, 0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0x017e, 0x0178,
 ]);
 
+function isSymbol(code: number): boolean {
+  for (const [from, to] of SYMBOL_RANGES) {
+    if (code >= from && code <= to) return true;
+  }
+  return false;
+}
+
 export function needsRaster(text: string): boolean {
   for (const char of text) {
     const code = char.codePointAt(0) ?? 0;
     if (code <= 0xff) continue;
     if (WINANSI_EXTRAS.has(code)) continue;
+    if (isSymbol(code)) continue;
     return true;
   }
   return false;
+}
+
+export function symbolRuns(text: string): { text: string; symbol: boolean }[] {
+  const runs: { text: string; symbol: boolean }[] = [];
+  for (const char of text) {
+    const symbol = isSymbol(char.codePointAt(0) ?? 0);
+    const last = runs.at(-1);
+    if (last && last.symbol === symbol) last.text += char;
+    else runs.push({ text: char, symbol });
+  }
+  return runs;
 }
 
 const CJK = /[ᄀ-ᇿ⺀-鿿ꥠ-꥿가-퟿豈-﫿︰-﹏＀-｠￠-￦]|[\u{20000}-\u{3ffff}]/u;

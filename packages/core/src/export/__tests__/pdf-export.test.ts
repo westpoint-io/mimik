@@ -9,6 +9,7 @@ const state = vi.hoisted(() => ({
   calls: [] as { m: string; a: unknown[] }[],
   pages: 1,
   current: 1,
+  fontBroken: false,
 }));
 
 const branding = vi.hoisted(() => ({
@@ -29,7 +30,12 @@ vi.mock('jspdf', () => {
     };
   class FakeDoc {
     setFontSize = record('setFontSize');
-    setFont = record('setFont');
+    current = 'helvetica';
+
+    setFont(...a: unknown[]) {
+      this.current = String(a[0]);
+      state.calls.push({ m: 'setFont', a });
+    }
     setTextColor = record('setTextColor');
     setDrawColor = record('setDrawColor');
     setLineWidth = record('setLineWidth');
@@ -65,8 +71,25 @@ vi.mock('jspdf', () => {
     }
 
     getTextWidth(text: string) {
+      if (state.fontBroken && this.current === 'MimikSymbols') throw new TypeError('no widths');
       return String(text).length * 1.6;
     }
+
+    addFileToVFS = record('addFileToVFS');
+
+    addFont(...a: unknown[]) {
+      state.calls.push({ m: 'addFont', a });
+    }
+
+    getFont() {
+      return { fontName: 'helvetica', fontStyle: 'normal' };
+    }
+
+    getLineHeight() {
+      return 12.65;
+    }
+
+    internal = { scaleFactor: 2.834645669291339 };
 
     output() {
       return new Blob(['pdf']);
@@ -144,12 +167,46 @@ beforeEach(() => {
   state.calls = [];
   state.pages = 1;
   state.current = 1;
+  state.fontBroken = false;
   branding.value = { logo: null, footer: '', attribution: false, accent: '#4F46E5', custom: false };
   vi.mocked(renderScreenshot).mockClear();
   vi.mocked(renderScreenshot).mockResolvedValue(new Blob(['jpeg']));
 });
 
 describe('exportGuideAsPDF', () => {
+  it('falls back to the base font when the symbol font will not load', async () => {
+    state.fontBroken = true;
+    const steps = [makeStep(0, { description: 'Press \u2318S to save' })];
+    await expect(exportGuideAsPDF(guide, steps, shotsFor(steps), opts())).resolves.toBeInstanceOf(Blob);
+    expect(texts()).toContain('Press \u2318S to save');
+  });
+
+  it('embeds no font when nothing needs a symbol', async () => {
+    const steps = [makeStep(0, { description: 'Click the Save button' })];
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts({ cover: false }));
+
+    expect(count('addFont')).toBe(0);
+  });
+
+  it('registers the symbol font once', async () => {
+    const steps = [makeStep(0, { description: 'Press \u2318S' }), makeStep(1, { description: 'Then \u2318C' })];
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts());
+
+    expect(count('addFileToVFS')).toBe(1);
+    expect(count('addFont')).toBe(1);
+  });
+
+  it('draws a mac shortcut as text split across the base and symbol fonts', async () => {
+    const steps = [makeStep(0, { description: 'Press \u2318S to save' })];
+    await exportGuideAsPDF(guide, steps, shotsFor(steps), opts());
+
+    expect(texts()).toContain('Press ');
+    expect(texts()).toContain('\u2318');
+    expect(texts()).toContain('S to save');
+    const fonts = state.calls.filter((c) => c.m === 'setFont').map((c) => c.a[0]);
+    expect(fonts).toContain('MimikSymbols');
+  });
+
   it('returns a blob', async () => {
     const steps = [makeStep(0)];
     await expect(exportGuideAsPDF(guide, steps, shotsFor(steps), opts())).resolves.toBeInstanceOf(Blob);
