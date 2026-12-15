@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.8.0](https://github.com/westpoint-io/mimik/compare/v1.7.0...v1.8.0) (2026-12-15)
+
+### Features
+
+* Reach the dashboard and pick which tab to record from the side panel
+* PDF exports keep their symbols sharp at any zoom
+
+### Bug Fixes
+
+* The sidebar stays expanded after a reload
+* An imported guide keeps the app it was recorded in
+* Sidebar guide counts stay current outside the library
+* Guide cards and the video preview count steps only
+* The video preview estimates its length from the steps it renders
+
 ## [1.7.0](https://github.com/westpoint-io/mimik/compare/v1.6.0...v1.7.0) (2026-12-09)
 
 ### Features
