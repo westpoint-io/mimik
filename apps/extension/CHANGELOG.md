@@ -5,13 +5,16 @@
 
 ### Features
 
-* **export:** draw pdf symbols with an embedded font instead of rasterising ([#308](https://github.com/westpoint-io/mimik/issues/308)) ([651cb72](https://github.com/westpoint-io/mimik/commit/651cb7261ecb938313321ab36fc43c6937395042))
-* **ui:** reach the dashboard and pick a capture tab from the side panel ([#305](https://github.com/westpoint-io/mimik/issues/305)) ([a7a3d04](https://github.com/westpoint-io/mimik/commit/a7a3d04da9061d24de99a3455291867a32a28d5d))
-
+* Reach the dashboard and pick which tab to record from the side panel
+* Symbols in PDF exports are drawn from an embedded font instead of images, so they stay sharp at any zoom
 
 ### Bug Fixes
 
-* **desktop:** correct the problems macOS QA found ([#306](https://github.com/westpoint-io/mimik/issues/306)) ([a890f44](https://github.com/westpoint-io/mimik/commit/a890f443641316c05de7752945ae17ca4357907c))
+* The sidebar stays expanded after a reload
+* An imported guide keeps the app it was recorded in
+* Sidebar guide counts stay current outside the library
+* Guide cards and the video preview count steps only
+* The video preview estimates its length from the steps it renders
 
 ## [1.7.0](https://github.com/westpoint-io/mimik/compare/v1.6.0...v1.7.0) (2026-12-09)
 
