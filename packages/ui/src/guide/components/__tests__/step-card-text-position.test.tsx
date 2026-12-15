@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 
-import type { Step } from '@mimik/core/guides/types';
-import { render } from '@testing-library/react';
+import { localStorage } from '@mimik/core/env';
+import type { Step, StepTextPosition } from '@mimik/core/guides/types';
+import { render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { TooltipProvider } from '../../../components/ui/tooltip';
 
@@ -20,14 +21,13 @@ const step: Step = {
   timestamp: 1,
 };
 
-function textBlock(textPosition?: 'above' | 'below') {
+function textBlock() {
   const { container } = render(
     <TooltipProvider>
       <StepCard
         step={step}
         number={1}
         screenshot={undefined}
-        textPosition={textPosition}
         onDescriptionChange={vi.fn()}
         onDelete={vi.fn()}
         onChanged={vi.fn()}
@@ -37,16 +37,26 @@ function textBlock(textPosition?: 'above' | 'below') {
   return container.querySelector('textarea')?.closest('div.px-3');
 }
 
+async function blockAfterStoring(position: StepTextPosition) {
+  await localStorage.set({ stepTextPosition: position });
+  const block = textBlock();
+  await waitFor(() => expect(block?.className.includes('order-first')).toBe(position === 'above'));
+  return block;
+}
+
 describe('where the step card puts its text', () => {
-  it('puts the text above the screenshot by default', () => {
-    expect(textBlock()?.className).toContain('order-first');
+  it('leaves the text below the screenshot by default', () => {
+    expect(textBlock()?.className).not.toContain('order-first');
   });
 
-  it('puts the text above the screenshot when asked', () => {
-    expect(textBlock('above')?.className).toContain('order-first');
+  it('puts the text above the screenshot when the setting says so', async () => {
+    expect((await blockAfterStoring('above'))?.className).toContain('order-first');
   });
 
-  it('leaves the text below the screenshot when asked', () => {
-    expect(textBlock('below')?.className).not.toContain('order-first');
+  it('follows the setting while it is open', async () => {
+    await localStorage.set({ stepTextPosition: 'below' });
+    const block = textBlock();
+    await localStorage.set({ stepTextPosition: 'above' });
+    await waitFor(() => expect(block?.className).toContain('order-first'));
   });
 });

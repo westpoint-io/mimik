@@ -27,7 +27,17 @@ configureCore({
       return out as Partial<Pick<Settings, K>>;
     },
     set: async (items: Partial<Settings>) => {
-      for (const [key, value] of Object.entries(items)) window.localStorage.setItem(key, JSON.stringify(value));
+      for (const [key, value] of Object.entries(items)) {
+        window.localStorage.setItem(key, JSON.stringify(value));
+        window.dispatchEvent(new StorageEvent('storage', { key }));
+      }
+    },
+    subscribe: (keys, listener) => {
+      const onStorage = (event: StorageEvent) => {
+        if (event.key === null || (keys as readonly string[]).includes(event.key)) listener();
+      };
+      window.addEventListener('storage', onStorage);
+      return () => window.removeEventListener('storage', onStorage);
     },
   },
 });

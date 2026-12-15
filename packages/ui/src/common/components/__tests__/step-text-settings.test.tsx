@@ -7,30 +7,32 @@ import { StepTextSettings } from '../StepTextSettings';
 
 describe('StepTextSettings', () => {
   afterEach(async () => {
-    await localStorage.set({ stepTextPosition: 'above' });
+    await localStorage.set({ stepTextPosition: 'below' });
   });
 
-  it('shows above as the choice when nothing is stored', async () => {
+  it('shows below as the choice when nothing is stored', async () => {
     render(<StepTextSettings />);
-    expect(await screen.findByRole('button', { name: 'settings.stepTextAbove' })).toHaveAttribute(
+    expect(await screen.findByRole('button', { name: 'settings.stepTextBelow' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.getByRole('button', { name: 'settings.stepTextBelow' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'settings.stepTextAbove' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('shows the stored choice', async () => {
-    await localStorage.set({ stepTextPosition: 'below' });
+    await localStorage.set({ stepTextPosition: 'above' });
     render(<StepTextSettings />);
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'settings.stepTextBelow' })).toHaveAttribute('aria-pressed', 'true'),
+      expect(screen.getByRole('button', { name: 'settings.stepTextAbove' })).toHaveAttribute('aria-pressed', 'true'),
     );
   });
 
   it('stores the new choice', async () => {
     render(<StepTextSettings />);
-    fireEvent.click(screen.getByRole('button', { name: 'settings.stepTextBelow' }));
-    await waitFor(async () => expect((await localStorage.get(['stepTextPosition'])).stepTextPosition).toBe('below'));
-    expect(screen.getByRole('button', { name: 'settings.stepTextBelow' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'settings.stepTextAbove' }));
+    await waitFor(async () => expect((await localStorage.get(['stepTextPosition'])).stepTextPosition).toBe('above'));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'settings.stepTextAbove' })).toHaveAttribute('aria-pressed', 'true'),
+    );
   });
 });

@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAskAi } from '../../ai/hooks/use-ask-ai';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { Toast } from '../../common/components/Toast';
+import { useStepTextPosition } from '../../common/hooks/use-step-text-position';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 import { DuplicateMenu } from './DuplicateMenu';
 import { ImagePlaceholder } from './ImagePlaceholder';
@@ -32,7 +33,6 @@ interface StepCardProps {
   onChanged?: () => void;
   hasApiKey?: boolean;
   isNew?: boolean;
-  textPosition?: 'above' | 'below';
 }
 
 export function StepCard({
@@ -50,9 +50,8 @@ export function StepCard({
   onChanged,
   hasApiKey,
   isNew,
-  textPosition = 'above',
 }: StepCardProps) {
-  const above = textPosition === 'above';
+  const above = useStepTextPosition() === 'above';
   const [description, setDescription] = useState(step.description);
   const shortcut = splitAtShortcut(step.description, step.action);
   const [copied, setCopied] = useState(false);

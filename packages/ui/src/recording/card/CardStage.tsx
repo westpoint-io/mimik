@@ -1,6 +1,8 @@
 import type { CardStep } from '@mimik/core/capture/card-view';
 import { splitAtShortcut } from '@mimik/core/capture/split-at-shortcut';
 import { i18n } from '@mimik/core/env';
+import { DEFAULT_STEP_TEXT_POSITION } from '@mimik/core/guides/default-step-text-position';
+import type { StepTextPosition } from '@mimik/core/guides/types';
 import { Pause, Trash2 } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
@@ -16,7 +18,7 @@ interface CardStageProps {
   paused: boolean;
   armed: boolean;
   arrived: boolean;
-  textPosition?: 'above' | 'below';
+  textPosition?: StepTextPosition;
   shotSrc: string | null;
   onShotLoad: () => void;
   onDelete: () => void;
@@ -33,7 +35,7 @@ export function CardStage({
   paused,
   armed,
   arrived,
-  textPosition = 'above',
+  textPosition = DEFAULT_STEP_TEXT_POSITION,
   shotSrc,
   onShotLoad,
   onDelete,

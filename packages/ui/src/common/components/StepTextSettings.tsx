@@ -1,18 +1,14 @@
 import { i18n, localStorage } from '@mimik/core/env';
 import type { StepTextPosition } from '@mimik/core/guides/types';
 import { ArrowDownToLine, ArrowUpToLine, PanelTop } from 'lucide-react';
-import { useState } from 'react';
 import { useStepTextPosition } from '../hooks/use-step-text-position';
 import { Segmented } from './Segmented';
 import { SettingsCard } from './SettingsCard';
 
 export function StepTextSettings() {
-  const stored = useStepTextPosition();
-  const [chosen, setChosen] = useState<StepTextPosition | null>(null);
-  const position = chosen ?? stored;
+  const position = useStepTextPosition();
 
   const change = (next: StepTextPosition) => {
-    setChosen(next);
     void localStorage.set({ stepTextPosition: next });
   };
 

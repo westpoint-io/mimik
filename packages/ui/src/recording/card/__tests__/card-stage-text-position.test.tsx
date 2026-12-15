@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import type { CardStep } from '@mimik/core/capture/card-view';
+import type { StepTextPosition } from '@mimik/core/guides/types';
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { TooltipProvider } from '../../../components/ui/tooltip';
@@ -17,7 +18,7 @@ const step: CardStep = {
   app: 'Explorer',
 };
 
-function stage(textPosition?: 'above' | 'below') {
+function stage(textPosition?: StepTextPosition) {
   const { container } = render(
     <TooltipProvider>
       <CardStage
@@ -46,19 +47,19 @@ function stage(textPosition?: 'above' | 'below') {
 }
 
 describe('where the recording card puts its text', () => {
-  it('puts the title and the badge above the preview by default', () => {
+  it('leaves the title and the badge below the preview by default', () => {
     const { title, meta } = stage();
-    expect(title).toContain('order-first');
-    expect(title).toContain('mb-[5px]');
-    expect(meta).toContain('order-first');
-    expect(meta).toContain('mb-[11px]');
-  });
-
-  it('leaves the title and the badge below the preview when asked', () => {
-    const { title, meta } = stage('below');
     expect(title).not.toContain('order-first');
     expect(title).toContain('mt-[11px]');
     expect(meta).not.toContain('order-first');
     expect(meta).toContain('mt-[5px]');
+  });
+
+  it('puts the title and the badge above the preview when asked', () => {
+    const { title, meta } = stage('above');
+    expect(title).toContain('order-first');
+    expect(title).toContain('mb-[5px]');
+    expect(meta).toContain('order-first');
+    expect(meta).toContain('mb-[11px]');
   });
 });
