@@ -2,11 +2,10 @@
 
 ## [1.8.0](https://github.com/westpoint-io/mimik/compare/v1.7.0...v1.8.0) (2026-12-15)
 
-
 ### Features
 
 * Reach the dashboard and pick which tab to record from the side panel
-* Symbols in PDF exports are drawn from an embedded font instead of images, so they stay sharp at any zoom
+* PDF exports keep their symbols sharp at any zoom
 
 ### Bug Fixes
 
