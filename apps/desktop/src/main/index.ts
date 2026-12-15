@@ -161,6 +161,7 @@ function refreshTray(): void {
   const recording = isLive(capture.getSnapshot().value);
   tray.setImage(trayIcon(recording));
   tray.setToolTip(recording ? mainI18n.t('desktop.trayRecording') : 'Mimik');
+  refreshTrayMenu();
 }
 
 function showWindow(): void {
@@ -342,10 +343,13 @@ function openInWindow(target: 'library' | 'capture' | 'settings'): void {
 
 function refreshTrayMenu(): void {
   if (!tray) return;
+  const live = isLive(capture.getSnapshot().value);
   tray.setContextMenu(
     Menu.buildFromTemplate([
+      ...(live
+        ? [{ label: mainI18n.t('capture.finishRecording'), click: () => overlay?.run('stop') }]
+        : [{ label: mainI18n.t('capture.startCapture'), click: () => openInWindow('capture') }]),
       { label: mainI18n.t('library.allGuides'), click: () => openInWindow('library') },
-      { label: mainI18n.t('capture.startCapture'), click: () => openInWindow('capture') },
       { label: mainI18n.t('settings.title'), click: () => openInWindow('settings') },
       { type: 'separator' },
       updateMenuItem(),
@@ -571,7 +575,6 @@ if (!app.requestSingleInstanceLock()) {
     });
     ipcMain.on('mimik:app:locale', (_event, code: string) => {
       mainI18n.setLocale(code);
-      refreshTrayMenu();
       refreshTray();
     });
 

@@ -105,7 +105,7 @@ app.whenReady().then(async () => {
   });
 
   const notices = readFileSync(join(__dirname, '../THIRD_PARTY_NOTICES.txt'), 'utf8');
-  const listed = ['react ', 'mediabunny ', '@fontsource/poppins ', 'uiohook-napi ', 'libuiohook ', 'LobeHub Icons '];
+  const listed = ['react ', 'mediabunny ', '@fontsource/poppins ', 'uiohook-napi ', 'libuiohook ', 'DejaVu Sans '];
   const unlisted = listed.filter((name) => !notices.includes(`\n${name}`));
   results.push({
     name: 'the notices list what the app ships',

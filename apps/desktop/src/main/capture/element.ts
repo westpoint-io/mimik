@@ -1,7 +1,7 @@
 import type { ElementNode, UiElement } from '@mimik/capture-native';
 import { screen } from 'electron';
 import { toDip } from './focused-window';
-import { loadNative as load } from './native';
+import { loadNative as load, nativeNow } from './native';
 
 const LOOKUP_TIMEOUT_MS = 1500;
 
@@ -81,6 +81,10 @@ export async function focusedField(): Promise<ScreenElement | null> {
 export async function keyLabel(keycode: number): Promise<string | null> {
   const native = await load();
   return native?.keyLabel(keycode) ?? null;
+}
+
+export function keyLabelNow(keycode: number): string | null {
+  return nativeNow()?.keyLabel(keycode) ?? null;
 }
 
 export async function resolveKey(keycode: number, shift: boolean, ctrl: boolean, alt: boolean): Promise<string | null> {

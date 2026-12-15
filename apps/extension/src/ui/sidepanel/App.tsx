@@ -1,25 +1,25 @@
 import { isLive } from '@mimik/core/capture/is-live';
 import { logger } from '@mimik/core/logger';
 import { Button, Input, TooltipProvider, UpdateNotice, VoiceNotice } from '@mimik/ui';
-import { Globe, Search, Settings, Video } from 'lucide-react';
+import { LayoutDashboard, Search, Settings, Video } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { browser, i18n } from '#imports';
-import { isRecordableUrl } from '@/capture/recordable-tabs';
+import { startRecordingInTab } from '@/capture/start-recording-in-tab';
 import { CaptureState, type PauseReason } from '@/core/capture/machine';
 import type { GuideMeSession } from '@/core/guideme/session';
 import { SESSION_KEY } from '@/core/guideme/session';
 import { closeSidebar } from '@/lib/browser-api/close-sidebar';
-import { getActiveTab } from '@/lib/browser-api/get-active-tab';
 import { localStorage } from '@/lib/browser-api/local-storage';
-import { requestHostPermissions } from '@/lib/browser-api/request-host-permissions';
 import { sendMessage } from '@/lib/messaging';
 import { getVoiceStatus } from '@/lib/offscreen/get-voice-status';
 import { openGuideInFullview } from '@/lib/open-guide-in-fullview';
 import { connectToBackground } from '@/lib/port/connect-to-background';
 import type { PanelAiUpdate, PanelVoiceUpdate } from '@/lib/port/types';
+import { CaptureTabDialog } from '@/ui/shared/CaptureTabDialog';
 import { useLetterNotice } from '@/ui/shared/hooks/use-letter-notice';
 import { useUpdateNotice } from '@/ui/shared/hooks/use-update-notice';
 import { LetterDialog } from '@/ui/shared/LetterDialog';
+import { openDashboard } from '@/ui/shared/lib/open-dashboard';
 import { SettingsView } from '@/ui/shared/SettingsView';
 import { GuideEditor } from './GuideEditor';
 import { GuideMeCompletion } from './GuideMeCompletion';
@@ -42,7 +42,7 @@ export function App() {
   const letterNotice = useLetterNotice();
   const [view, setView] = useState<View>({ name: 'library' });
   const [search, setSearch] = useState('');
-  const [activeUrl, setActiveUrl] = useState<string>();
+  const [pickingTab, setPickingTab] = useState(false);
   const [voice, setVoice] = useState<PanelVoiceUpdate>({ type: 'VOICE_UPDATE', phase: 'idle' });
   const [aiFailure, setAiFailure] = useState<PanelAiUpdate | null>(null);
   const [voiceStarted, setVoiceStarted] = useState(false);
@@ -109,42 +109,21 @@ export function App() {
     return () => browser.storage.local.onChanged.removeListener(handler);
   }, []);
 
-  useEffect(() => {
-    const refresh = () => getActiveTab().then((tab) => setActiveUrl(tab?.url || tab?.pendingUrl || ''));
-    refresh();
-    browser.tabs.onActivated.addListener(refresh);
-    browser.tabs.onUpdated.addListener(refresh);
-    return () => {
-      browser.tabs.onActivated.removeListener(refresh);
-      browser.tabs.onUpdated.removeListener(refresh);
-    };
+  const enterRecording = useCallback(async (guideId: string) => {
+    setView({ name: 'recording', guideId });
+    const { recordingCard } = await localStorage.get(['recordingCard']);
+    if (recordingCard === true) closeSidebar();
   }, []);
 
-  const handleStartRecording = useCallback(async () => {
-    const permissionsPromise = requestHostPermissions();
-    const granted = await permissionsPromise;
-    if (!granted) {
-      logger.warn('Host permissions not granted, cannot start recording');
-      return;
-    }
-    const tab = await getActiveTab();
-    const url = tab?.url || tab?.pendingUrl || '';
-    if (!isRecordableUrl(url)) {
-      logger.warn('Active tab can no longer be recorded');
-      return;
-    }
-
-    try {
-      const res = await sendMessage('startRecording', { url });
-      if (res.guideId) {
-        setView({ name: 'recording', guideId: res.guideId });
-        const { recordingCard } = await localStorage.get(['recordingCard']);
-        if (recordingCard === true) closeSidebar();
-      }
-    } catch (err) {
-      logger.error(' START_RECORDING error', err);
-    }
-  }, []);
+  const handleStartInTab = useCallback(
+    async (tabId: number) => {
+      const guideId = await startRecordingInTab(tabId);
+      if (!guideId) return;
+      setPickingTab(false);
+      await enterRecording(guideId);
+    },
+    [enterRecording],
+  );
 
   const handleStopRecording = useCallback(async () => {
     try {
@@ -236,7 +215,17 @@ export function App() {
                 {isAlive ? i18n.t('sidepanel.connected') : i18n.t('sidepanel.connecting')}
               </span>
               <button
+                onClick={() => void openDashboard()}
+                aria-label={i18n.t('library.openDashboard')}
+                title={i18n.t('library.openDashboard')}
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-accent hover:bg-secondary transition-colors"
+              >
+                <LayoutDashboard size={15} />
+              </button>
+              <button
                 onClick={() => setView({ name: 'settings' })}
+                aria-label={i18n.t('settings.title')}
+                title={i18n.t('settings.title')}
                 className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-accent hover:bg-secondary transition-colors"
               >
                 <Settings size={15} />
@@ -252,21 +241,14 @@ export function App() {
             <p className="text-xs mt-1 text-muted-foreground">{i18n.t('sidepanel.heroSubtitle')}</p>
           </div>
 
-          {isRecordableUrl(activeUrl) ? (
-            <Button
-              onClick={handleStartRecording}
-              disabled={!isAlive}
-              className="w-full py-3 px-4 h-auto rounded-lg font-semibold text-sm hover:-translate-y-px shadow-sm"
-            >
-              <Video size={18} />
-              {i18n.t('capture.startCapture')}
-            </Button>
-          ) : (
-            <p className="flex items-center justify-center gap-1.5 rounded-lg border border-border py-2.5 text-xs font-medium text-muted-foreground">
-              <Globe size={14} className="shrink-0 text-accent" />
-              {i18n.t('sidepanel.notRecordable')}
-            </p>
-          )}
+          <Button
+            onClick={() => setPickingTab(true)}
+            disabled={!isAlive}
+            className="w-full py-3 px-4 h-auto rounded-lg font-semibold text-sm hover:-translate-y-px shadow-sm"
+          >
+            <Video size={18} />
+            {i18n.t('capture.startCapture')}
+          </Button>
         </div>
 
         <div className="flex-1 px-5 pt-5">
@@ -301,6 +283,12 @@ export function App() {
   return (
     <TooltipProvider>
       {renderView()}
+      <CaptureTabDialog
+        open={pickingTab}
+        inserting={false}
+        onCancel={() => setPickingTab(false)}
+        onStart={(tabId) => void handleStartInTab(tabId)}
+      />
       {import.meta.env.BROWSER !== 'firefox' && view.name !== 'recording' && (
         <VoiceNotice
           update={voice}

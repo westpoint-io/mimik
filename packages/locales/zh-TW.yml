@@ -457,6 +457,7 @@ capture:
   moreStepsBody: "新步驟會插入在這裡。請選擇要錄製的分頁。"
   newCaptureBody: "請選擇要錄製的分頁。"
   startCapture: "開始擷取"
+  thisTab: "目前分頁"
   noRecordableTabs: "這個視窗中沒有可錄製的分頁。"
 
 blocks:

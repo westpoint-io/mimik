@@ -6,6 +6,7 @@ import {
   ApiKeysSettings,
   AppearanceSettings,
   BrandingSettings,
+  MascotIcon,
   NarrationSettings,
   SavedBadge,
   Select,
@@ -34,10 +35,11 @@ import { ShortcutsCard } from '@/ui/shared/ShortcutsCard';
 
 interface SettingsViewProps {
   onBack?: () => void;
+  onHome?: () => void;
   layout?: 'column' | 'sections';
 }
 
-export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
+export function SettingsView({ onBack, onHome, layout = 'column' }: SettingsViewProps) {
   const [section, setSection] = useState<SettingsSection>(() => settingsSection(window.location.hash));
   const [loaded, setLoaded] = useState(false);
   const [recordKeys, setRecordKeys] = useState(false);
@@ -219,6 +221,18 @@ export function SettingsView({ onBack, layout = 'column' }: SettingsViewProps) {
     return (
       <div className="mx-auto flex w-full max-w-[960px] gap-8 px-8 py-10">
         <nav className="flex w-[220px] shrink-0 flex-col gap-0.5">
+          {onHome && (
+            <button
+              type="button"
+              onClick={onHome}
+              aria-label={i18n.t('library.openDashboard')}
+              title={i18n.t('library.openDashboard')}
+              className="mb-3 ml-2 flex w-fit cursor-pointer items-center gap-2 rounded-lg px-1 py-1 transition-colors hover:bg-secondary"
+            >
+              <MascotIcon size={22} />
+              <span className="text-[15px] font-bold tracking-tight text-foreground">{i18n.t('app.name')}</span>
+            </button>
+          )}
           <div className="mb-4 ml-3 flex items-center">
             <h1 className="text-[22px] font-bold text-foreground">{i18n.t('settings.title')}</h1>
             {savedBadge}

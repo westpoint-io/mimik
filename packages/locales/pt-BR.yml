@@ -457,6 +457,7 @@ capture:
   moreStepsBody: "Os novos passos entram aqui. Escolha a aba que quer gravar."
   newCaptureBody: Escolha a aba em que gravar.
   startCapture: "Começar a capturar"
+  thisTab: Esta aba
   noRecordableTabs: Nenhuma aba gravável está aberta nesta janela.
 
 blocks:

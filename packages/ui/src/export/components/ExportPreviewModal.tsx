@@ -12,6 +12,7 @@ import {
 import { paginatePreview } from '@mimik/core/export/preview';
 import type { VoiceoverSkip } from '@mimik/core/export/video-export';
 import { STEP_SECONDS } from '@mimik/core/export/video-support';
+import { actionSteps } from '@mimik/core/guides/blocks';
 import type { Guide, Screenshot, Step } from '@mimik/core/guides/types';
 import { FileCode, FileDown, FileImage, FileText, Loader2, Package, TriangleAlert, Video, Volume2 } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
@@ -59,6 +60,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
   const video = useVideoPreview({ active: open && mode === 'video', guide, steps, screenshots, options, voiceover });
   const voiceoverError = doc.voiceoverError ?? video.voiceoverError;
   const typedStepCount = steps.filter((step) => step.inputValue && screenshots.has(step.id)).length;
+  const countedSteps = actionSteps(steps).length;
 
   const update = (patch: Partial<ExportOptions>) => {
     const next = { ...options, ...patch };
@@ -372,8 +374,8 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                       <Video size={20} className="text-accent" />
                       <div className="text-[12px] font-semibold text-foreground">
                         {i18n.t('exportPreview.videoReady', [
-                          String(steps.length),
-                          String(Math.round((steps.length * STEP_SECONDS) / 60)),
+                          String(countedSteps),
+                          String(Math.round((countedSteps * STEP_SECONDS) / 60)),
                         ])}
                       </div>
                       <div className="text-[11px] text-muted-foreground leading-snug">
@@ -405,7 +407,7 @@ export function ExportPreviewModal({ open, onOpenChange, guide, steps, screensho
                       stage={video.stage}
                       narrating={video.narrating}
                       progress={video.progress}
-                      stepCount={steps.length}
+                      stepCount={countedSteps}
                     />
                   )}
                 </div>

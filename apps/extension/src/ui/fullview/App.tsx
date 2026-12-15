@@ -5,13 +5,13 @@ import { browser } from '#imports';
 import { startRecordingInTab } from '@/capture/start-recording-in-tab';
 import { openSidebar } from '@/lib/browser-api/open-sidebar';
 import { sendMessage } from '@/lib/messaging';
+import { CaptureTabDialog } from '@/ui/shared/CaptureTabDialog';
 import { useCardOnIcon } from '@/ui/shared/hooks/use-card-on-icon';
 import { useLetterNotice } from '@/ui/shared/hooks/use-letter-notice';
 import { useRecordingCard } from '@/ui/shared/hooks/use-recording-card';
 import { useUpdateNotice } from '@/ui/shared/hooks/use-update-notice';
 import { LetterDialog } from '@/ui/shared/LetterDialog';
 import { BackgroundVoiceNotice } from './components/BackgroundVoiceNotice';
-import { CaptureTabDialog } from './components/CaptureTabDialog';
 
 export function FullViewApp() {
   const card = useRecordingCard();

@@ -4,9 +4,9 @@
 
 # Mimik
 
-**English** · [Español](.github/readme/README.es.md) · [Português (BR)](.github/readme/README.pt-BR.md) · [Français](.github/readme/README.fr.md) · [简体中文](.github/readme/README.zh-CN.md)
+**English** · [Deutsch](.github/readme/README.de.md) · [Español](.github/readme/README.es.md) · [Français](.github/readme/README.fr.md) · [日本語](.github/readme/README.ja.md) · [한국어](.github/readme/README.ko.md) · [Português (BR)](.github/readme/README.pt-BR.md) · [Русский](.github/readme/README.ru.md) · [简体中文](.github/readme/README.zh-CN.md) · [繁體中文](.github/readme/README.zh-TW.md)
 
-**Auto-capture any browser workflow into a step-by-step guide. No account, no cloud, no tracking.**
+**Auto-capture any workflow into a step-by-step guide, in your browser or on your desktop. No account, no cloud, no tracking.**
 
 Click record, do the thing, get a polished guide with annotated screenshots. Narrate it as you go, edit it after, then replay or export.
 
@@ -16,6 +16,7 @@ Click record, do the thing, get a polished guide with annotated screenshots. Nar
 [![Manifest V3][mv3-shield]][mv3-link]
 [![100% Local][local-shield]][local-link]
 [![No Account][no-account-shield]][no-account-link]
+[![Desktop][desktop-shield]][desktop-link]
 <br/>
 [![Stars][star-shield]][star-link]
 [![Contributors][contributors-shield]][contributors-link]
@@ -55,7 +56,7 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 Getting Started
 
-Mimik turns any repetitive browser task into a documented, shareable guide in seconds. It runs entirely in your browser. No backend, no account, no telemetry, and nothing ever leaves your device.
+Mimik turns any repetitive task into a documented, shareable guide in seconds. The browser extension records a tab, and the desktop app records any application on your screen. Both run entirely on your machine. No backend, no account, no telemetry, and nothing ever leaves your device.
 
 Whether you're documenting internal tools, writing product tutorials, or onboarding a teammate, Mimik captures every click, keystroke, and navigation automatically so you can focus on the work.
 
@@ -71,7 +72,17 @@ Need the recording to look away for a moment? **Pause** stops capture without en
 | Firefox | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge    | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-Available in English, Spanish, Brazilian Portuguese, French, German, and Simplified Chinese. The AI description language is set separately, so you can run Mimik in English and generate guides in Spanish, or any combination.
+| Desktop | Download |
+| ------- | -------- |
+| Windows | [`.exe`][desktop-link] |
+| Linux   | [`.deb`, `.AppImage` or `.rpm`][desktop-link] |
+| macOS   | Coming soon |
+
+Linux packages are x86_64, and recording needs an X11 session. On Ubuntu 24.04 and later, install the deb: the AppImage closes at launch there.
+
+Smart blur and Guide Me need a live web page, so they are extension only. Everything else works on both.
+
+Available in German, English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, and Traditional Chinese. The AI description language is set separately, so you can run Mimik in English and generate guides in Spanish, or any combination.
 
 > \[!IMPORTANT]
 >
@@ -90,6 +101,8 @@ Available in English, Spanish, Brazilian Portuguese, French, German, and Simplif
 ## ✨ Features
 
 ### 🔒 Smart blur
+
+> Extension only. Smart blur needs a live web page.
 
 Smart blur is a mode you enter while recording, not an always-on filter. Click **Smart blur** and capture pauses, Mimik detects and masks sensitive data on the page — emails, phone numbers, SSNs, credit cards, IP addresses, MAC addresses — and screenshots of that page keep it hidden once you click **Done**. Toggle each category independently.
 
@@ -143,6 +156,8 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 </div>
 
 ### ▶️ Guide Me replay
+
+> Extension only. Guide Me needs a live web page.
 
 Replay any guide live on a real page. Mimik highlights the next element to click, tracks your progress step by step, and advances automatically as you interact. Perfect for onboarding teammates or walking through a process yourself.
 
@@ -233,7 +248,7 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 Export a guide as a **`.mimik` file** and someone else can import it into their own
 Mimik — same steps, same screenshots, still editable, and still replayable with Guide
 Me. It's a plain zip: a manifest, the screenshots, and a `README.md` so the file still
-reads as a document to anyone without the extension.
+reads as a document to anyone without Mimik.
 
 It travels as a file, so sharing works the same way anything else does — email it, drop
 it in Slack, commit it to a repo. There's no account and no server involved.
@@ -261,11 +276,11 @@ library. You'll see what the sender removed before anything is added.
 
 ## 🔐 Privacy & storage
 
-Guides, steps, and screenshots live on your device. There's no backend, no account, no telemetry. Your API keys (if you bring one) never leave your browser — they're stored locally and used to call the provider you chose directly.
+Guides, steps, and screenshots live on your device. There's no backend, no account, no telemetry. Your API keys (if you bring one) never leave your machine — they're stored locally and used to call the provider you chose directly.
 
 If you are masking personal data before sharing a guide, read [what Smart blur does not cover](#-smart-blur) first — it cannot reach iframes, shadow DOM, or text drawn into images.
 
-Two things do leave the browser, both documented in the [privacy policy](https://mimik.westpoint.io/privacy/): site icons are fetched from Google's favicon service, which sends that site's domain, and the optional AI, voice narration and video voice-over features send text or audio to the provider you configured — voice-over sends each step's text at export time, and only when you turn it on.
+Two things do leave your machine, both documented in the [privacy policy](https://mimik.westpoint.io/privacy/): site icons are fetched from Google's favicon service, which sends that site's domain, and the optional AI, voice narration and video voice-over features send text or audio to the provider you configured — voice-over sends each step's text at export time, and only when you turn it on.
 
 <div align="right">
 
@@ -337,6 +352,9 @@ MIT © [Westpoint](https://github.com/westpoint-io). See [LICENSE](./LICENSE) fo
 
 [issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
 [issues-link]: https://github.com/westpoint-io/mimik/issues
+
+[desktop-shield]: https://img.shields.io/github/v/release/westpoint-io/mimik?filter=desktop-v*&style=flat-square&label=desktop&color=4F46E5&labelColor=1E1B4B
+[desktop-link]: https://github.com/westpoint-io/mimik/releases/latest
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

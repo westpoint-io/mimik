@@ -2,6 +2,7 @@ import { i18n } from '@mimik/core/env';
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@mimik/ui';
 import { Globe } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { browser } from '#imports';
 import { getRecordableTabs, type RecordableTab } from '@/capture/recordable-tabs';
 
 interface CaptureTabDialogProps {
@@ -17,8 +18,35 @@ export function CaptureTabDialog({ open, inserting, onCancel, onStart }: Capture
 
   useEffect(() => {
     if (!open) return;
+    let cancelled = false;
+    let latest = 0;
     setSelected(null);
-    getRecordableTabs().then(setTabs);
+    const sync = (reset: boolean) => {
+      const run = ++latest;
+      return getRecordableTabs().then((next) => {
+        if (cancelled || run !== latest) return;
+        setTabs(next);
+        setSelected((current) =>
+          !reset && current !== null && next.some((tab) => tab.id === current)
+            ? current
+            : (next.find((tab) => tab.active)?.id ?? null),
+        );
+      });
+    };
+
+    void sync(true);
+    const refresh = () => void sync(false);
+    browser.tabs.onCreated.addListener(refresh);
+    browser.tabs.onRemoved.addListener(refresh);
+    browser.tabs.onUpdated.addListener(refresh);
+    browser.tabs.onActivated.addListener(refresh);
+    return () => {
+      cancelled = true;
+      browser.tabs.onCreated.removeListener(refresh);
+      browser.tabs.onRemoved.removeListener(refresh);
+      browser.tabs.onUpdated.removeListener(refresh);
+      browser.tabs.onActivated.removeListener(refresh);
+    };
   }, [open]);
 
   return (
@@ -49,7 +77,12 @@ export function CaptureTabDialog({ open, inserting, onCancel, onStart }: Capture
                 ) : (
                   <Globe size={16} className="shrink-0 text-muted-foreground" />
                 )}
-                <span className="text-[13px] text-foreground truncate">{tab.title}</span>
+                <span className="truncate text-[13px] text-foreground">{tab.title}</span>
+                {tab.active && tabs.length > 1 && (
+                  <span className="ml-auto shrink-0 leading-none text-[10px] font-bold tracking-wide text-violet-dark">
+                    {i18n.t('capture.thisTab')}
+                  </span>
+                )}
               </button>
             ))
           )}

@@ -457,6 +457,7 @@ capture:
   moreStepsBody: "新しいステップはここに挿入されます。記録するタブを選んでください。"
   newCaptureBody: "記録するタブを選んでください。"
   startCapture: "記録を開始"
+  thisTab: "このタブ"
   noRecordableTabs: "このウィンドウには、記録できるタブが開いていません。"
 
 blocks:

@@ -43,6 +43,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
     updateGuide,
     setThumbnails,
     setPlaces,
+    setStepCounts,
     sort,
     display,
     total,
@@ -58,6 +59,7 @@ export function LibraryContent({ category }: LibraryContentProps) {
     updateGuide: s.updateGuide,
     setThumbnails: s.setThumbnails,
     setPlaces: s.setPlaces,
+    setStepCounts: s.setStepCounts,
     sort: s.sort,
     display: s.display,
     total: s.total,
@@ -104,7 +106,8 @@ export function LibraryContent({ category }: LibraryContentProps) {
     const cards = await loadCardData(paged);
     setThumbnails(cards.thumbnails);
     setPlaces(cards.places);
-  }, [category, sort, key, pageSize, setTotal, setPage, setCounts, setGuides, setThumbnails, setPlaces]);
+    setStepCounts(cards.stepCounts);
+  }, [category, sort, key, pageSize, setTotal, setPage, setCounts, setGuides, setThumbnails, setPlaces, setStepCounts]);
 
   useEffect(() => {
     loadGuides();
@@ -136,8 +139,9 @@ export function LibraryContent({ category }: LibraryContentProps) {
       const cards = await loadCardData(paged);
       setThumbnails(cards.thumbnails);
       setPlaces(cards.places);
+      setStepCounts(cards.stepCounts);
     },
-    [sort, key, pageSize, setPage, setGuides, setThumbnails, setPlaces],
+    [sort, key, pageSize, setPage, setGuides, setThumbnails, setPlaces, setStepCounts],
   );
 
   const handleStar = async (e: React.MouseEvent, id: string) => {

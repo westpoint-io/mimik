@@ -11,7 +11,7 @@ import {
   toggleStar,
 } from '@/core/guides/service';
 import type { Guide } from '@/core/guides/types';
-import { openDashboard } from './lib/open-dashboard';
+import { openDashboard } from '@/ui/shared/lib/open-dashboard';
 
 interface LibraryViewProps {
   onOpen: (guideId: string) => void;

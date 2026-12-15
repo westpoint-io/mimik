@@ -457,6 +457,7 @@ capture:
   moreStepsBody: New steps are inserted here. Choose the tab to record in.
   newCaptureBody: Choose the tab to record in.
   startCapture: Start capture
+  thisTab: This tab
   noRecordableTabs: No recordable tabs are open in this window.
 
 blocks:

@@ -89,7 +89,8 @@ export function normaliseSettings(input: Partial<CaptureSettings> & LegacySettin
     typingDebounceMs: Number.isFinite(debounce)
       ? Math.min(Math.max(Math.round(debounce), MIN_TYPING_DEBOUNCE_MS), MAX_TYPING_DEBOUNCE_MS)
       : DEFAULT_CAPTURE_SETTINGS.typingDebounceMs,
-    zoomLevel: Number.isFinite(Number(input.zoomLevel)) ? snapZoom(Number(input.zoomLevel)) : null,
+    zoomLevel:
+      typeof input.zoomLevel === 'number' && Number.isFinite(input.zoomLevel) ? snapZoom(input.zoomLevel) : null,
     shortcuts: shortcuts(input.shortcuts),
   };
 }

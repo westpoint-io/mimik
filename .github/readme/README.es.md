@@ -4,9 +4,9 @@
 
 # Mimik
 
-[English](../../README.md) · **Español** · [Português (BR)](./README.pt-BR.md) · [Français](./README.fr.md) · [简体中文](./README.zh-CN.md)
+[English](../../README.md) · [Deutsch](./README.de.md) · **Español** · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
 
-**Captura cualquier flujo del navegador y conviértelo en una guía paso a paso. Sin cuenta, sin nube, sin rastreo.**
+**Captura cualquier flujo, en el navegador o en el escritorio, y conviértelo en una guía paso a paso. Sin cuenta, sin nube, sin rastreo.**
 
 Le das a grabar, haces lo tuyo, y obtienes una guía pulida con capturas anotadas. Edítala, reprodúcela o expórtala.
 
@@ -16,6 +16,7 @@ Le das a grabar, haces lo tuyo, y obtienes una guía pulida con capturas anotada
 [![Manifest V3][mv3-shield]][mv3-link]
 [![100% Local][local-shield]][local-link]
 [![No Account][no-account-shield]][no-account-link]
+[![Desktop][desktop-shield]][desktop-link]
 <br/>
 [![Stars][star-shield]][star-link]
 [![Contributors][contributors-shield]][contributors-link]
@@ -53,7 +54,7 @@ https://github.com/user-attachments/assets/f71f5898-ee5e-4b22-b9fd-d5b45af73459
 
 ## 👋 Empezar
 
-Mimik convierte cualquier tarea repetitiva del navegador en una guía documentada y compartible en segundos. Corre por completo en tu navegador. Sin backend, sin cuenta, sin telemetría, y nada sale de tu dispositivo.
+Mimik convierte cualquier tarea repetitiva en una guía documentada y compartible en segundos. La extensión del navegador graba una pestaña, y la app de escritorio graba cualquier aplicación de tu pantalla. Ambas corren por completo en tu máquina. Sin backend, sin cuenta, sin telemetría, y nada sale de tu dispositivo.
 
 Ya sea que estés documentando herramientas internas, escribiendo tutoriales de producto, o formando a un compañero, Mimik captura cada clic, tecla y navegación automáticamente para que te concentres en lo importante.
 
@@ -69,7 +70,17 @@ Cada paso lleva una captura con el elemento pulsado resaltado y ampliado. Sin re
 | Firefox   | [![Firefox Version][firefox-version-shield]][firefox-link] | [Firefox Add-ons][firefox-link]  |
 | Edge      | [![Edge Version][edge-version-shield]][edge-link]          | [Microsoft Edge Add-ons][edge-link] |
 
-Disponible en inglés, español, portugués brasileño, francés, alemán y chino simplificado. El idioma de las descripciones de IA se configura por separado, así que puedes usar Mimik en inglés y generar guías en español, o cualquier combinación.
+| Escritorio | Descarga |
+| ---------- | -------- |
+| Windows | [`.exe`][desktop-link] |
+| Linux   | [`.deb`, `.AppImage` o `.rpm`][desktop-link] |
+| macOS   | Muy pronto |
+
+Los paquetes de Linux son x86_64, y grabar necesita una sesión X11. En Ubuntu 24.04 y posteriores, instala el deb: ahí el AppImage se cierra al arrancar.
+
+El desenfoque inteligente y Guíame necesitan una página web en vivo, así que son solo de la extensión. Todo lo demás funciona en ambas.
+
+Disponible en alemán, inglés, español, francés, japonés, coreano, portugués brasileño, ruso, chino simplificado y chino tradicional. El idioma de las descripciones de IA se configura por separado, así que puedes usar Mimik en inglés y generar guías en español, o cualquier combinación.
 
 > \[!IMPORTANT]
 >
@@ -88,6 +99,8 @@ Disponible en inglés, español, portugués brasileño, francés, alemán y chin
 ## ✨ Funciones
 
 ### 🔒 Desenfoque inteligente
+
+> Solo en la extensión. El desenfoque inteligente necesita una página web en vivo.
 
 Desenfoque inteligente es un modo que activas mientras grabas, no un filtro siempre encendido. Pulsa **Desenfoque inteligente** y la captura se pausa, Mimik detecta y enmascara los datos sensibles de la página — correos, teléfonos, números de identificación, tarjetas de crédito, IPs, direcciones MAC — y las capturas de esa página los mantienen ocultos una vez que pulsas **Listo**. Activa o desactiva cada categoría de forma independiente.
 
@@ -141,6 +154,8 @@ https://github.com/user-attachments/assets/ce797986-56d1-4f72-b149-17463684cdd7
 </div>
 
 ### ▶️ Reproducción con Guíame
+
+> Solo en la extensión. Guíame necesita una página web en vivo.
 
 Reproduce cualquier guía en vivo sobre una página real. Mimik resalta el siguiente elemento, marca tu progreso paso a paso, y avanza solo conforme vas interactuando. Ideal para formar a un compañero o para guiarte a ti mismo.
 
@@ -227,11 +242,11 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 ## 🔐 Privacidad y almacenamiento
 
-Tus guías, pasos y capturas viven en tu dispositivo. No hay backend, no hay cuenta, no hay telemetría. Tus API keys (si usas alguna) nunca salen del navegador. Se guardan localmente y se usan para llamar directo al proveedor que elegiste.
+Tus guías, pasos y capturas viven en tu dispositivo. No hay backend, no hay cuenta, no hay telemetría. Tus API keys (si usas alguna) nunca salen de tu máquina. Se guardan localmente y se usan para llamar directo al proveedor que elegiste.
 
 Si estás enmascarando datos personales antes de compartir una guía, lee primero [lo que Desenfoque inteligente no cubre](#-desenfoque-inteligente): no alcanza iframes, shadow DOM ni texto dibujado dentro de imágenes.
 
-Dos cosas sí salen del navegador, ambas documentadas en la [política de privacidad](https://mimik.westpoint.io/privacy/): los iconos de los sitios se piden al servicio de favicons de Google, lo que envía el dominio de ese sitio, y las funciones opcionales de IA, narración por voz y voz en off mandan texto o audio al proveedor que configuraste: la voz en off envía el texto de cada paso al exportar, y solo si la activas.
+Dos cosas sí salen de tu máquina, ambas documentadas en la [política de privacidad](https://mimik.westpoint.io/privacy/): los iconos de los sitios se piden al servicio de favicons de Google, lo que envía el dominio de ese sitio, y las funciones opcionales de IA, narración por voz y voz en off mandan texto o audio al proveedor que configuraste: la voz en off envía el texto de cada paso al exportar, y solo si la activas.
 
 <div align="right">
 
@@ -287,6 +302,9 @@ MIT © [Westpoint](https://github.com/westpoint-io). Mira [LICENSE](../../LICENS
 
 [issues-shield]: https://img.shields.io/github/issues/westpoint-io/mimik?style=flat-square&labelColor=1E1B4B
 [issues-link]: https://github.com/westpoint-io/mimik/issues
+
+[desktop-shield]: https://img.shields.io/github/v/release/westpoint-io/mimik?filter=desktop-v*&style=flat-square&label=desktop&color=4F46E5&labelColor=1E1B4B
+[desktop-link]: https://github.com/westpoint-io/mimik/releases/latest
 
 [chrome-version-shield]: https://img.shields.io/chrome-web-store/v/jmfohdaflahliammccpiadmkcibohgha?label=Chrome%20Version&style=flat-square&logo=googlechrome&logoColor=C7D2FE&color=4F46E5&labelColor=1E1B4B
 [chrome-link]: https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha

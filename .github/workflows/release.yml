@@ -77,6 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -130,6 +131,26 @@ jobs:
           with open(out, "w") as handle:
               yaml.safe_dump(merged, handle, default_flow_style=False, sort_keys=False)
           PY
+
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.0
+        with:
+          role-to-assume: ${{ secrets.AWS_RELEASE_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Publish the Windows installer to the download host
+        env:
+          TAG: ${{ needs.release-pr.outputs.desktop-tag }}
+          BUCKET: ${{ secrets.AWS_INSTALLER_BUCKET }}
+        run: |
+          VERSION="${TAG#desktop-v}"
+          FILE="dist/Mimik-${VERSION}.exe"
+          test -f "$FILE"
+          aws s3api put-object \
+            --bucket "$BUCKET" \
+            --key "desktop/${VERSION}/Mimik-${VERSION}.exe" \
+            --body "$FILE" \
+            --content-type application/vnd.microsoft.portable-executable \
+            --if-none-match '*'
 
       - env:
           GH_TOKEN: ${{ github.token }}
