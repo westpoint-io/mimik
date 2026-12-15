@@ -2,15 +2,14 @@
 
 ## [1.4.0](https://github.com/westpoint-io/mimik/compare/desktop-v1.3.0...desktop-v1.4.0) (2026-12-15)
 
-
 ### Features
 
-* Symbols in PDF exports are drawn from an embedded font instead of images, so they stay sharp at any zoom
+* PDF exports keep their symbols sharp at any zoom
 
 ### Bug Fixes
 
 * The recording shortcuts no longer write themselves into the guide as typed text, and neither does anything typed while paused
-* Automatic stays selected for the click zoom, so new guides no longer record at 1x
+* New guides record with the Automatic click zoom instead of 1x
 * The menu bar icon offers Finish recording
 * A typing step closed by a shortcut keeps what was typed in the field
 * An imported guide keeps the app it was recorded in
