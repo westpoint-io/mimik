@@ -382,6 +382,8 @@ confirmDelete:
 editor:
   guideHost: Adresse du site web
   guideHostInvalid: "Saisissez une adresse web comme https://example.com"
+  editStepLink: "Modifier le lien"
+  editStepLinkHint: "La page où se déroule cette étape. Les exports y renvoient, et « Guidez-moi » l’ouvre quand le guide commence ici."
   backToLibrary: "Retour à la bibliothèque"
   openInDashboard: Ouvrir
   openInDashboardHint: Ouvrir dans le tableau de bord pour modifier ou exporter
