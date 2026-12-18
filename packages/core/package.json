@@ -15,7 +15,7 @@
     "css-selector-generator": "^3.9.5",
     "dexie": "^4.4.7",
     "docx": "^9.16.2",
-    "fflate": "0.8.3",
+    "fflate": "^0.8.4",
     "gifenc": "^1.0.3",
     "jspdf": "^4.2.1",
     "mediabunny": "^1.66.5",
