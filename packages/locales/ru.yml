@@ -243,6 +243,10 @@ settings:
   themeSystem: "Как в системе"
   themeLight: "Светлое"
   themeDark: "Тёмное"
+  stepText: "Текст шага"
+  stepTextHint: "Показывает номер и описание шага над скриншотом или под ним."
+  stepTextAbove: "Сверху"
+  stepTextBelow: "Снизу"
   starCtaTitle: "Нравится то, что вы видите?"
   starCtaMessage: "Звезда на GitHub помогает другим находить Mimik и поддерживает нас!"
   starOnGithub: Поставить звезду на GitHub

@@ -4,6 +4,7 @@ import { i18n } from '@mimik/core/env';
 import { type PointerEvent, type ReactNode, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AiFailureNotice } from '../../ai/components/AiFailureNotice';
+import { useStepTextPosition } from '../../common/hooks/use-step-text-position';
 import { CardFoot } from './CardFoot';
 import { CardHead } from './CardHead';
 import { CardIntro } from './CardIntro';
@@ -62,6 +63,7 @@ export function RecordingCard({
   }).current;
   const aiWait = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const textPosition = useStepTextPosition();
   const preview = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLParagraphElement>(null);
   const printer = useRef<HTMLDivElement>(null);
@@ -240,6 +242,7 @@ export function RecordingCard({
           paused={paused}
           armed={armed}
           arrived={run.arrived}
+          textPosition={textPosition}
           shotSrc={run.shotSrc}
           onShotLoad={() => onLayout?.()}
           onDelete={() => onCommand('deleteStep')}

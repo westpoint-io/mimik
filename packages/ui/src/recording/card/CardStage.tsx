@@ -1,6 +1,8 @@
 import type { CardStep } from '@mimik/core/capture/card-view';
 import { splitAtShortcut } from '@mimik/core/capture/split-at-shortcut';
 import { i18n } from '@mimik/core/env';
+import { DEFAULT_STEP_TEXT_POSITION } from '@mimik/core/guides/default-step-text-position';
+import type { StepTextPosition } from '@mimik/core/guides/types';
 import { Pause, Trash2 } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
@@ -16,6 +18,7 @@ interface CardStageProps {
   paused: boolean;
   armed: boolean;
   arrived: boolean;
+  textPosition?: StepTextPosition;
   shotSrc: string | null;
   onShotLoad: () => void;
   onDelete: () => void;
@@ -32,6 +35,7 @@ export function CardStage({
   paused,
   armed,
   arrived,
+  textPosition = DEFAULT_STEP_TEXT_POSITION,
   shotSrc,
   onShotLoad,
   onDelete,
@@ -40,12 +44,15 @@ export function CardStage({
   const title = step?.title ?? ' ';
   const split = splitAtShortcut(title, step?.action);
   const away = capturing ? 'invisible' : '';
+  const first = textPosition === 'above' ? 'order-first' : '';
+  const gapTitle = textPosition === 'above' ? 'mb-[5px]' : 'mt-[11px]';
+  const gapMeta = textPosition === 'above' ? 'mb-[11px]' : 'mt-[5px]';
   const arrive = arrived ? 'animate-[arrive_0.26s_ease-out_both]' : '';
   const meta =
     [step ? i18n.t('export.stepLabel', [String(step.number)]) : '', step?.app ?? ''].filter(Boolean).join(' · ') || ' ';
 
   return (
-    <div id="stage" ref={stageRef} hidden={hidden} className="relative">
+    <div id="stage" ref={stageRef} hidden={hidden} className="relative flex flex-col">
       <div
         id="preview"
         ref={previewRef}
@@ -87,7 +94,7 @@ export function CardStage({
       <p
         id="stepTitle"
         ref={titleRef}
-        className={`mt-[11px] line-clamp-2 text-[13px] leading-[1.45] font-semibold ${away} ${arrive}`}
+        className={`${first} ${gapTitle} line-clamp-2 text-[13px] leading-[1.45] font-semibold ${away} ${arrive}`}
       >
         {split ? (
           <>
@@ -103,7 +110,7 @@ export function CardStage({
       </p>
       <div
         id="stepMeta"
-        className={`mt-[5px] flex items-center gap-1.5 text-[11px] text-muted-foreground ${away} ${arrive}`}
+        className={`${first} ${gapMeta} flex items-center gap-1.5 text-[11px] text-muted-foreground ${away} ${arrive}`}
       >
         <span id="source" hidden={!step} className="flex">
           <StepSourceBadge source={step?.source ?? 'heuristic'} />

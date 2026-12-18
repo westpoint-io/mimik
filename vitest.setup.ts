@@ -79,6 +79,13 @@ configureCore({
     set: async (items) => {
       await fakeBrowser.storage.local.set(items);
     },
+    subscribe: (keys, listener) => {
+      const onChanged = (changes: Record<string, unknown>, area: string) => {
+        if (area === 'local' && keys.some((key) => key in changes)) listener();
+      };
+      fakeBrowser.storage.onChanged.addListener(onChanged as never);
+      return () => fakeBrowser.storage.onChanged.removeListener(onChanged as never);
+    },
   },
 });
 

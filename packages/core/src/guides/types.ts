@@ -113,7 +113,10 @@ export interface Settings {
   recordKeys: boolean;
   recordTyping: boolean;
   recordingCard: boolean;
+  stepTextPosition: StepTextPosition;
 }
+
+export type StepTextPosition = 'above' | 'below';
 
 export type SettingsKey = keyof Settings;
 

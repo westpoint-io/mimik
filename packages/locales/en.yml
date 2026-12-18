@@ -243,6 +243,10 @@ settings:
   themeSystem: "System"
   themeLight: "Light"
   themeDark: "Dark"
+  stepText: "Step text"
+  stepTextHint: "Show the step number and description above or below the screenshot."
+  stepTextAbove: "Above"
+  stepTextBelow: "Below"
   starCtaTitle: "Like what you see?"
   starCtaMessage: "A GitHub star helps other people find Mimik."
   starOnGithub: Star on GitHub

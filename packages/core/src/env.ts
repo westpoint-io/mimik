@@ -10,6 +10,7 @@ export interface CoreEnv {
   storage: {
     get<K extends SettingsKey>(keys: readonly K[]): Promise<Partial<Pick<Settings, K>>>;
     set(items: Partial<Settings>): Promise<void>;
+    subscribe(keys: readonly SettingsKey[], listener: () => void): () => void;
   };
 }
 
@@ -39,4 +40,5 @@ export const coreFetch: typeof globalThis.fetch = (input, init) => (env().fetch 
 export const localStorage = {
   get: <K extends SettingsKey>(keys: readonly K[]) => env().storage.get(keys),
   set: (items: Partial<Settings>) => env().storage.set(items),
+  subscribe: (keys: readonly SettingsKey[], listener: () => void) => env().storage.subscribe(keys, listener),
 };
