@@ -110,6 +110,19 @@ describe('exportGuideAsHTML font', () => {
   });
 });
 
+describe('exportGuideAsHTML step descriptions', () => {
+  it('keeps manual line breaks in rendered step descriptions', async () => {
+    const step = { ...makeStep(0), description: 'First line\nSecond line' };
+
+    const html = await render([step], new Map());
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const paragraph = doc.querySelector<HTMLParagraphElement>('[data-step="1"] p');
+
+    expect(paragraph?.textContent).toContain('First line\nSecond line');
+    expect(paragraph?.style.whiteSpace).toBe('pre-wrap');
+  });
+});
+
 describe('exportGuideAsHTML mixed browser and desktop steps', () => {
   beforeEach(() => {
     rendered.mockReset();
