@@ -12,6 +12,7 @@ vi.mock('@mimik/locales/ru.yml', () => ({ default: {} }));
 vi.mock('@mimik/locales/ja.yml', () => ({ default: {} }));
 vi.mock('@mimik/locales/ko.yml', () => ({ default: {} }));
 vi.mock('@mimik/locales/zh-TW.yml', () => ({ default: {} }));
+vi.mock('@mimik/locales/ar.yml', () => ({ default: {} }));
 
 import { mainI18n } from '../i18n';
 

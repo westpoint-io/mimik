@@ -1,4 +1,5 @@
 import type { Messages } from '@mimik/core/i18n/translate';
+import ar from '@mimik/locales/ar.yml';
 import de from '@mimik/locales/de.yml';
 import en from '@mimik/locales/en.yml';
 import es from '@mimik/locales/es.yml';
@@ -22,4 +23,5 @@ export const APP_MESSAGES: Record<AppLocale, Messages> = {
   ja: ja as Messages,
   ko: ko as Messages,
   'zh-TW': zhTW as Messages,
+  ar: ar as Messages,
 };

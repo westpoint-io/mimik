@@ -11,7 +11,7 @@ import {
   resolveBaseUrl,
 } from '../models';
 
-const LOCALES = ['en', 'de', 'es', 'fr', 'pt-BR', 'zh-CN', 'ru', 'ja', 'ko', 'zh-TW'];
+const LOCALES = ['en', 'de', 'es', 'fr', 'pt-BR', 'zh-CN', 'ru', 'ja', 'ko', 'zh-TW', 'ar'];
 
 const MODEL_KEYS = ['settings.model', 'settings.modelCustom'];
 
