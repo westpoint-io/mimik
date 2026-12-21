@@ -333,6 +333,8 @@ describe('replaceGuideHost', () => {
     'app.example.com?tab=1',
     'app.example.com#top',
     'a!b.com',
+    '/',
+    '/x',
   ])('rejects %s and leaves the steps alone', async (host) => {
     await seedGuide('g1', { stepIds: ['s1'] });
     await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
@@ -371,6 +373,8 @@ describe('updateStepUrl', () => {
     ['192.168.1.10:8080/admin', 'http://192.168.1.10:8080/admin'],
     ['[::1]:3000/a', 'http://[::1]:3000/a'],
     ['my_box.local/a', 'http://my_box.local/a'],
+    ['localhost/a', 'http://localhost/a'],
+    ['http://devbox/a', 'http://devbox/a'],
   ])('takes the host in %s', async (typed, url) => {
     await seedGuide('g1', { stepIds: ['s1'] });
     await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
@@ -405,13 +409,20 @@ describe('updateStepUrl', () => {
     expect((await db.steps.get('s2'))!.elementMeta?.href).toBe('https://docs.example.com/');
   });
 
-  it('keeps the step site when only a path is typed', async () => {
+  it.each([
+    ['/orders/7?tab=items', 'http://localhost:3000/orders/7?tab=items'],
+    ['orders/7', 'http://localhost:3000/shop/orders/7'],
+    ['orders', 'http://localhost:3000/shop/orders'],
+    ['../orders', 'http://localhost:3000/orders'],
+    ['?tab=items', 'http://localhost:3000/shop/cart?tab=items'],
+    ['#top', 'http://localhost:3000/shop/cart#top'],
+  ])('keeps the step site when only %s is typed', async (typed, url) => {
     await seedGuide('g1', { stepIds: ['s1'] });
-    await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/orders' }));
+    await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/shop/cart' }));
 
-    await updateStepUrl('s1', '/orders/7?tab=items');
+    await updateStepUrl('s1', typed);
 
-    expect((await db.steps.get('s1'))!.url).toBe('http://localhost:3000/orders/7?tab=items');
+    expect((await db.steps.get('s1'))!.url).toBe(url);
   });
 
   it.each([
@@ -419,6 +430,8 @@ describe('updateStepUrl', () => {
     'ftp://app.example.com',
     'javascript:alert(1)',
     'mailto:a@b.com',
+    'http:/example.com/a',
+    'https:example.com',
     'https://user:pw@app.example.com/',
     "app.exa'mple.com/a",
     'a!b.com',

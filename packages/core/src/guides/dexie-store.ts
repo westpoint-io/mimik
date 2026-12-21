@@ -743,8 +743,8 @@ async function deleteStep(guideId: string, stepId: string): Promise<void> {
   await deleteSteps(guideId, [stepId]);
 }
 
-function webAddress(typed: string, base: string): URL {
-  const url = new URL(/^([a-z][a-z\d+.-]*:\/)?\//i.test(typed) ? typed : `//${typed}`, base);
+function webAddress(address: string, base: string): URL {
+  const url = new URL(address, base);
   if (!/^https?:$/.test(url.protocol)) throw new TypeError(`Unsupported scheme ${url.protocol}`);
   if (url.username || url.password) throw new TypeError('Credentials in a web address');
   if (!/^(\[[\da-f:.]+\]|[a-z\d_-]+(\.[a-z\d_-]+)*)$/.test(url.hostname)) {
@@ -754,11 +754,23 @@ function webAddress(typed: string, base: string): URL {
 }
 
 function hostTarget(fromOrigin: string, host: string): URL {
-  const target = webAddress(host, fromOrigin);
+  if (host.startsWith('/')) throw new TypeError(`Not a bare host ${host}`);
+  const target = webAddress(/^[a-z][a-z\d+.-]*:\/\//i.test(host) ? host : `//${host}`, fromOrigin);
   if (target.pathname !== '/' || target.search || target.hash) {
     throw new TypeError(`Not a bare host ${host}`);
   }
   return target;
+}
+
+function startsWithHost(typed: string): boolean {
+  const [site = ''] = typed.split(/[/\\?#]/, 1);
+  return /^localhost$|^\[|:\d+$|\./i.test(site) && !/^\.{1,2}$/.test(site);
+}
+
+function stepTarget(stepUrl: string, typed: string): URL {
+  if (startsWithHost(typed)) return webAddress(`//${typed}`, stepUrl);
+  if (/^[^/?#]*\s|^[a-z][a-z\d+.-]*:(?!\/\/)/i.test(typed)) throw new TypeError(`Not a web address ${typed}`);
+  return webAddress(typed, stepUrl);
 }
 
 function moveOrigin(href: string, target: URL): string {
@@ -797,7 +809,7 @@ async function updateStepUrl(stepId: string, typed: string): Promise<void> {
   await db.transaction('rw', db.steps, db.guides, async () => {
     const step = await db.steps.get(stepId);
     if (!step?.url) throw new TypeError(`Step ${stepId} has no address`);
-    const target = webAddress(typed, step.url);
+    const target = stepTarget(step.url, typed);
     const elementMeta = moveHref(step.elementMeta, extractOrigin(step.url), target);
     await db.steps.put({ ...step, url: target.href, elementMeta });
     await db.guides.update(step.guideId, { updatedAt: Date.now() });
