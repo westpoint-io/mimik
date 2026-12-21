@@ -383,7 +383,8 @@ editor:
   guideHost: Website-Adresse
   guideHostInvalid: "Gib eine Webadresse wie https://example.com ein"
   editStepLink: "Link bearbeiten"
-  editStepLinkHint: "Die Seite, auf der dieser Schritt passiert. Exporte verlinken darauf, und „Anleiten“ öffnet sie, wenn die Anleitung hier beginnt."
+  editStepLinkHint: "Die Seite, auf der dieser Schritt passiert. Exporte verlinken darauf, und „Anleiten“ öffnet sie, sobald dieser Schritt an der Reihe ist."
+  editStepLinkInvalid: "Gib eine Webadresse oder einen Pfad wie /orders ein"
   backToLibrary: Zurück zur Bibliothek
   openInDashboard: Öffnen
   openInDashboardHint: Im Dashboard öffnen, um zu bearbeiten oder zu exportieren
