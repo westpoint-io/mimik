@@ -55,7 +55,7 @@ export function EditStepLinkDialog({ stepId, url, onSaved, onCancel }: EditStepL
           />
           {invalid && (
             <p role="alert" className="text-[11px] text-destructive">
-              {i18n.t('editor.guideHostInvalid')}
+              {i18n.t('editor.editStepLinkInvalid')}
             </p>
           )}
           <div className="flex justify-end gap-2">

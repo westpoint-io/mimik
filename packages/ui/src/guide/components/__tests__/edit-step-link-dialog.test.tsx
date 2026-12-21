@@ -60,7 +60,7 @@ describe('EditStepLinkDialog', () => {
     fireEvent.change(input, { target: { value: 'not a host' } });
     fireEvent.submit(input);
 
-    await screen.findByRole('alert');
+    expect((await screen.findByRole('alert')).textContent).toBe('editor.editStepLinkInvalid');
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.value).toBe('not a host');
     expect(onSaved).not.toHaveBeenCalled();
