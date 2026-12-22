@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.0](https://github.com/westpoint-io/mimik/compare/v1.8.0...v1.9.0) (2026-12-22)
+
+### Features
+
+* macOS release
+
 ## [1.8.0](https://github.com/westpoint-io/mimik/compare/v1.7.0...v1.8.0) (2026-12-15)
 
 ### Features
