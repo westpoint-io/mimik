@@ -74,7 +74,7 @@ Mimik 可以在几秒内把任何重复性的任务变成一份可分享的文�
 | ------ | ---- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`、`.AppImage` 或 `.rpm`][desktop-link] |
-| macOS   | 即将推出 |
+| macOS   | [适用于 Apple silicon 或 Intel 的 `.dmg`][desktop-link] |
 
 Linux 安装包仅支持 x86_64，录制需要 X11 会话。在 Ubuntu 24.04 及更高版本上请安装 deb：AppImage 在那里会在启动时关闭。
 

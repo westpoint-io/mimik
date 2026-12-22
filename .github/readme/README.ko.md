@@ -75,7 +75,7 @@ Mimik은 반복되는 작업을 몇 초 만에 문서화된, 공유 가능한 �
 | -------- | -------- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`, `.AppImage` 또는 `.rpm`][desktop-link] |
-| macOS   | 곧 출시 |
+| macOS   | [Apple silicon 또는 Intel용 `.dmg`][desktop-link] |
 
 Linux 패키지는 x86_64용이고, 녹화에는 X11 세션이 필요합니다. Ubuntu 24.04 이상에서는 deb를 설치하세요. 그 환경에서 AppImage는 실행하자마자 종료됩니다.
 
