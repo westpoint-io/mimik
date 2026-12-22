@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/westpoint-io/mimik/compare/desktop-v1.4.0...desktop-v1.5.0) (2026-12-22)
+
+
+### Features
+
+* **ui:** offer the macOS download in the welcome letter ([#324](https://github.com/westpoint-io/mimik/issues/324)) ([6ebc597](https://github.com/westpoint-io/mimik/commit/6ebc597b580968fdb81b288876aec2f8936dae5e))
+
 ## [1.4.0](https://github.com/westpoint-io/mimik/compare/desktop-v1.3.0...desktop-v1.4.0) (2026-12-15)
 
 ### Features
