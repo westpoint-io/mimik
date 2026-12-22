@@ -74,7 +74,7 @@ Precisa que a gravação olhe pro outro lado por um instante? **Pausar** para a 
 | ------- | -------- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`, `.AppImage` ou `.rpm`][desktop-link] |
-| macOS   | Em breve |
+| macOS   | [`.dmg` para Apple silicon ou Intel][desktop-link] |
 
 Os pacotes de Linux são x86_64, e gravar precisa de uma sessão X11. No Ubuntu 24.04 e mais novos, instala o deb: lá o AppImage fecha ao abrir.
 

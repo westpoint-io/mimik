@@ -75,7 +75,7 @@ Mimik 能在幾秒內把任何重複的工作變成一份有憑有據、可以�
 | ---- | ---- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`、`.AppImage` 或 `.rpm`][desktop-link] |
-| macOS   | 即將推出 |
+| macOS   | [適用於 Apple silicon 或 Intel 的 `.dmg`][desktop-link] |
 
 Linux 安裝包僅支援 x86_64，錄製需要 X11 工作階段。在 Ubuntu 24.04 及以上版本請安裝 deb：AppImage 在那裡會在啟動時關閉。
 
