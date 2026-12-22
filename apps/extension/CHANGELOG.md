@@ -2,10 +2,9 @@
 
 ## [1.9.0](https://github.com/westpoint-io/mimik/compare/v1.8.0...v1.9.0) (2026-12-22)
 
-
 ### Features
 
-* **ui:** offer the macOS download in the welcome letter ([#324](https://github.com/westpoint-io/mimik/issues/324)) ([6ebc597](https://github.com/westpoint-io/mimik/commit/6ebc597b580968fdb81b288876aec2f8936dae5e))
+* macOS release
 
 ## [1.8.0](https://github.com/westpoint-io/mimik/compare/v1.7.0...v1.8.0) (2026-12-15)
 
