@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0](https://github.com/westpoint-io/mimik/compare/desktop-v1.4.0...desktop-v1.5.0) (2026-12-22)
+
+### Features
+
+* macOS release
+
 ## [1.4.0](https://github.com/westpoint-io/mimik/compare/desktop-v1.3.0...desktop-v1.4.0) (2026-12-15)
 
 ### Features
