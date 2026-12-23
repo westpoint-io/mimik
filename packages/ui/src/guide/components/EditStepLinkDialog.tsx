@@ -16,14 +16,17 @@ interface EditStepLinkDialogProps {
 export function EditStepLinkDialog({ stepId, url, onSaved, onCancel }: EditStepLinkDialogProps) {
   const [value, setValue] = useState(url);
   const [invalid, setInvalid] = useState(false);
+  const [saving, setSaving] = useState(false);
   const typed = value.trim();
   const unchanged = !typed || typed === url;
 
   const save = () => {
-    if (unchanged) return;
+    if (unchanged || saving) return;
+    setSaving(true);
     updateStepUrl(stepId, typed)
       .then(onSaved)
       .catch((err) => {
+        setSaving(false);
         setInvalid(true);
         logger.error('Step link change failed', err);
       });
@@ -62,7 +65,7 @@ export function EditStepLinkDialog({ stepId, url, onSaved, onCancel }: EditStepL
             <Button type="button" variant="outline" size="sm" onClick={onCancel}>
               {i18n.t('common.cancel')}
             </Button>
-            <Button type="submit" size="sm" disabled={unchanged}>
+            <Button type="submit" size="sm" disabled={unchanged || saving}>
               {i18n.t('common.save')}
             </Button>
           </div>

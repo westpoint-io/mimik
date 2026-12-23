@@ -44,6 +44,25 @@ describe('EditStepLinkDialog', () => {
     expect(save.disabled).toBe(false);
   });
 
+  it('writes once while a save is still in flight', async () => {
+    let settle = () => {};
+    vi.mocked(updateStepUrl).mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        settle = resolve;
+      }),
+    );
+    const { input, save, onSaved } = renderDialog();
+    fireEvent.change(input, { target: { value: 'orders/7' } });
+    fireEvent.submit(input);
+
+    expect(save.disabled).toBe(true);
+    fireEvent.submit(input);
+    expect(updateStepUrl).toHaveBeenCalledOnce();
+
+    settle();
+    await vi.waitFor(() => expect(onSaved).toHaveBeenCalledOnce());
+  });
+
   it('closes without saving on Cancel and Escape', () => {
     const { input, onCancel } = renderDialog();
     fireEvent.change(input, { target: { value: 'app.example.com' } });
