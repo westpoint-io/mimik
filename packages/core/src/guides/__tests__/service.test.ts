@@ -416,6 +416,11 @@ describe('updateStepUrl', () => {
     ['../orders', 'http://localhost:3000/orders'],
     ['?tab=items', 'http://localhost:3000/shop/cart?tab=items'],
     ['#top', 'http://localhost:3000/shop/cart#top'],
+    ['index.html', 'http://localhost:3000/shop/index.html'],
+    ['report.pdf', 'http://localhost:3000/shop/report.pdf'],
+    ['settings.json', 'http://localhost:3000/shop/settings.json'],
+    ['v1.2/page', 'http://localhost:3000/shop/v1.2/page'],
+    ['orders.7', 'http://localhost:3000/shop/orders.7'],
   ])('keeps the step site when only %s is typed', async (typed, url) => {
     await seedGuide('g1', { stepIds: ['s1'] });
     await db.steps.add(makeStep({ id: 's1', guideId: 'g1', url: 'http://localhost:3000/shop/cart' }));

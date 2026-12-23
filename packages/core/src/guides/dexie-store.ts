@@ -762,9 +762,14 @@ function hostTarget(fromOrigin: string, host: string): URL {
   return target;
 }
 
+const NOT_A_HOST_TAIL =
+  /\.(html?|php|aspx?|jsp|pdf|json|xml|ya?ml|csv|te?xt|md|png|jpe?g|gif|svg|webp|ico|css|js|mjs|map|zip|\d+)$/i;
+
 function startsWithHost(typed: string): boolean {
   const [site = ''] = typed.split(/[/\\?#]/, 1);
-  return /^localhost$|^\[|:\d+$|\./i.test(site) && !/^\.{1,2}$/.test(site);
+  if (/^localhost$|^\[|:\d+$/i.test(site)) return true;
+  if (/^\d+(\.\d+){3}$/.test(site)) return true;
+  return /\./.test(site) && !/^\.{1,2}$/.test(site) && !NOT_A_HOST_TAIL.test(site);
 }
 
 function stepTarget(stepUrl: string, typed: string): URL {
