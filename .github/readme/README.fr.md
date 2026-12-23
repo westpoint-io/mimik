@@ -74,7 +74,7 @@ Besoin que l'enregistrement regarde ailleurs un instant ? **Pause** arrête la c
 | ------ | -------------- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`, `.AppImage` ou `.rpm`][desktop-link] |
-| macOS   | Bientôt |
+| macOS   | [`.dmg` pour Apple silicon ou Intel][desktop-link] |
 
 Les paquets Linux sont en x86_64, et l'enregistrement a besoin d'une session X11. Sur Ubuntu 24.04 et plus récent, installe le deb : l'AppImage s'y ferme au lancement.
 

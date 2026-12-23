@@ -75,7 +75,7 @@ Mimik は繰り返しの作業を数秒で、共有できる手順書に変え�
 | ------------ | ------------ |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`、`.AppImage` または `.rpm`][desktop-link] |
-| macOS   | 近日公開 |
+| macOS   | [Apple silicon または Intel 用 `.dmg`][desktop-link] |
 
 Linux のパッケージは x86_64 のみで、録画には X11 セッションが必要です。Ubuntu 24.04 以降では deb を入れてください。AppImage はその環境では起動時に終了します。
 

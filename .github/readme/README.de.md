@@ -75,7 +75,7 @@ Soll die Aufnahme kurz wegschauen? **Pause** stoppt die Erfassung, ohne die Aufn
 | ------- | -------- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`, `.AppImage` oder `.rpm`][desktop-link] |
-| macOS   | Demnächst |
+| macOS   | [`.dmg` für Apple Silicon oder Intel][desktop-link] |
 
 Die Linux-Pakete sind x86_64, und für die Aufnahme braucht es eine X11-Sitzung. Ab Ubuntu 24.04 installiere das deb: das AppImage schließt sich dort beim Start.
 

@@ -74,7 +74,7 @@ Cada paso lleva una captura con el elemento pulsado resaltado y ampliado. Sin re
 | ---------- | -------- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`, `.AppImage` o `.rpm`][desktop-link] |
-| macOS   | Muy pronto |
+| macOS   | [`.dmg` para Apple silicon o Intel][desktop-link] |
 
 Los paquetes de Linux son x86_64, y grabar necesita una sesión X11. En Ubuntu 24.04 y posteriores, instala el deb: ahí el AppImage se cierra al arrancar.
 

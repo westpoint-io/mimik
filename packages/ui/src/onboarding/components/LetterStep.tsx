@@ -71,6 +71,10 @@ export function LetterStep({
                 Windows
               </span>
               <span className="flex items-center gap-[7px]">
+                <PlatformIcon platform="macos" />
+                macOS
+              </span>
+              <span className="flex items-center gap-[7px]">
                 <PlatformIcon platform="linux" />
                 Linux
               </span>

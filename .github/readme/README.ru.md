@@ -75,7 +75,7 @@ Mimik за секунды превращает любую повторяющую
 | ------------ | -------- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`, `.AppImage` или `.rpm`][desktop-link] |
-| macOS   | Скоро |
+| macOS   | [`.dmg` для Apple silicon или Intel][desktop-link] |
 
 Пакеты для Linux собраны под x86_64, а для записи нужна сессия X11. На Ubuntu 24.04 и новее ставь deb: AppImage там закрывается сразу при запуске.
 

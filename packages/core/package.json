@@ -9,16 +9,16 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.148",
-    "@ai-sdk/openai": "^3.0.148",
+    "@ai-sdk/openai": "^3.0.149",
     "@fontsource/poppins": "^5.3.1",
-    "ai": "^6.0.344",
+    "ai": "^6.0.348",
     "css-selector-generator": "^3.9.5",
     "dexie": "^4.4.7",
-    "docx": "^9.16.2",
+    "docx": "^9.17.0",
     "fflate": "^0.8.4",
     "gifenc": "^1.0.3",
     "jspdf": "^4.2.1",
-    "mediabunny": "^1.66.5",
+    "mediabunny": "^1.66.8",
     "p-queue": "^9.3.5",
     "xstate": "^5.33.5"
   }

@@ -76,7 +76,7 @@ Need the recording to look away for a moment? **Pause** stops capture without en
 | ------- | -------- |
 | Windows | [`.exe`][desktop-link] |
 | Linux   | [`.deb`, `.AppImage` or `.rpm`][desktop-link] |
-| macOS   | Coming soon |
+| macOS   | [`.dmg` for Apple silicon or Intel][desktop-link] |
 
 Linux packages are x86_64, and recording needs an X11 session. On Ubuntu 24.04 and later, install the deb: the AppImage closes at launch there.
 

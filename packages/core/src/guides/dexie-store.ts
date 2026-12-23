@@ -743,14 +743,39 @@ async function deleteStep(guideId: string, stepId: string): Promise<void> {
   await deleteSteps(guideId, [stepId]);
 }
 
+function webAddress(address: string, base: string): URL {
+  const url = new URL(address, base);
+  if (!/^https?:$/.test(url.protocol)) throw new TypeError(`Unsupported scheme ${url.protocol}`);
+  if (url.username || url.password) throw new TypeError('Credentials in a web address');
+  if (!/^(\[[\da-f:.]+\]|[a-z\d_-]+(\.[a-z\d_-]+)*)$/.test(url.hostname)) {
+    throw new TypeError(`Not a web address ${url.hostname}`);
+  }
+  return url;
+}
+
 function hostTarget(fromOrigin: string, host: string): URL {
-  const target = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(host) ? host : `//${host}`, fromOrigin);
-  if (!/^https?:$/.test(target.protocol)) throw new TypeError(`Unsupported scheme ${target.protocol}`);
-  if (target.pathname !== '/' || target.search || target.hash || target.username || target.password) {
+  if (host.startsWith('/')) throw new TypeError(`Not a bare host ${host}`);
+  const target = webAddress(/^[a-z][a-z\d+.-]*:\/\//i.test(host) ? host : `//${host}`, fromOrigin);
+  if (target.pathname !== '/' || target.search || target.hash) {
     throw new TypeError(`Not a bare host ${host}`);
   }
-  if (target.hostname.split('.').includes('')) throw new TypeError(`Not a web address ${target.hostname}`);
   return target;
+}
+
+const NOT_A_HOST_TAIL =
+  /\.(html?|php|aspx?|jsp|pdf|json|xml|ya?ml|csv|te?xt|md|png|jpe?g|gif|svg|webp|ico|css|js|mjs|map|zip|\d+)$/i;
+
+function startsWithHost(typed: string): boolean {
+  const [site = ''] = typed.split(/[/\\?#]/, 1);
+  if (/^localhost$|^\[|:\d+$/i.test(site)) return true;
+  if (/^\d+(\.\d+){3}$/.test(site)) return true;
+  return /\./.test(site) && !/^\.{1,2}$/.test(site) && !NOT_A_HOST_TAIL.test(site);
+}
+
+function stepTarget(stepUrl: string, typed: string): URL {
+  if (startsWithHost(typed)) return webAddress(`//${typed}`, stepUrl);
+  if (/^[^/?#]*\s|^[a-z][a-z\d+.-]*:(?!\/\/)/i.test(typed)) throw new TypeError(`Not a web address ${typed}`);
+  return webAddress(typed, stepUrl);
 }
 
 function moveOrigin(href: string, target: URL): string {
@@ -761,22 +786,38 @@ function moveOrigin(href: string, target: URL): string {
   return url.href;
 }
 
+function moveHref(meta: ElementMeta | undefined, fromOrigin: string, target: URL): ElementMeta | undefined {
+  const href = meta?.href;
+  return meta && href && fromOrigin && extractOrigin(href) === fromOrigin
+    ? { ...meta, href: moveOrigin(href, target) }
+    : meta;
+}
+
 async function replaceGuideHost(guideId: string, fromOrigin: string, host: string): Promise<void> {
   const target = hostTarget(fromOrigin, host);
   await db.transaction('rw', db.steps, db.guides, async () => {
     const steps = await db.steps.where('guideId').equals(guideId).toArray();
     const moved = steps
       .filter((step) => extractOrigin(step.url) === fromOrigin)
-      .map((step) => {
-        const href = step.elementMeta?.href;
-        const elementMeta =
-          step.elementMeta && href && extractOrigin(href) === fromOrigin
-            ? { ...step.elementMeta, href: moveOrigin(href, target) }
-            : step.elementMeta;
-        return { ...step, url: moveOrigin(step.url, target), elementMeta };
-      });
+      .map((step) => ({
+        ...step,
+        url: moveOrigin(step.url, target),
+        elementMeta: moveHref(step.elementMeta, fromOrigin, target),
+      }));
     await db.steps.bulkPut(moved);
     await db.guides.update(guideId, { updatedAt: Date.now() });
+  });
+  notifyGuidesChanged({ type: 'mutated' });
+}
+
+async function updateStepUrl(stepId: string, typed: string): Promise<void> {
+  await db.transaction('rw', db.steps, db.guides, async () => {
+    const step = await db.steps.get(stepId);
+    if (!step?.url) throw new TypeError(`Step ${stepId} has no address`);
+    const target = stepTarget(step.url, typed);
+    const elementMeta = moveHref(step.elementMeta, extractOrigin(step.url), target);
+    await db.steps.put({ ...step, url: target.href, elementMeta });
+    await db.guides.update(step.guideId, { updatedAt: Date.now() });
   });
   notifyGuidesChanged({ type: 'mutated' });
 }
@@ -949,6 +990,7 @@ export const dexieStore = {
   deleteSteps,
   deleteStep,
   replaceGuideHost,
+  updateStepUrl,
   getGuideDomain,
   allScreenshotIds,
   saveScreenshot,
