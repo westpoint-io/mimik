@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
   SettingsCard,
+  StepTextSettings,
   Switch,
   useApiKeys,
   VoiceoverSettings,
@@ -177,6 +178,7 @@ export function SettingsView({ onBack, onHome, layout = 'column' }: SettingsView
     appearance: (
       <>
         <AppearanceSettings />
+        <StepTextSettings />
         <SettingsCard
           icon={SquareStack}
           title={i18n.t('settings.recordingControls')}

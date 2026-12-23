@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAskAi } from '../../ai/hooks/use-ask-ai';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { Toast } from '../../common/components/Toast';
+import { useStepTextPosition } from '../../common/hooks/use-step-text-position';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 import { DuplicateMenu } from './DuplicateMenu';
 import { ImagePlaceholder } from './ImagePlaceholder';
@@ -50,6 +51,7 @@ export function StepCard({
   hasApiKey,
   isNew,
 }: StepCardProps) {
+  const above = useStepTextPosition() === 'above';
   const [description, setDescription] = useState(step.description);
   const shortcut = splitAtShortcut(step.description, step.action);
   const [copied, setCopied] = useState(false);
@@ -109,7 +111,7 @@ export function StepCard({
 
   return (
     <div
-      className={`rounded-xl mb-3 overflow-hidden transition-shadow border bg-card ${isNew ? 'border-violet/60' : 'border-border'}`}
+      className={`flex flex-col rounded-xl mb-3 overflow-hidden transition-shadow border bg-card ${isNew ? 'border-violet/60' : 'border-border'}`}
     >
       {screenshot ? (
         <ScreenshotView
@@ -126,12 +128,12 @@ export function StepCard({
         <ImagePlaceholder
           label={i18n.t('editor.noScreenshot')}
           ratio={placeholderRatio}
-          className="w-full !rounded-none border-x-0 border-t-0"
+          className={`w-full !rounded-none border-x-0 ${above ? 'border-b-0' : 'border-t-0'}`}
           onUpload={readOnly ? undefined : handleUpload}
         />
       )}
 
-      <div className={`px-3 pt-2 pb-2 ${isNew ? 'bg-secondary' : ''}`}>
+      <div className={`px-3 pt-2 pb-2 ${above ? 'order-first' : ''} ${isNew ? 'bg-secondary' : ''}`}>
         <div className="flex items-center gap-2">
           <span className="flex items-center justify-center w-[22px] h-[22px] rounded-full text-[11px] font-bold shrink-0 bg-primary text-primary-foreground">
             {number}
