@@ -7,9 +7,7 @@ export const VOICE_BACKGROUND_TARGET = 'mimik-background';
 export const VOICE_SIDEPANEL_TARGET = 'mimik-sidepanel';
 
 export type VoiceTarget =
-  | typeof VOICE_OFFSCREEN_TARGET
-  | typeof VOICE_BACKGROUND_TARGET
-  | typeof VOICE_SIDEPANEL_TARGET;
+  typeof VOICE_OFFSCREEN_TARGET | typeof VOICE_BACKGROUND_TARGET | typeof VOICE_SIDEPANEL_TARGET;
 
 export const VoiceMessage = {
   VOICE_START: 'VOICE_START',
@@ -66,8 +64,7 @@ export interface VoiceStopRequest extends VoiceEnvelope {
 }
 
 export type VoiceStopResponse =
-  | { ok: true; audioEpochMs: number; durationSeconds: number }
-  | { ok: false; reason: VoiceErrorReason; error: string };
+  { ok: true; audioEpochMs: number; durationSeconds: number } | { ok: false; reason: VoiceErrorReason; error: string };
 
 export interface VoiceFlushRequest extends VoiceEnvelope {
   type: typeof VoiceMessage.VOICE_FLUSH;
@@ -78,8 +75,7 @@ export interface VoiceFlushRequest extends VoiceEnvelope {
 }
 
 export type VoiceFlushResponse =
-  | { ok: true; flushed: boolean }
-  | { ok: false; reason: VoiceErrorReason; error: string };
+  { ok: true; flushed: boolean } | { ok: false; reason: VoiceErrorReason; error: string };
 
 export interface VoiceAbortRequest extends VoiceEnvelope {
   type: typeof VoiceMessage.VOICE_ABORT;

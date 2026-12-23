@@ -4,15 +4,7 @@ import type { CaptureStateValue, PauseReason } from './machine';
 import type { VoiceErrorReason } from './voice/voice-update';
 
 export type CardCommand =
-  | 'start'
-  | 'disarm'
-  | 'stop'
-  | 'pause'
-  | 'resume'
-  | 'discard'
-  | 'deleteStep'
-  | 'narration:start'
-  | 'narration:stop';
+  'start' | 'disarm' | 'stop' | 'pause' | 'resume' | 'discard' | 'deleteStep' | 'narration:start' | 'narration:stop';
 
 export interface CardStep {
   id: string;
