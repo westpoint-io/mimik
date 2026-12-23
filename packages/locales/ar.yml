@@ -352,7 +352,7 @@ guide:
   writingDescription: "جارٍ كتابة وصف…"
   notFound: "الدليل غير موجود"
   stepCount: "$1 خطوة"
-  stepCountPlural: "$1 خطوة"
+  stepCountPlural: "$1 خطوات"
   pageOf: "$1 / $2"
   onDomain: "دليل على $1"
   newGuide: "دليل جديد"
@@ -381,6 +381,9 @@ confirmDelete:
 editor:
   guideHost: عنوان الموقع
   guideHostInvalid: "أدخل عنوان ويب مثل https://example.com"
+  editStepLink: "تعديل الرابط"
+  editStepLinkHint: "الصفحة التي تُنفَّذ عليها هذه الخطوة. ترتبط بها الملفات المصدَّرة، وتفتحها ميزة «أرشدني» عند وصولها إلى هذه الخطوة."
+  editStepLinkInvalid: "أدخل عنوان ويب أو مسارًا مثل /orders"
   backToLibrary: رجوع إلى المكتبة
   openInDashboard: فتح
   openInDashboardHint: افتح في لوحة التحكم للتعديل أو التصدير
