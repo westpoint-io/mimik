@@ -4,7 +4,7 @@
 
 # Mimik
 
-[English](../../README.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · **Русский** · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
+[English](../../README.md) · [العربية](./README.ar.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · **Русский** · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
 
 **Записывает любой процесс, в браузере или на рабочем столе, и превращает его в пошаговую инструкцию. Без аккаунта, без облака, без слежки.**
 

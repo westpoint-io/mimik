@@ -4,7 +4,7 @@
 
 # Mimik
 
-[English](../../README.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · **한국어** · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
+[English](../../README.md) · [العربية](./README.ar.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · **한국어** · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
 
 **브라우저에서든 데스크톱에서든, 어떤 작업이든 자동으로 기록해서 단계별 가이드로 만듭니다. 계정도, 클라우드도, 추적도 없습니다.**
 

@@ -4,7 +4,7 @@
 
 # Mimik
 
-**English** · [Deutsch](.github/readme/README.de.md) · [Español](.github/readme/README.es.md) · [Français](.github/readme/README.fr.md) · [日本語](.github/readme/README.ja.md) · [한국어](.github/readme/README.ko.md) · [Português (BR)](.github/readme/README.pt-BR.md) · [Русский](.github/readme/README.ru.md) · [简体中文](.github/readme/README.zh-CN.md) · [繁體中文](.github/readme/README.zh-TW.md)
+**English** · [العربية](.github/readme/README.ar.md) · [Deutsch](.github/readme/README.de.md) · [Español](.github/readme/README.es.md) · [Français](.github/readme/README.fr.md) · [日本語](.github/readme/README.ja.md) · [한국어](.github/readme/README.ko.md) · [Português (BR)](.github/readme/README.pt-BR.md) · [Русский](.github/readme/README.ru.md) · [简体中文](.github/readme/README.zh-CN.md) · [繁體中文](.github/readme/README.zh-TW.md)
 
 **Auto-capture any workflow into a step-by-step guide, in your browser or on your desktop. No account, no cloud, no tracking.**
 
@@ -82,7 +82,7 @@ Linux packages are x86_64, and recording needs an X11 session. On Ubuntu 24.04 a
 
 Smart blur and Guide Me need a live web page, so they are extension only. Everything else works on both.
 
-Available in German, English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, and Traditional Chinese. The AI description language is set separately, so you can run Mimik in English and generate guides in Spanish, or any combination.
+Available in Arabic, German, English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, and Traditional Chinese. The AI description language is set separately, so you can run Mimik in English and generate guides in Spanish, or any combination.
 
 > \[!IMPORTANT]
 >
