@@ -87,8 +87,8 @@ describe('getLanguageSuffix', () => {
 });
 
 describe('AI_LANGUAGES', () => {
-  it('has 10 supported languages', () => {
-    expect(AI_LANGUAGES).toHaveLength(10);
+  it('has 11 supported languages', () => {
+    expect(AI_LANGUAGES).toHaveLength(11);
   });
 
   it('includes English as first entry', () => {
@@ -105,6 +105,7 @@ describe('AI_LANGUAGES', () => {
       'zh-TW',
       'ja',
       'ko',
+      'ar',
     ]);
   });
 

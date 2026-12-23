@@ -4,7 +4,7 @@
 
 # Mimik
 
-[English](../../README.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · **繁體中文**
+[English](../../README.md) · [العربية](./README.ar.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · **繁體中文**
 
 **自動擷取任何工作流程，無論在瀏覽器裡還是在桌面上，並產生分步指南。無需帳號，沒有雲端，也不做追蹤。**
 

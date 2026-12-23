@@ -73,6 +73,7 @@ const LOCALE_MAP: Record<string, string> = {
   'zh-TW': 'zh-TW',
   ja: 'ja-JP',
   ko: 'ko-KR',
+  ar: 'ar',
 };
 
 export function formatDate(timestamp: number): string {

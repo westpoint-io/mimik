@@ -4,7 +4,7 @@
 
 # Mimik
 
-[English](../../README.md) · **Deutsch** · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
+[English](../../README.md) · [العربية](./README.ar.md) · **Deutsch** · [Español](./README.es.md) · [Français](./README.fr.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Português (BR)](./README.pt-BR.md) · [Русский](./README.ru.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
 
 **Nimm jeden Ablauf auf, im Browser oder auf dem Desktop, und mach eine Schritt-für-Schritt-Anleitung daraus. Kein Konto, keine Cloud, kein Tracking.**
 

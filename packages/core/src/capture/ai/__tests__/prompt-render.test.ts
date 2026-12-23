@@ -64,6 +64,7 @@ const EXPECTED: Record<AILanguageCode, { step: string; title: string }> = {
   ja: { step: 'Submitボタンをクリック', title: 'Slackの通知設定を変更' },
   ko: { step: 'Submit 버튼 클릭', title: 'Slack 알림 설정 변경' },
   'zh-TW': { step: '點擊 Submit 按鈕', title: '設定 Slack 通知偏好' },
+  ar: { step: 'انقر على زر Submit', title: 'ضبط إعدادات إشعارات Slack' },
 };
 
 describe.each(CODES)('rendered prompts for %s', (code) => {

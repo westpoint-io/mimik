@@ -1,0 +1,911 @@
+meta:
+  locale: ar
+
+app:
+  name: Mimik
+  store_title: "Mimik: أدلة خطوة بخطوة ودروس تعليمية"
+  description: "سجّل أي سير عمل في المتصفح كدليل خطوة بخطوة. عدّل، وأضف تعليقًا صوتيًا، وصدّر إلى فيديو أو PDF أو DOCX. محلي أولًا ومفتوح المصدر."
+
+common:
+  loading: جارٍ التحميل…
+  cancel: إلغاء
+  save: حفظ
+  delete: حذف
+  back: رجوع
+  continue: متابعة
+  skip: تخطٍّ
+  export: تصدير
+  close: إغلاق
+  undo: تراجع
+  star: إضافة إلى المفضلة
+  unstar: إزالة من المفضلة
+  restore: استعادة
+  updated: "تم التحديث إلى الإصدار $1"
+  whatsNew: ما الجديد
+
+sidepanel:
+  connected: متصل
+  connecting: جارٍ الاتصال…
+  heroTitle: ماذا تريد أن تسجّل؟
+  heroSubtitle: سجّل أي سير عمل تلقائيًا
+  searchPlaceholder: بحث في الأدلة…
+  recentLabel: الأخيرة
+  notRecordable: افتح موقعًا لبدء التسجيل
+
+library:
+  noGuidesTitle: لا توجد أدلة بعد
+  noGuidesSub: ابدأ التسجيل لإنشاء أول دليل لك
+  noStarredTitle: لا توجد أدلة مفضّلة
+  noStarredSub: أضف الدليل إلى المفضلة لإيجاده بسرعة
+  trashEmptyTitle: سلة المهملات فارغة
+  trashEmptySub: نظيفة تمامًا!
+  noMatchingGuides: لا توجد أدلة مطابقة
+  moveToTrash: نقل إلى سلة المهملات
+  deletePermanently: حذف نهائي
+  openInFullView: فتح في العرض الكامل
+  openDashboard: "فتح لوحة التحكم"
+  openDashboardHint: "استعرض الأدلة واستوردها وصدّرها من هناك"
+  duplicate: تكرار
+  copyOfTitle: "نسخة من $1"
+  duplicateFailed: تعذّر تكرار هذا الدليل
+  collapseSidebar: طي الشريط الجانبي
+  expandSidebar: توسيع الشريط الجانبي
+  allGuides: "كل الأدلة"
+  starred: المفضلة
+  trash: سلة المهملات
+  searchPlaceholder: بحث في الأدلة…
+
+guideme:
+  live: مباشر
+  roadblock: "لا يمكن العثور على هذه الخطوة في الصفحة. نفّذها بنفسك للمتابعة."
+  manualStep: "لا يمكن اكتشاف الخطوات المعدّلة. انقر «التالي» عندما تنتهي منها."
+  stepOf: "الخطوة $1 من $2"
+  noDescription: لا يوجد وصف
+  prev: السابق
+  next: التالي
+  finish: "إنهاء"
+  exitTitle: هل تريد المغادرة؟
+  exitMessage: "سيتم إغلاق الجولة التوضيحية وطبقة الصفحة."
+  stay: البقاء
+  exit: خروج
+  guideNotFound: الدليل غير موجود
+
+guidemeCompletion:
+  title: "أحسنت، انتهيت من كل شيء!"
+  stepsCompleted: "اكتملت $1 خطوة."
+  stepsCompletedPlural: "اكتملت جميع الخطوات وعددها $1."
+  allDone: "تم كل شيء"
+  runAgain: "تشغيل مجددًا"
+
+recording:
+  capturePaused: التسجيل متوقف مؤقتًا
+  capturePausedBlur: وضع التمويه · التسجيل متوقف مؤقتًا
+  pauseCapture: إيقاف التسجيل مؤقتًا
+  resumeCapture: استئناف التسجيل
+  recording: "جارٍ التسجيل · $1 خطوة"
+  recordingPlural: "جارٍ التسجيل · $1 خطوات"
+  readyTitle: "جاهز للتسجيل"
+  readySub: انقر على الصفحة للبدء
+  finishRecording: "إنهاء التسجيل"
+  finish: إنهاء
+  smartBlur: "تمويه ذكي"
+  discard: تجاهل
+  deleteStep: حذف الخطوة
+  justNow: الآن
+  secondsAgo: "منذ $1 ثانية"
+  minutesAgo: "منذ $1 دقيقة"
+
+settings:
+  cardKeyboard: "الكتابة والمفاتيح"
+  cardKeyboardHint: "ما تضيفه لوحة المفاتيح إلى الدليل."
+  shortcutsHint: "تعمل في أي صفحة تتصفحها."
+  shortcutsChange: "تغيير في المتصفح"
+  shortcutRecordHint: "يبدأ في علامة التبويب التي تنظر إليها."
+  shortcutPauseHint: "أثناء التسجيل."
+  shortcutCaptureHint: "يحفظ الشاشة كخطوة دون النقر، للقوائم المفتوحة."
+  shortcutNotSet: "غير مضبوط"
+  shortcutsChangeNote: "يحفظ متصفحك الاختصارات في صفحته الخاصة."
+  recordKeys: "تسجيل الاختصارات والمفاتيح المسمّاة"
+  recordKeysHint: "Ctrl+S وEnter وما شابهها تصبح خطوات."
+  recordTyping: "تسجيل ما تكتبه"
+  recordTypingHint: "كل ما تكتبه في حقل واحد يصبح خطوة واحدة."
+  microphoneAccess: "الوصول إلى الميكروفون"
+  microphoneAccessAsk: "يسألك متصفحك مرة واحدة قبل أن يتمكن Mimik من سماعك."
+  microphoneAccessAllow: "السماح"
+  title: الإعدادات
+  aiDescriptions: "أوصاف الخطوات"
+  aiDescriptionsHint: "يكتب Mimik نص كل خطوة ويسمّي دليلك باستخدام مزوّد الذكاء الاصطناعي الخاص بك."
+  aiUseFor: "استخدام الذكاء الاصطناعي لـ"
+  aiForSteps: "أوصاف الخطوات"
+  aiForStepsHint: "النص أسفل كل لقطة شاشة."
+  aiForGuide: "عنوان الدليل وملخصه"
+  aiForGuideHint: "يُكتب عند إنهاء التسجيل."
+  aiUnusedNote: "تحتفظ الخطوات بعناوينها الأساسية ويُسمّى الدليل باسم الموقع أو التطبيق. لا يزال السرد الصوتي والتعليق الصوتي يستخدمان مفتاحك."
+  provider: المزوّد
+  model: النموذج
+  modelCustom: نموذج مخصص
+  baseUrl: عنوان URL الأساسي
+  ownServerHintOpenai: "يعمل مع Ollama أو LM Studio أو vLLM أو أي خادم متوافق مع OpenAI."
+  ownServerHintAnthropic: "يعمل مع وكيل LiteLLM أو أي خادم متوافق مع Anthropic."
+  apiKey: "مفتاح API"
+  showKey: إظهار المفتاح
+  hideKey: إخفاء المفتاح
+  clearKey: مسح المفتاح
+  aiLanguage: "لغة الوصف"
+  aiAdvanced: "متقدم"
+  aiAdvancedHint: "اعرض الموجّهات التي يرسلها Mimik وغيّرها."
+  aiPromptsTitle: "موجّهات الذكاء الاصطناعي"
+  aiPromptsHint: "غيّر ما يطلبه Mimik من مزوّد الذكاء الاصطناعي، أو أضف قواعدك الخاصة في الأسفل."
+  aiPromptLabel: "موجّه Mimik"
+  aiPromptDefault: "افتراضي"
+  aiPromptEdited: "معدّل"
+  aiPromptReset: "إعادة تعيين الموجّه"
+  aiInstructionsLabel: "تعليماتك"
+  aiInstructionsPlaceholder: "مثال: اكتب بصيغة المخاطب. اذكر المنتج باسم \"Acme\"."
+  aiCustomised: "مخصص"
+  aiReset: "إعادة التعيين"
+  aiResetConfirmTitle: "إعادة تعيين \"$1\"؟"
+  aiResetConfirmMessage: "سيتم حذف الموجّه المعدّل والتعليمات الخاصة بهذا القسم. لا يمكن التراجع عن هذا الإجراء."
+  aiExamplesSwitched: "تم تبديل الأمثلة إلى $1"
+  apiKeys: "مفاتيح API"
+  aiSection: "الذكاء الاصطناعي"
+  ownServer: "خادمك الخاص"
+  optional: "اختياري"
+  serverSpeaks: "متوافق مع"
+  serverHeaders: "الترويسات"
+  headerName: "اسم الترويسة"
+  headerValue: "القيمة"
+  addHeader: "إضافة ترويسة"
+  removeHeader: "إزالة الترويسة"
+  protocolOpenai: "OpenAI"
+  protocolAnthropic: "Anthropic"
+  noServer: "لا يوجد عنوان خادم بعد."
+  voiceServerNeedsOpenai: "يتطلب السرد الصوتي خادمًا متوافقًا مع OpenAI."
+  transcriptionModel: "نموذج النسخ الآلي"
+  noKeyFor: "لا يوجد مفتاح $1 بعد."
+  addOneInKeys: "أضف مفتاحًا في «مفاتيح API»."
+  addKey: "إضافة مفتاح"
+  noKey: "لا يوجد مفتاح"
+  voiceover: "تعليق صوتي على الفيديو"
+  voiceoverHint: "ينطق Mimik نص كل خطوة في الفيديو المُصدَّر."
+  voiceoverServerNeedsOpenai: "يتطلب التعليق الصوتي خادمًا متوافقًا مع OpenAI."
+  voiceSample: "اختبار الصوت"
+  voiceSampleStop: "إيقاف"
+  voiceSampleLoading: "جارٍ توليد الاختبار…"
+  voiceSampleText: "هكذا سيكون صوت التعليق الصوتي في أدلتك."
+  voiceSampleFailed: "فشل الاختبار: $1"
+  voiceSampleUnreadable: "الرد ليس صوتًا يستطيع Mimik تشغيله."
+  voiceSampleCheckVoice: "لم يعطِ الخادم سببًا. تحقّق من أن هذا النموذج يوفر صوتًا بهذا الاسم."
+  voice: "الصوت"
+  voiceNarrationHint: "تحدّث أثناء تنفيذ سير العمل وسيكتب Mimik كل خطوة مما قلته."
+  voiceNarration: "السرد الصوتي"
+  aiNoKey: "بدون مفتاح API، تحصل الخطوات على أوصاف أساسية مبنية على القواعد."
+  microphone: الميكروفون
+  microphoneDefault: الافتراضي في النظام
+  microphoneNeedsAccess: اسمح بالوصول إلى الميكروفون لرؤية أسماء أجهزتك.
+  microphoneGrantAccess: السماح بالوصول إلى الميكروفون
+  microphoneNone: "لم يُعثر على ميكروفون. وصّل ميكروفونًا ليظهر هنا."
+  microphoneUnavailable: ميكروفون غير متاح
+  microphoneMissing: "الميكروفون الذي اخترته غير موصول. يُستخدم ميكروفون النظام الافتراضي."
+  microphoneTest: اختبار الميكروفون
+  microphoneStatusAllowed: مسموح
+  microphoneStatusBlocked: محظور
+  microphoneStatusPending: غير مسموح بعد
+  microphoneBlocked: "الميكروفون محظور. انقر على الأيقونة يسار شريط العنوان واضبط الميكروفون على السماح."
+  microphoneUnblockHow: كيف أزيل الحظر؟
+  microphoneTestStop: إيقاف الاختبار
+  microphoneTestFailed: "تعذّر فتح هذا الميكروفون. جرّب ميكروفونًا آخر."
+  targetColor: "تظليل النقر"
+  brandColor: "لون العلامة التجارية"
+  targetColorHint: "الإطار المرسوم حول ما نقرت عليه."
+  brandColorHint: "الألوان المميزة في الأدلة المُصدَّرة."
+  branding: "العلامة التجارية في الملفات المُصدَّرة"
+  logoAndFooter: "الشعار والتذييل"
+  logoAndFooterHint: "يظهر في كل دليل تصدّره."
+  brandLogo: "الشعار"
+  uploadLogo: "رفع الشعار"
+  replaceLogo: "استبدال"
+  removeLogo: "إزالة الشعار"
+  footerLine: "سطر التذييل"
+  footerLinePlaceholder: "مثال: سري · للاستخدام الداخلي فقط"
+  footerPresetConfidential: "سري · للاستخدام الداخلي فقط"
+  footerPresetNoDistribute: "يُمنع التوزيع"
+  attribution: 'إظهار «صُنع باستخدام Mimik»'
+  saveSettings: "حفظ الإعدادات"
+  saved: تم الحفظ
+  validatingKey: "جارٍ التحقق من المفتاح…"
+  keyValid: تم التحقق من مفتاح API.
+  keyChecking: "جارٍ التحقق…"
+  keyVerified: "تم التحقق"
+  keyRejected: "مرفوض"
+  keyOffline: "تعذّر الوصول"
+  keyCheckModel: "التحقق من النموذج"
+  keyInvalid: "رفض المزوّد هذا المفتاح. تحقّق منه وحاول مرة أخرى."
+  keyModelRequired: اختر نموذجًا قبل التحقق من هذا المفتاح.
+  keyModelInvalid: النموذج المحدد غير متاح من هذا المزوّد.
+  checkKey: التحقق من المفتاح
+  keyCannotSpend: "هذا المفتاح ليس لديه رصيد. لن تعمل إلا النماذج المجانية."
+  keyUnreachable: "تعذّر الوصول إلى المزوّد. تحقّق من اتصالك."
+  modelsFound: "النماذج المتاحة: $1"
+  smartBlur: "تمويه ذكي"
+  version: "الإصدار $1"
+  reportBug: "الإبلاغ عن خطأ"
+  machineTranslated: "تمت ترجمة هذه اللغة بالذكاء الاصطناعي، لذا قد تكون بعض الصياغات غير دقيقة. لاحظت خطأ؟ افتح طلب سحب على GitHub."
+  fixTranslation: "إصلاح ترجمة"
+  languageBeta: "تجريبي"
+  aboutSection: "حول"
+  appearance: "المظهر"
+  appearanceHint: "فاتح أو داكن أو حسب النظام."
+  recordingControls: "أدوات التحكم في التسجيل"
+  recordingControlsHint: "مكان ظهور أزرار الإنهاء والإيقاف المؤقت وآخر خطوة أثناء التسجيل. مع البطاقة تبقى الصفحة بعرضها الكامل."
+  recordingInPanel: "اللوحة الجانبية"
+  recordingInCard: "بطاقة على الصفحة"
+  themeSystem: "حسب النظام"
+  themeLight: "فاتح"
+  themeDark: "داكن"
+  starCtaTitle: "هل أعجبك ما تراه؟"
+  starCtaMessage: "نجمة على GitHub تساعد الآخرين على العثور على Mimik."
+  starOnGithub: إضافة نجمة على GitHub
+
+blurPresets:
+  email: البريد الإلكتروني
+  phoneNumbers: "أرقام الهاتف"
+  ssn: رقم الضمان الاجتماعي
+  creditCard: "بطاقة ائتمان"
+  ipAddress: "عنوان IP"
+  macAddress: "عنوان MAC"
+desktop:
+  collapse: "طي"
+  expand: "توسيع"
+  starting: "جارٍ البدء…"
+  capturingStep: "جارٍ التقاط الخطوة $1"
+  tipArmed: "يتم حفظ كل نقرة كخطوة."
+  tipPaused: "لا يتم تسجيل أي شيء أثناء الإيقاف المؤقت."
+  tipWaiting: "ستظهر أول نقرة لك هنا."
+  tipLabel: "تلميح:"
+  hintStartStop: "يمكنك الضغط على $1 للبدء والإيقاف."
+  hintCapture: "يمكنك الضغط على $1 للالتقاط دون نقر."
+  micAccessAsk: "يطلب macOS الإذن مرة واحدة قبل أن يتمكن Mimik من سماعك."
+  micAccessRefused: "تم الرفض. فعّل Mimik في الخصوصية والأمان."
+  armed: جاهز
+  screenshotDelay: تأخير لقطة الشاشة
+  keepClicksBeyondArea: التقاط النقرات خارج المنطقة
+  keepClicksBeyondAreaHint: "في وضع المنطقة، تصبح النقرات خارج المنطقة خطوات أيضًا، ضمن إطار المنطقة."
+  guideInApp: "دليل في $1"
+  capturingSection: الالتقاط
+  milliseconds: مللي ثانية
+  captureMode: ما الذي يُلتقط
+  modeWindow: نافذة
+  modeScreen: شاشة
+  modeArea: منطقة
+  drawArea: "اسحب لرسم منطقة الالتقاط"
+  startSheetTitle: بدء الالتقاط
+  permissionsTitle: "السماح لـ Mimik بالتسجيل"
+  permissionsIntro: "يحتاج Mimik إلى صلاحيتين قبل أن يتمكن من التسجيل."
+  permissionAccessibility: "إمكانية الوصول"
+  permissionAccessibilityHint: "يسمح لـ Mimik برؤية ما تنقر عليه وتكتبه."
+  permissionScreen: "تسجيل الشاشة"
+  permissionScreenHint: "يسمح لـ Mimik بأخذ لقطة شاشة لكل خطوة."
+  permissionScreenRestart: "أعد تشغيل Mimik لإكمال تفعيل هذه الصلاحية."
+  permissionRestart: "إعادة تشغيل Mimik"
+  moreStepsAfter: "تُدرج الخطوات الجديدة بعد الخطوة $1."
+  moreStepsFirst: "تُدرج الخطوات الجديدة قبل الخطوة 1."
+  startButton: بدء
+  shortcutsSection: "الاختصارات"
+  generalSection: "عام"
+  appLanguage: "لغة التطبيق"
+  appLanguageHint: "لغة واجهة Mimik نفسها. لأوصاف الخطوات إعداد لغة خاص بها."
+  languageSystem: "نفس لغة النظام"
+  cardLanguage: "اللغة"
+  cardStartup: "بدء التشغيل"
+  cardUpdates: "التحديثات"
+  startAtLogin: "البدء عند تسجيل الدخول"
+  startAtLoginHint: "يفتح Mimik في علبة النظام، دون نافذة."
+  startAtLoginHintMac: "يفتح Mimik عند تسجيل الدخول."
+  version: "الإصدار $1"
+  versionHint: "يتحقق Mimik من التحديثات أثناء تشغيله."
+  checkUpdates: "التحقق من وجود تحديثات"
+  lastChecked: "آخر تحقق $1"
+  checking: "جارٍ التحقق…"
+  downloading: "جارٍ تنزيل $1%"
+  restartToUpdate: "إعادة التشغيل للتحديث"
+  versionAvailable: "الإصدار $1 متاح"
+  versionDownloaded: "تم تنزيل الإصدار $1"
+  tryAgain: "إعادة المحاولة"
+  updatesUnavailable: "التحديثات غير متاحة لهذا الإصدار بعد"
+  restart: "إعادة التشغيل"
+  trayChecking: "جارٍ التحقق من التحديثات…"
+  trayDownloading: "جارٍ تنزيل التحديث $1%"
+  trayQuit: "إنهاء Mimik"
+  trayRecording: "Mimik يسجل. انقر للإنهاء."
+  cannotRecord: "لا يمكن لـ Mimik التسجيل"
+  needsX11: "يتطلب تسجيل التطبيقات الأخرى جلسة X11. سجّل الخروج، واختر جلسة Xorg أو X11 في شاشة تسجيل الدخول، ثم شغّل Mimik مرة أخرى. للتسجيل في المتصفح، استخدم إضافة Mimik."
+  getExtension: "الحصول على الإضافة"
+  updateReady: "التحديث جاهز"
+  updateReadyMessage: "أعد تشغيل Mimik لتثبيت الإصدار $1."
+  later: "لاحقًا"
+  updateFailed: "تعذّر الوصول إلى خادم التحديث"
+  upToDate: "أنت على أحدث إصدار"
+  cardScreenshots: "لقطات الشاشة"
+  cardGlobalKeys: "المفاتيح الشاملة"
+  cardGlobalKeysHint: "تُلتقط من كل تطبيق أثناء تشغيل Mimik."
+  zoomLevel: "التكبير نحو موضع النقر"
+  zoomLevelHint: "تبدأ التسجيلات الجديدة بهذا المستوى. يُبقي الوضع «تلقائي» كل الخطوات بالحجم نفسه."
+  zoomAuto: "تلقائي"
+  zoomGuide: "تكبير"
+  typingDebounce: "إغلاق خطوة الكتابة بعد"
+  typingDebounceHint: "يؤدي التوقف لهذه المدة إلى إنهاء خطوة الكتابة."
+  cardScreenshotsHint: "ما تظهره لقطة الشاشة لكل خطوة."
+  captureModeHint: "في وضع «نافذة» يتبع الالتقاط التطبيق الذي تنقر عليه."
+  screenshotDelayHint: "انتظر قبل أخذ لقطة الشاشة، للقوائم المتحركة."
+  seconds: "ث"
+  shortcutRecord: "بدء أو إنهاء تسجيل"
+  shortcutPause: "إيقاف مؤقت أو استئناف"
+  shortcutCapture: "التقاط خطوة الآن"
+  shortcutPress: "اضغط مفاتيح…"
+  shortcutClear: "مسح"
+
+guide:
+  guideMe: "أرشدني"
+  untitled: "دليل بدون عنوان"
+  writingTitle: جارٍ كتابة عنوان من خطواتك الملتقطة...
+  writingDescription: "جارٍ كتابة وصف…"
+  notFound: "الدليل غير موجود"
+  stepCount: "$1 خطوة"
+  stepCountPlural: "$1 خطوات"
+  pageOf: "$1 / $2"
+  onDomain: "دليل على $1"
+  newGuide: "دليل جديد"
+
+sort:
+  recentFirst: الأحدث أولًا
+  oldestFirst: الأقدم أولًا
+  alphaAZ: "أ–ي"
+  mostSteps: أكبر عدد من الخطوات
+  gridView: عرض شبكي
+  listView: عرض قائمة
+
+search:
+  recent: "الأخيرة"
+  results: "$1 دليل"
+  resultsOne: "دليل واحد"
+  noMatch: "لا توجد أدلة تطابق “$1”"
+  noMatchHint: "جرّب كلمة من عنوان الدليل."
+  noGuidesYet: لا توجد أدلة بعد
+
+confirmDelete:
+  title: "هل تريد حذف الدليل؟"
+  message: سيُحذف هذا الدليل نهائيًا. لا يمكن التراجع عن هذا الإجراء.
+  confirm: حذف نهائي
+
+editor:
+  guideHost: عنوان الموقع
+  guideHostInvalid: "أدخل عنوان ويب مثل https://example.com"
+  editStepLink: "تعديل الرابط"
+  editStepLinkHint: "الصفحة التي تُنفَّذ عليها هذه الخطوة. ترتبط بها الملفات المصدَّرة، وتفتحها ميزة «أرشدني» عند وصولها إلى هذه الخطوة."
+  editStepLinkInvalid: "أدخل عنوان ويب أو مسارًا مثل /orders"
+  backToLibrary: رجوع إلى المكتبة
+  openInDashboard: فتح
+  openInDashboardHint: افتح في لوحة التحكم للتعديل أو التصدير
+  guideMe: "أرشدني"
+  guideMeUnavailable: لا توجد خطوات قابلة لإعادة التشغيل في هذا الدليل
+  deleteThisStep: "هل تريد حذف هذه الخطوة؟"
+  selectStep: تحديد خطوة
+  selectedCount: "المحدد: $1"
+  deleteSelectedStep: "هل تريد حذف $1 خطوة محددة؟"
+  deleteSelectedSteps: "هل تريد حذف $1 خطوات محددة؟"
+  copyTo: نسخ إلى
+  deselect: إلغاء التحديد
+  copyStepTo: "نسخ خطوة واحدة إلى…"
+  copyStepsTo: "نسخ $1 خطوات إلى…"
+  copyStepsHint: "تُنسخ معها لقطات الشاشة والتمويه والتعديلات. يبقى هذا الدليل كما هو."
+  searchGuidesToCopyTo: بحث في الأدلة حسب العنوان
+  allGuides: كل الأدلة
+  sameSite: نفس الموقع
+  sameApp: نفس التطبيق
+  newGuide: دليل جديد
+  noGuidesToCopyTo: لا توجد أدلة مطابقة
+  copyStep: نسخ خطوة واحدة
+  copySteps: "نسخ $1 خطوات"
+  copyStepsFailed: تعذّر نسخ هذه الخطوات. حاول مرة أخرى.
+  stepCopied: "تم نسخ خطوة واحدة من “$2”"
+  stepsCopied: "تم نسخ $1 خطوات من “$2”"
+  newStep: جديد
+  replayUnconfirmed: "ربما لم تصل هذه النقرة إلى الصفحة أثناء التسجيل."
+  copyScreenshot: نسخ لقطة الشاشة
+  screenshotCopied: تم النسخ
+  copyScreenshotFailed: "تعذّر نسخ لقطة الشاشة. حاول مرة أخرى."
+  duplicate: تكرار
+  duplicateStep: تكرار الخطوة
+  duplicateBelow: تكرار بالأسفل
+  duplicateAbove: تكرار بالأعلى
+  duplicateToStep: إلى الخطوة
+  duplicateGo: تنفيذ
+  duplicateLandsAt: "الخطوة $1"
+  duplicateFailed: تعذّر التكرار. حاول مرة أخرى.
+  noScreenshot: لا توجد لقطة شاشة
+  edit: تعديل
+  done: تم
+  versionHistory: سجل الإصدارات
+  moreActions: إجراءات أخرى
+  generateDescription: توليد وصف
+  regenerateDescription: إعادة توليد الوصف
+  generatingDescription: "جارٍ التوليد…"
+  descriptionPlaceholder: أضف وصفًا
+  descriptionErrorNoApiKey: "أضف مفتاح API للذكاء الاصطناعي في الإعدادات لتوليد الأوصاف."
+  descriptionErrorNoSteps: "لا توجد خطوات موصوفة في هذا الدليل لتلخيصها."
+  descriptionErrorFailed: تعذّر توليد وصف. حاول مرة أخرى.
+  descriptionErrorSaveFailed: "تعذّر حفظ الوصف الجديد. حاول مرة أخرى."
+  writingStepDescription: "جارٍ كتابة الوصف…"
+  transcribingStepDescription: "جارٍ تحويل ما قلته إلى نص…"
+  rewriteAskAi: اسأل الذكاء الاصطناعي
+  rewritePlaceholder: "أخبر الذكاء الاصطناعي كيفية تعديل هذا النص…"
+  rewriteEnter: Enter
+  rewriteShorter: أقصر
+  rewriteDetail: مزيد من التفاصيل
+  rewriteGrammar: تصحيح الأخطاء اللغوية
+  rewriteFormal: أكثر رسمية
+  rewriteCasual: أكثر عفوية
+  rewriteReplace: استبدال
+  rewriteDiscard: تجاهل
+  rewriteErrorNoApiKey: "أضف مفتاح API للذكاء الاصطناعي في الإعدادات لإعادة كتابة النص."
+  rewriteErrorFailed: تعذّرت إعادة كتابة النص المحدد. حاول مرة أخرى.
+  rewriteErrorStale: تغيّر النص. حدده مرة أخرى.
+  restoreSpoken: استعادة ما قلته
+
+capture:
+  recordSteps: تسجيل الخطوات
+  moreStepsTitle: التقاط المزيد من الخطوات
+  moreStepsBody: تُدرج الخطوات الجديدة هنا. اختر علامة التبويب التي تريد التسجيل فيها.
+  newCaptureBody: اختر علامة التبويب التي تريد التسجيل فيها.
+  startCapture: بدء الالتقاط
+  thisTab: علامة التبويب هذه
+  noRecordableTabs: لا توجد علامات تبويب قابلة للتسجيل مفتوحة في هذه النافذة.
+
+blocks:
+  add: إضافة كتلة
+  heading: عنوان
+  callout: ملاحظة
+  headingPlaceholder: عنوان القسم
+  calloutPlaceholder: اكتب ملاحظة
+  deleteHeading: "هل تريد حذف هذا العنوان؟"
+  deleteCallout: "هل تريد حذف هذه الملاحظة؟"
+  variantInfo: معلومات
+  variantWarning: تحذير
+  variantError: خطأ
+  variantSuccess: نجاح
+  variantCustom: مخصص
+
+history:
+  title: "سجل الإصدارات"
+  current: الحالي
+  restore: استعادة
+  unchangedVersions: "إصدارات لم تتغير ($1)"
+  readOnlyBanner: "أنت تعرض إصدارًا سابقًا. أغلق سجل الإصدارات للرجوع."
+  loadError: تعذّر تحميل سجل الإصدارات. حاول مرة أخرى.
+  restoreError: تعذّرت الاستعادة. حاول مرة أخرى بعد لحظات.
+  storageFull: لا توجد مساحة تخزين كافية لحفظ نقطة تراجع. احذف دليلًا وحاول مرة أخرى.
+  empty: "لا توجد إصدارات سابقة بعد. عدّل الدليل لإنشاء إصدار."
+  nameVersion: سمِّ هذا الإصدار
+  namePlaceholder: اسم الإصدار
+  allVersions: كل الإصدارات
+  namedOnly: الإصدارات المسماة فقط
+  emptyNamed: "لا توجد إصدارات مسماة بعد."
+  renameError: تعذّر حفظ ذلك الاسم. حاول مرة أخرى.
+  changeTitle: تم تغيير العنوان
+  changeStepAdded: "تمت إضافة $1 خطوة"
+  changeStepsAdded: "تمت إضافة $1 خطوات"
+  changeStepRemoved: "تم حذف $1 خطوة"
+  changeStepsRemoved: "تم حذف $1 خطوات"
+  changeStepEdited: "تم تعديل $1 خطوة"
+  changeStepsEdited: "تم تعديل $1 خطوات"
+  changeStepReordered: تمت إعادة ترتيب الخطوات
+  changeLink: "تم تغيير $1 رابط"
+  changeLinks: "تم تغيير $1 روابط"
+  changeImageReplaced: "تم استبدال $1 صورة"
+  changeImagesReplaced: "تم استبدال $1 صور"
+  changeImageCropped: "تم اقتصاص $1 صورة"
+  changeImagesCropped: "تم اقتصاص $1 صور"
+  changeImageAnnotated: "تمت إضافة ملاحظات إلى $1 صورة"
+  changeImagesAnnotated: "تمت إضافة ملاحظات إلى $1 صور"
+  changeImageBlurred: "تم تمويه $1 صورة"
+  changeImagesBlurred: "تم تمويه $1 صور"
+  changeAltText: تم تعديل النص البديل
+
+emptyGuide:
+  title: هذا الدليل فارغ
+  subtitle: "سجّل خطوات لملئه"
+
+blurPanel:
+  title: "تمويه ذكي"
+  manualMode: "الوضع اليدوي"
+  selectElements: حدّد العناصر المراد تمويهها
+  clickToBlur: "انقر للتمويه"
+  done: تم
+  doneResume: "تم · استئناف التسجيل"
+  resetAll: "إعادة تعيين الكل"
+
+screenshotView:
+  zoomIn: تكبير
+  zoomOut: تصغير
+  saved: تم الحفظ
+  editMenu: تعديل لقطة الشاشة
+  downloadEdited: "صورة معدّلة"
+  downloadOriginal: "صورة أصلية"
+  edit: "تعديل"
+  addImage: إضافة صورة
+  replaceImage: استبدال الصورة
+  replaceHint: "اختر صورة جديدة لهذه الخطوة"
+  replaceDrop: "انقر للاستعراض أو أفلت صورة هنا"
+  replaceFormats: "PNG أو JPG أو WebP"
+  download: تنزيل
+  deleteImage: حذف الصورة
+  deleteConfirm: "هل تريد حذف لقطة الشاشة هذه؟ لا يمكن التراجع عن هذا الإجراء."
+  imageDeleted: تم حذف الصورة
+  altButton: ALT
+  altLabel: نص بديل
+  altPlaceholder: صِف هذه الصورة لقارئي الشاشة
+annotationEditor:
+  title: تعديل لقطة الشاشة
+  toolBox: مربع
+  toolArrow: سهم
+  toolText: نص
+  toolSelect: "تحديد"
+  addTarget: "إضافة هدف النقر"
+  toolRedact: إخفاء
+  toolCrop: اقتصاص
+  colorLabel: "اللون"
+  textPlaceholder: اكتب شيئًا ما…
+  targetBorder: نمط الحدود
+  modeAnnotate: "تعليق توضيحي"
+  toolLine: "خط"
+  duplicate: "تكرار"
+  toolEllipse: "شكل بيضاوي"
+  lineColor: "لون الخط"
+  fillColor: "لون التعبئة"
+  lineWidth: "سماكة الخط"
+  cornerRadius: "نصف قطر الزوايا"
+  font: "الخط"
+  bold: "عريض"
+  italic: "مائل"
+  lineHeight: "ارتفاع السطر"
+  width_none: "بدون حدود"
+  width_xs: "صغير جدًا"
+  width_sm: "صغير"
+  width_ms: "أصغر من المتوسط"
+  width_md: "متوسط"
+  width_ml: "أكبر من المتوسط"
+  width_lg: "كبير"
+  width_xl: "كبير جدًا"
+  zoom: "تكبير"
+  cropHint: "اسحب للاقتصاص، أو اسحب زاوية لتغيير الحجم"
+  resetCrop: "إعادة تعيين الاقتصاص"
+  arrowEnd: "طرف السهم"
+  fontSize: "حجم الخط"
+  undo: "تراجع"
+  redo: "إعادة"
+  end_none: "بدون"
+  end_bar: "شريط"
+  end_arrow: "سهم"
+  end_arrow_solid: "سهم ممتلئ"
+  end_circle: "دائرة"
+  end_circle_solid: "دائرة ممتلئة"
+  end_square: "مربع"
+  end_square_solid: "مربع ممتلئ"
+  done: تم
+
+exportPreview:
+  voiceover: "تعليق صوتي"
+  voiceoverHint: "قراءة كل خطوة بصوت مسموع. تبقى كل خطوة معروضة حتى ينتهي الصوت."
+  audio: "صوت"
+  audioSilent: "صامت"
+  audioNarrated: "بتعليق صوتي"
+  voiceoverNoKey: "أضف مفتاحًا للتعليق الصوتي أو خادمك الخاص في الإعدادات لإضافة تعليق صوتي إلى الفيديوهات."
+  videoLength: "مدة الفيديو $1"
+  videoLengthVoice: "مدة الفيديو $1 → $2 مع التعليق الصوتي"
+  voiceoverCost: "$1 مقطع · نحو $2 حرف لتحويلها إلى كلام"
+  voiceoverFailed: "تعذّر إنشاء التعليق الصوتي. تحقق من مفتاح API في الإعدادات."
+  voiceoverNoAudioCodec: "الفيديو صامت. لا يمكن لهذا المتصفح إضافة صوت إلى الفيديوهات."
+  voiceoverNoKeySkip: "الفيديو صامت. أضف مفتاح API للتعليق الصوتي في الإعدادات."
+  voiceoverNothingToSay: "الفيديو صامت. لا يوجد نص في هذا الدليل لقراءته بصوت عالٍ."
+  narrating: "جارٍ قراءة الخطوة $1 من $2"
+  preparingVoiceover: "جارٍ تحضير التعليق الصوتي"
+  stepDescriptions: "شروح الخطوات"
+  stepDescriptionsHint: "رسم نص الخطوة على كل إطار في الفيديو"
+  stepNumbers: "أرقام الخطوات"
+  stepNumbersHint: "بدء شرح كل خطوة في الفيديو وGIF برقمها"
+  resolution: "جودة الفيديو"
+  gifQuality: "جودة GIF"
+  gif_low: "منخفضة"
+  gif_medium: "متوسطة"
+  gif_high: "عالية"
+  res_720p: "720p"
+  res_1080p: "1080p"
+  title: "معاينة التصدير"
+  cover: "صفحة الغلاف"
+  coverHint: "صفحة أولى منفصلة تحتوي على العنوان والتفاصيل"
+  screenshots: "لقطات الشاشة"
+  screenshotsHint: "أوقفه للحصول على مستند نصي مختصر"
+  stepUrls: "روابط الخطوات"
+  stepUrlsHint: "إظهار عنوان الصفحة التي جرت فيها كل خطوة"
+  imageScale: "حجم لقطة الشاشة"
+  scale_small: "صغير"
+  scale_medium: "متوسط"
+  scale_large: "كبير"
+  download: "تصدير $1"
+  rendering: "جارٍ تحديث المعاينة"
+  videoReady: "$1 خطوات · حوالي $2 دقيقة من الفيديو"
+  videoReadyHint: "لا تُرمَّز الأدلة الطويلة تلقائيًا. تغطي المعاينة كل خطوة."
+  videoGenerate: "توليد المعاينة"
+  modeDocument: "مستند"
+  modeVideo: "فيديو"
+  encodingVideo: "جارٍ ترميز معاينة الفيديو"
+  videoFailed: "تعذّر إنشاء معاينة الفيديو"
+  bundle: "ملف Mimik"
+  bundleHint: "ملف .mimik يمكن لشخص آخر استيراده وتعديله"
+  bundleStripInputs: "إزالة النص المكتوب"
+  bundleStripInputsHint: "يزيله من نص الخطوات والروابط. لا تزال لقطات الشاشة تُظهر ما كان على الشاشة."
+  bundleUrls: "تفاصيل الرابط"
+  url_origin: "الموقع"
+  url_path: "الصفحة"
+  url_full: "كامل"
+  bundleRedactionNote: "تُمحى المناطق المُموّهة من الصور المُصدَّرة."
+  bundleTypedWarning: "$1 لقطة شاشة تُظهر نصًا كتبته. موّهه قبل المشاركة."
+  bundleTypedWarningPlural: "$1 لقطات شاشة تُظهر نصًا كتبته. موّهها قبل المشاركة."
+videoPlayer:
+  stepCount: "$1 خطوات"
+  previousStep: "الخطوة السابقة"
+  nextStep: "الخطوة التالية"
+  speed: "سرعة التشغيل"
+  mute: "كتم"
+  unmute: "إلغاء الكتم"
+  spoken: "خطوة مقروءة صوتيًا"
+  play: "تشغيل"
+  pause: "إيقاف مؤقت"
+  fullscreen: "ملء الشاشة"
+  exitFullscreen: "الخروج من ملء الشاشة"
+
+exportMenu:
+  docx: DOCX
+  html: HTML
+  markdown: Markdown
+  pdf: PDF
+  gif: GIF
+  video: فيديو
+  cancelProgress: "إلغاء · $1%"
+  bundle: "ملف Mimik"
+
+onboarding:
+  getStarted: البدء
+  blurTitle: "تمويه ذكي"
+  openMimik: فتح Mimik
+  letterHello: "أمر آخر 👋"
+  letterNote: "ملاحظة من الفريق 👋"
+  letterThanks: "علينا أن نقولها: $1 خلال الأسبوعين الماضيين، ارتفعت نجوم Mimik على GitHub بشكل هائل، وكل ذلك بفضلك. لقد شاركته مع أصدقائك وزملائك ومجتمعاتك، وقد أذهلنا ذلك."
+  letterThankYou: "شكرًا لك."
+  letterWorld: "أجمل ما في بناء Mimik هو رؤية كيف يستخدمه الناس في جميع أنحاء العالم. نأمل أن يواصل توفير وقتك ومالك وإبقاء بياناتك في مكانها الصحيح: معك. لديك فكرة أو طلب ميزة أو ملاحظات؟ $1. نقرأ كل واحدة منها."
+  letterSayHi: "تعال وألقِ التحية على GitHub"
+  letterNewsTitle: "🚀 خبر كبير: وصل Mimik Desktop!"
+  letterNewsBody: "كل ما تحبه في إضافة Mimik، الآن على سطح مكتبك مباشرة."
+  letterNewsAction: "تنزيل Mimik Desktop"
+  letterPromiseTitle: "أولاً، وعد"
+  letterPromise: "سيبقى Mimik مجانيًا دائمًا وبترخيص MIT. لا شروط خفية ولا جدران دفع لاحقًا. هذا وعدنا لك وللمجتمع الرائع الذي ينمو حوله."
+  letterAskTitle: "وطلب صغير 🙏"
+  letterAskIntro: "أنت سبب نمو Mimik، فاستمر من فضلك:"
+  letterAskWrite: "اكتب عنه في مدونتك أو نشرتك البريدية أو حساباتك على مواقع التواصل (خاصةً Reddit، فنحن نحب Reddit!)"
+  letterAskVideo: "اصنع درسًا تعليميًا أو جولة تعريفية على YouTube"
+  letterAskFriend: "أخبر صديقًا أو زميلًا سيحبه"
+  letterSponsor: "كل مقال وفيديو وإشادة يساعد المزيد من الناس على العثور على Mimik، ونحن نلاحظها جميعًا ونحبها. هل تريد أن تذهب أبعد؟ يمكنك $1. كل دعم، كبيرًا كان أو صغيرًا، يساعد على ازدهار المشروع."
+  letterSponsorLink: "رعاية Mimik على GitHub"
+  letterSignoff: "بكل الحب،"
+  letterTeam: "فريق Westpoint ❤️"
+  helloTitle: "شكرًا لتثبيت Mimik!"
+  helloMessage: "أنجز مهمة مرة واحدة كما تفعل عادةً، وسيحوّل Mimik كل نقرة إلى خطوة مع لقطة شاشة. لنُعدّه الآن، فالأمر يستغرق دقيقة."
+  chipDevice: "يعمل على جهازك"
+  chipAccount: "بدون حساب"
+  chipFree: "مجاني وبترخيص MIT"
+  loginWelcome: "مرحبًا بعودتك"
+  loginReady: "Mimik جاهز"
+  writeTitle: "كيف تريد أن يكتب Mimik خطواتك؟"
+  writeMessage: "تتحول كل نقرة إلى خطوة مع لقطة شاشة. اختر كيفية كتابة نصها. يمكنك تغيير هذا في أي وقت من الإعدادات."
+  basicTitle: "عناوين أساسية"
+  basicMessage: "عناوين واضحة مما نقرت عليه. تعمل فورًا دون أي إعداد."
+  basicBest: "الأفضل لتجربة Mimik الآن"
+  basicExample: "انقر على \"الفوترة\""
+  aiChoiceTitle: "أوصاف بالذكاء الاصطناعي"
+  aiChoiceMessage: "جمل كاملة من مزوّد الذكاء الاصطناعي الخاص بك، باستخدام مفتاحك. ويتيح أيضًا السرد الصوتي."
+  aiChoiceMessageNoVoice: "جمل كاملة من مزوّد الذكاء الاصطناعي الخاص بك، باستخدام مفتاحك."
+  aiBest: "الأفضل للأدلة التي تشاركها"
+  aiExample: "افتح «الفوترة» لعرض فواتيرك وباقتك"
+  exampleMeta: "الخطوة 2 · الفوترة"
+  recordTitle: "أين تريد وضع أزرار التحكم في التسجيل؟"
+  recordMessage: "تبقى أزرار الإنهاء والإيقاف المؤقت وآخر خطوة في متناولك أثناء التسجيل. يمكنك تغيير هذا في أي وقت من الإعدادات."
+  panelMessage: "لوحة بجانب الصفحة تحتوي على أزرارك وخطواتك. تُفتح عند النقر على أيقونة Mimik."
+  panelBest: "الأفضل على شاشة عريضة"
+  cardMessage: "بطاقة صغيرة تطفو فوق الصفحة، لذا تحتفظ الصفحة بعرضها الكامل. انقر على أيقونة Mimik لإظهارها."
+  cardBest: "الأفضل على حاسوب محمول"
+  keyPrivacy: "يبقى مفتاحك على هذا الجهاز ولا يُرسَل إلا إلى المزوّد الذي تختاره."
+  voiceToggleTitle: "السرد الصوتي"
+  voiceToggleHint: "قل ما تفعله، وسيرفقه Mimik بالخطوة التالية."
+  voiceNeedsKey: "يستخدم السرد OpenAI أو Groq لتحويل الكلام إلى نص. أضف مفتاحًا لأحدهما."
+  makeTitle: "خصّصه على ذوقك"
+  makeMessage: "كلها اختيارية. يمكنك تغيير أي منها لاحقًا في الإعدادات."
+  brandTitle: "علامتك التجارية في الملفات المُصدَّرة"
+  brandHint: "شعارك ولونك على كل دليل PDF أو HTML تُصدّره."
+  blurHint: "موّه التفاصيل الحساسة في لقطات الشاشة قبل أن يغادر أي شيء جهازك."
+  readyTitle: "أنت جاهز للالتقاط"
+  readyStepOpen: "افتح Mimik"
+  readyStepStart: "انقر على «بدء الالتقاط»"
+  readyStepClick: "نفّذ مهمتك بالنقر خطوة بخطوة"
+  readyStepGuide: "احصل على دليل خطوة بخطوة"
+  pinHere: "ثبّته هنا"
+  pinCardTitle: "ثبّت Mimik لتصل إليه بسهولة"
+  pinCardMessage: "انقر على أيقونة اللغز بجانب شريط العنوان وثبّت Mimik على شريط أدواتك."
+  pinMenuTitle: "الإضافات"
+  trayTitle: "يوجد Mimik في علبة النظام"
+  trayMessage: "ابدأ التقاطًا من أيقونة Mimik بجانب الساعة، أو اضغط $1 من أي تطبيق."
+  menuBarTitle: "يوجد Mimik في شريط القوائم"
+  menuBarMessage: "ابدأ التقاطًا من أيقونة Mimik في أعلى شاشتك، أو اضغط $1 من أي تطبيق."
+  starCardTitle: "مجاني وبترخيص MIT، للأبد"
+  starCardMessage: "بلا حساب ولا جدران دفع. نجمة على GitHub تساعد الآخرين على العثور على Mimik."
+  demoApp: "Acme Admin"
+  demoTitle: "ادعُ زميل عمل"
+  demoField: "البريد الإلكتروني"
+  demoButton: "إرسال دعوة"
+  demoStepType: "اكتب \"ana@acme.com\" في البريد الإلكتروني"
+  demoStepClick: "انقر على \"إرسال دعوة\""
+  demoPlusStep: "+1 خطوة"
+  demoGuideMeta: "خطوتان · الآن"
+
+steps:
+  pressKey: 'اضغط $1 على "$2"'
+  toggleCheckbox: 'تحديد "$1" أو إلغاء تحديده'
+  select: 'تحديد "$1"'
+  enter: 'أدخل "$1"'
+  toggleSwitch: 'تفعيل "$1" أو تعطيله'
+  clickLink: 'انقر على الرابط "$1"'
+  click: 'انقر على "$1"'
+  clickHere: "انقر هنا"
+  rightClick: 'انقر بزر الماوس الأيمن على "$1"'
+  rightClickHere: "انقر بزر الماوس الأيمن هنا"
+  typeIntoField: 'اكتب في حقل $1 "$2"'
+  typeInto: 'اكتب في "$1"'
+  type: 'اكتب "$1"'
+  typeSecret: "اكتب كلمة المرور"
+  copyFrom: 'انسخ من "$1"'
+  pasteInto: 'الصق في "$1"'
+  cutFrom: 'اقطع من "$1"'
+  drag: 'اسحب "$1"'
+  typeValueInto: 'اكتب "$1" في $2'
+  clearField: "امسح $1"
+  textField: "حقل نصي"
+  navigate: انتقل إلى الصفحة
+  defaultAction: "$1 $2"
+
+export:
+  guideLabel: "دليل"
+  endLabel: "اكتمل الدليل"
+  stepsRange: "الخطوات $1–$2 من $3"
+  stepOf: "الخطوة $1 من $2"
+  madeWith: "صُنع باستخدام Mimik"
+  created: تاريخ الإنشاء
+  source: المصدر
+  step: خطوة
+  steps: خطوات
+  stepLabel: "الخطوة $1"
+  stepsCount: "$1 خطوات"
+  createdLabel: "تاريخ الإنشاء: $1"
+  sourceLabel: "المصدر: $1"
+voice:
+  turnOn: تشغيل السرد الصوتي
+  turnOff: إيقاف السرد الصوتي
+  needsApiKey: "السرد الصوتي يتطلب مفتاح API"
+  pausedWithCapture: السرد الصوتي متوقف مع الالتقاط
+  micStarting: جارٍ تشغيل الميكروفون…
+  micHearing: نستمع إليك
+  micQuiet: لا يوجد صوت
+  nextRecording: السرد الصوتي مفعّل وسيبدأ مع تسجيلك التالي.
+  orderHint: قل ما ستفعله، ثم نفّذه. تُرفق كلماتك بالإجراء التالي.
+  transcribing: جارٍ تحويل سردك إلى نص…
+  transcribingHint: "تُحدَّث أوصاف الخطوات عند الانتهاء."
+  narrated: "أُضيف السرد إلى $1 خطوة."
+  narratedPlural: "أُضيف السرد إلى $1 خطوات."
+  narratedNone: "لم يطابق أي جزء من سردك أي خطوة."
+  narratedUnscored: "لم يُرجع الخادم أي درجات ثقة، لذا لم يُستخدم أي من سردك."
+  guideSafe: "دليلك ولقطات الشاشة لم تتأثر."
+  openSettings: فتح الإعدادات
+  errorPermissionDenied: "تم حظر الوصول إلى الميكروفون."
+  errorNoDevice: "لم يتم العثور على ميكروفون."
+  errorNoAudio: "لم يلتقط الميكروفون أي صوت."
+  errorMissingApiKey: "يتطلب السرد الصوتي مفتاح API لتحويل الكلام إلى نص."
+  errorServerNotReady: "السرد الصوتي يتطلب عنوان خادم يستخدم بروتوكول OpenAI."
+  errorStreamEnded: "انقطع الميكروفون في منتصف التسجيل."
+  errorNotRecording: "لم يكن السرد الصوتي قيد التشغيل."
+  errorAlreadyRecording: "كان السرد الصوتي قيد التشغيل بالفعل."
+  errorUnsupported: لا يمكن لهذا المتصفح تسجيل السرد الصوتي.
+  errorUnknown: "توقف السرد الصوتي بشكل غير متوقع."
+
+micPermission:
+  title: السماح بالوصول إلى الميكروفون
+  checkingMessage: "جارٍ التحقق من الوصول إلى الميكروفون…"
+  promptingMessage: "اختر «السماح» في نافذة الإذن في المتصفح. ستُغلق علامة التبويب هذه تلقائيًا."
+  grantedTitle: الميكروفون جاهز
+  grantedMessage: "جارٍ إعادتك."
+  deniedTitle: تم حظر الوصول إلى الميكروفون
+  deniedMessage: "انقر على الأيقونة يسار شريط العنوان، اضبط الميكروفون على السماح، ثم أعد المحاولة."
+  retry: إعادة المحاولة
+  privacy: "يُرسَل الصوت إلى مزوّد التحويل النصي. لا يخزّنه Mimik أبدًا."
+
+aiStatus:
+  rejected: "رفض $1 مفتاح API الخاص بك."
+  noCredits: "لا يوجد رصيد في حسابك على $1."
+  rateLimited: "$1 يحدّ من معدل طلبات Mimik."
+  modelInvalid: "$1 لا يوفّر هذا النموذج لحسابك."
+  quota: "كان هذا الطلب كبيرًا جدًا لهذا النموذج."
+  network: "تعذّر على Mimik الوصول إلى $1."
+  unknown: "رفض $1 الطلب."
+  actionCheckKey: "تحقق من مفتاحك في الإعدادات."
+  actionAddCredits: "أضف رصيدًا، ثم تحقق من المفتاح مرة أخرى."
+  actionWait: "انتظر لحظة قبل تسجيل المزيد."
+  actionPickModel: "اختر نموذجًا آخر في الإعدادات."
+  actionConnection: "تحقق من اتصالك."
+
+stepSource:
+  ai: "الذكاء الاصطناعي"
+  voice: "الصوت"
+  basic: "أساسي"
+  edited: "مُعدّل"
+  hint: "مصدر هذا الوصف"
+
+import:
+  title: "استيراد الدليل"
+  dialogDescription: "راجع ملف الدليل قبل إضافته إلى مكتبتك"
+  button: "استيراد"
+  dropHere: "أفلت ملف .mimik للاستيراد"
+  reading: "جارٍ قراءة الملف"
+  confirm: "إضافة إلى المكتبة"
+  cancel: "إلغاء"
+  guideMeHint: "سُجّل على $1. لا تعمل ميزة «أرشدني» إلا على هذا الموقع."
+  noteRedacted: "أزال المؤلف المناطق المُموّهة ولا يمكن استعادتها."
+  noteInputs: "لم يُدرَج النص المُدخَل في الحقول."
+  noteUrls: "قُصّرت الروابط إلى عنوان الصفحة."
+  noteUrlsOrigin: "قُصّرت الروابط إلى عنوان الموقع."
+  errorUnreadable: "تعذّر فتح هذا الملف. قد يكون تالفًا أو غير مكتمل."
+  errorNotABundle: "هذا ليس ملف Mimik. اختر ملفًا مُصدَّرًا من Mimik."
+  errorVersion: "أُنشئ هذا الملف بإصدار أحدث من Mimik. حدّث Mimik، ثم أعد المحاولة."
+  errorEmpty: "لا يحتوي هذا الملف على أي خطوات."
+  errorFailed: "تعذّر حفظ الدليل في مكتبتك. حاول استيراده مرة أخرى."
+transcript:
+  title: النص المحوّل
+  empty: لم يُسرد أي شيء في هذا التسجيل.
+  loadError: تعذّر تحميل النص المحوّل. أعد المحاولة.
+  filterAll: "الكل ($1)"
+  filterUnused: "غير مستخدم ($1)"
+  privacyNote: "يُحفظ على هذا الجهاز فقط. لا يُدرَج في الأدلة المُصدَّرة، ويُحذف مع الدليل."
+  usedInStep: "الخطوة $1"
+  readOnlyHint: فعّل التعديل في الشريط العلوي لإضافة هذه الأسطر إلى خطوة.
+  notUsed: غير مستخدم
+  filteredOut: مستبعد بالتصفية
+  addToStep: "إضافة إلى الخطوة $1"
+  copyAll: نسخ الكل
+  download: تنزيل
+  delete: حذف النص المحوّل
+  confirmDelete: "هل تريد حذف هذا النص المحوّل؟ لا يمكن التراجع عن هذا الإجراء."
+
+stepKind:
+  click: "نقر"
+  type: "إدخال"
+  key: "مفتاح"
+  navigate: "صفحة"
+  note: "ملاحظة"
+outline:
+  title: المحتويات
+  untitledStep: خطوة بدون عنوان
+  moreSelected: "+$1"
+  instructions: اضغط مفتاح المسافة لالتقاط خطوة. استخدم مفاتيح الأسهم لنقلها، والمسافة لإفلاتها، أو Escape للإلغاء.
+  pickedUp: "تم التقاط $1"
+  movedOver: "نُقل $1 فوق $2"
+  droppedOver: "أُفلت $1 فوق $2"
+  dropped: "أُفلت $1"
+  cancelled: "تم إلغاء نقل $1"
+  selected: محدد

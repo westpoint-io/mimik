@@ -9,6 +9,7 @@ import 'dayjs/locale/ru';
 import 'dayjs/locale/ja';
 import 'dayjs/locale/ko';
 import 'dayjs/locale/zh-tw';
+import 'dayjs/locale/ar';
 import { i18n } from '@mimik/core/env';
 
 dayjs.extend(relativeTime);
@@ -25,6 +26,7 @@ const DAYJS_LOCALE_MAP: Record<string, string> = {
   ja: 'ja',
   ko: 'ko',
   'zh-TW': 'zh-tw',
+  ar: 'ar',
 };
 
 export function getDayjsLocale(): string | undefined {
