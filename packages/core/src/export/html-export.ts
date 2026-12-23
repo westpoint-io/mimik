@@ -111,7 +111,7 @@ export async function exportGuideAsHTML(
       <section data-step="${number}" style="display:flex;gap:8mm;margin-bottom:13mm;">
         <div style="flex:0 0 22mm;font-size:34px;font-weight:700;color:${accent};line-height:.9;">${stepNumber}</div>
         <div style="flex:1;min-width:0;border-top:1px solid #1E1B4B;padding-top:6px;">
-          <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;">${titleHtml(step)}${
+          <p style="margin:0;font-size:17px;font-weight:700;line-height:1.45;color:#1E1B4B;overflow-wrap:anywhere;white-space:pre-wrap;">${titleHtml(step)}${
             urlHtml ? `<span style="color:#6B7280;font-weight:400;"> &nbsp;·&nbsp; </span>${urlHtml}` : ''
           }</p>
           ${imgHtml}
