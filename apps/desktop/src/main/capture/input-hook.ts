@@ -23,8 +23,7 @@ export interface KeyAction {
 export type InputAction = PointerAction | KeyAction;
 
 export type InputHookStart =
-  | { ok: true }
-  | { ok: false; reason: 'unsupported-session' | 'unavailable'; detail: string };
+  { ok: true } | { ok: false; reason: 'unsupported-session' | 'unavailable'; detail: string };
 
 const macTap: { started: boolean; listener: ((action: InputAction) => void) | null } = {
   started: false,

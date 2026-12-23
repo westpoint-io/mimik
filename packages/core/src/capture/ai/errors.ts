@@ -2,13 +2,7 @@ import { i18n } from '@/core/env';
 import { findProvider } from './models';
 
 export type AiFailureReason =
-  | 'rejected'
-  | 'no-credits'
-  | 'rate-limited'
-  | 'model-invalid'
-  | 'quota'
-  | 'network'
-  | 'unknown';
+  'rejected' | 'no-credits' | 'rate-limited' | 'model-invalid' | 'quota' | 'network' | 'unknown';
 
 export interface AiFailureUpdate {
   reason: AiFailureReason;
