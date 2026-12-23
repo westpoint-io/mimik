@@ -382,6 +382,9 @@ confirmDelete:
 editor:
   guideHost: 网站地址
   guideHostInvalid: "请输入网址，例如 https://example.com"
+  editStepLink: "编辑链接"
+  editStepLinkHint: "此步骤所在的页面。导出内容会链接到该页面，“引导我”进行到此步骤时会打开它。"
+  editStepLinkInvalid: "请输入网址或路径，例如 /orders"
   backToLibrary: 返回资料库
   openInDashboard: 打开
   openInDashboardHint: 在仪表盘中打开以编辑或导出
