@@ -10,6 +10,8 @@
 
 Click record, do the thing, get a polished guide with annotated screenshots. Narrate it as you go, edit it after, then replay or export.
 
+> **New:** Mimik now ships an optional local **MCP server** — connect your AI agent or MCP client to your exported guides and let it list, search, read and screenshot them. See [MCP server](#-mcp-server-optional) below and the [connection guide](apps/mcp-server/CONNECT.md).
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
@@ -41,6 +43,7 @@ Click record, do the thing, get a polished guide with annotated screenshots. Nar
   - [🔊 Video voice-over (optional)](#-video-voice-over-optional)
   - [📤 Multi-format export](#-multi-format-export)
   - [📦 Share a guide](#-share-a-guide)
+  - [🧩 MCP server (optional)](#-mcp-server-optional)
 - [🔐 Privacy & storage](#-privacy--storage)
 - [🤝 Contributing](#-contributing)
 - [⭐ Star History](#-star-history)
@@ -267,6 +270,22 @@ for anything sensitive that the camera caught.
 
 To import, open the dashboard and click **Import**, or drop a `.mimik` file onto your
 library. You'll see what the sender removed before anything is added.
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 MCP server (optional)
+
+The standalone MCP server in [`apps/mcp-server`](apps/mcp-server/README.md) exposes your exported
+`.mimik` files to AI clients (Claude Desktop, Cursor, ...) over local stdio. Your assistant can
+list and search your guides, read a guide or step in full, and fetch step screenshots — read-only,
+with typed values never included. Point it at a folder of exported guides and ask questions about
+your own documentation. See the
+[connection guide](apps/mcp-server/CONNECT.md) for per-client setup (Claude Desktop, Claude Code,
+Cursor, VS Code, Windsurf, or your own agent code) and ready-to-copy config examples.
 
 <div align="right">
 

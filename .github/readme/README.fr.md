@@ -10,6 +10,8 @@
 
 Clique sur enregistrer, fais ce que tu as à faire, et récupère un guide soigné avec des captures annotées. Modifie, rejoue ou exporte.
 
+> **Nouveau:** Mimik inclut désormais un **serveur MCP** local facultatif : connectez votre agent IA ou client MCP à vos guides exportés et laissez-le les lister, les rechercher, les lire et récupérer leurs captures d'écran. Voir [Serveur MCP](#-serveur-mcp-optionnel) ci-dessous et le [guide de connexion](../../apps/mcp-server/CONNECT.md).
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
@@ -40,6 +42,7 @@ Clique sur enregistrer, fais ce que tu as à faire, et récupère un guide soign
   - [✏️ Éditeur de guides](#️-éditeur-de-guides)
   - [🔊 Voix off de la vidéo (option)](#-voix-off-de-la-vidéo-option)
   - [📤 Export multi-format](#-export-multi-format)
+  - [🧩 Serveur MCP (optionnel)](#-serveur-mcp-optionnel)
 - [🔐 Confidentialité et stockage](#-confidentialité-et-stockage)
 - [🤝 Contribuer](#-contribuer)
 - [📜 Licence](#-licence)
@@ -233,6 +236,16 @@ Partage tes guides dans le format qui colle à ton flux :
 Tous les exports sont générés côté client. Rien ne passe par un serveur.
 
 https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 Serveur MCP (optionnel)
+
+Le serveur MCP autonome de [`apps/mcp-server`](../../apps/mcp-server/README.md) expose vos fichiers `.mimik` exportés aux clients IA (Claude Desktop, Cursor, ...) via stdio local. Votre assistant peut lister et rechercher vos guides, lire un guide ou une étape en entier et récupérer les captures d'écran des étapes, en lecture seule et sans jamais inclure les valeurs saisies. Pointez-le sur un dossier de guides exportés et posez des questions sur votre propre documentation. Voir le [guide de connexion](../../apps/mcp-server/CONNECT.md) pour la configuration par client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf ou votre propre code d'agent) et des exemples de configuration prêts à copier.
 
 <div align="right">
 

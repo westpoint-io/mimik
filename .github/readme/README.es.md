@@ -10,6 +10,8 @@
 
 Le das a grabar, haces lo tuyo, y obtienes una guía pulida con capturas anotadas. Edítala, reprodúcela o expórtala.
 
+> **Nuevo:** Mimik ahora incluye un **servidor MCP** local opcional: conecta tu agente de IA o cliente MCP a tus guías exportadas y deja que las enumere, busque, lea y obtenga sus capturas de pantalla. Consulta [Servidor MCP](#-servidor-mcp-opcional) más abajo y la [guía de conexión](../../apps/mcp-server/CONNECT.md).
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
@@ -40,6 +42,7 @@ Le das a grabar, haces lo tuyo, y obtienes una guía pulida con capturas anotada
   - [✏️ Editor de guías](#️-editor-de-guías)
   - [🔊 Voz en off del vídeo (opcional)](#-voz-en-off-del-vídeo-opcional)
   - [📤 Exportación multi-formato](#-exportación-multi-formato)
+  - [🧩 Servidor MCP (opcional)](#-servidor-mcp-opcional)
 - [🔐 Privacidad y almacenamiento](#-privacidad-y-almacenamiento)
 - [🤝 Contribuir](#-contribuir)
 - [📜 Licencia](#-licencia)
@@ -233,6 +236,16 @@ Comparte tus guías en el formato que mejor encaje con tu flujo:
 Todas las exportaciones se generan del lado del cliente. Nada pasa por un servidor.
 
 https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 Servidor MCP (opcional)
+
+El servidor MCP independiente de [`apps/mcp-server`](../../apps/mcp-server/README.md) expone tus archivos `.mimik` exportados a clientes de IA (Claude Desktop, Cursor, ...) mediante stdio local. Tu asistente puede enumerar y buscar tus guías, leer una guía o un paso completo y obtener capturas de pantalla de los pasos, en modo de solo lectura y sin incluir nunca los valores escritos. Apúntalo a una carpeta de guías exportadas y haz preguntas sobre tu propia documentación. Consulta la [guía de conexión](../../apps/mcp-server/CONNECT.md) para la configuración por cliente (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf o tu propio código de agente) y ejemplos de configuración listos para copiar.
 
 <div align="right">
 

@@ -3,7 +3,8 @@
 Mimik records a workflow and turns each action into a step: a screenshot, the element acted on and
 a description. The guide can then be edited, replayed on a live page (Guide Me) or exported. There
 are two surfaces with one codebase, a Chrome extension and an Electron desktop app for Windows and
-macOS.
+macOS. A third, standalone surface, `apps/mcp-server`, is a local read-only MCP server over
+exported `.mimik` files.
 
 Everything runs on the user's machine. There is no backend, account or telemetry. AI is optional
 and uses the user's own key. Never add a request that sends user data anywhere except the provider
@@ -14,6 +15,7 @@ the user chose.
 ```
 apps/extension/src/       the extension (WXT): entrypoints, capture, blur, guideme, lib, ui
 apps/desktop/src/         Electron: main, preload, renderer
+apps/mcp-server/src/      MCP server (stdio): serves exported .mimik files as tools and resources
 packages/core/src/        logic both surfaces share: capture, guides, export, screenshot, blur, i18n
 packages/ui/src/          React both surfaces share, grouped by feature
 packages/locales/         the translations both surfaces read
@@ -21,7 +23,7 @@ packages/capture-native/  Rust napi addon: accessibility lookup and key labels o
 scripts/                  repository checks run by pnpm lint
 ```
 
-`apps/extension`, `apps/desktop`, `packages/core` and `packages/capture-native` each have their own `AGENTS.md`.
+`apps/extension`, `apps/desktop`, `apps/mcp-server`, `packages/core` and `packages/capture-native` each have their own `AGENTS.md`.
 Read it before working there.
 
 ## Commands
@@ -31,6 +33,7 @@ pnpm dev                     extension, hot reload (pnpm dev:firefox for Firefox
 pnpm build                   extension build
 pnpm dev:desktop             desktop app
 pnpm pack:desktop            unpacked desktop app in apps/desktop/dist
+pnpm build:mcp               MCP server bundle in apps/mcp-server/dist
 pnpm test                    vitest, all packages
 pnpm lint                    biome, the repository checks, jscpd and knip
 pnpm size                    extension bundle sizes, after pnpm build
@@ -79,6 +82,8 @@ capture code in core, also run the desktop checks (under `xvfb-run` on Linux).
   - A narration transcript never goes into an export or a `.mimik` file.
   - A password value is never read or stored.
   - A screenshot leaving the app goes through the renderer, so blur is burned in.
+  - The MCP server is read-only and local (stdio): it serves only exported `.mimik` files from
+    the directory it is pointed at, never returns typed input values, and never logs to stdout.
 
 ## Intentional differences
 
