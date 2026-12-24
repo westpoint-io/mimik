@@ -15,6 +15,7 @@
       "packages/ui/src/**/*.tsx",
       "apps/desktop/src/**/*.ts",
       "apps/desktop/src/**/*.tsx",
+      "apps/mcp-server/src/**/*.ts",
       "scripts/**/*.mjs",
       "*.json"
     ]

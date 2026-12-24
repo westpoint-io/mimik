@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "mimik": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/absolute/path/to/mimik/apps/mcp-server/dist/index.js",
+        "/absolute/path/to/your-guides"
+      ]
+    }
+  }
+}
