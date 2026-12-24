@@ -58,6 +58,12 @@ Requires Node.js 22 or newer.
 The guides directory can also be given with `--dir <path>` / `--dir=<path>` or the
 `MIMIK_GUIDES_DIR` environment variable. Run with `--help` for the short version.
 
+## Connecting your AI agent
+
+Step-by-step connection guides for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf,
+the MCP Inspector and custom agent code — with ready-to-copy config files — live in
+[CONNECT.md](./CONNECT.md), with examples in [`examples/`](./examples/).
+
 ## Privacy
 
 - The server reads only the folder it is pointed at, and only `.mimik` files inside it.

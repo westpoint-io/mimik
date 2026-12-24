@@ -281,7 +281,9 @@ The standalone MCP server in [`apps/mcp-server`](apps/mcp-server/README.md) expo
 `.mimik` files to AI clients (Claude Desktop, Cursor, ...) over local stdio. Your assistant can
 list and search your guides, read a guide or step in full, and fetch step screenshots — read-only,
 with typed values never included. Point it at a folder of exported guides and ask questions about
-your own documentation.
+your own documentation. See the
+[connection guide](apps/mcp-server/CONNECT.md) for per-client setup (Claude Desktop, Claude Code,
+Cursor, VS Code, Windsurf, or your own agent code) and ready-to-copy config examples.
 
 <div align="right">
 
