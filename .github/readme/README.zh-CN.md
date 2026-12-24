@@ -10,6 +10,8 @@
 
 点击录制，完成你的操作，Mimik 会生成一份带标注截图的精美指南。你可以边录边讲解，录完后编辑，然后 replay 或导出。
 
+> **新功能:** Mimik 现已附带一个可选的本地 **MCP 服务器**：将你的 AI 智能体或 MCP 客户端连接到导出的指南，即可列出、搜索、阅读这些指南并获取步骤截图。详见下方 [MCP 服务器](#-mcp-服务器可选) 及 [连接指南](../../apps/mcp-server/CONNECT.md)。
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
@@ -40,6 +42,7 @@
   - [✏️ 指南编辑器](#️-指南编辑器)
   - [🔊 视频配音（可选）](#-视频配音可选)
   - [📤 多格式导出](#-多格式导出)
+  - [🧩 MCP 服务器（可选）](#-mcp-服务器可选)
 - [🔐 隐私与存储](#-隐私与存储)
 - [🤝 贡献](#-贡献)
 - [📜 许可证](#-许可证)
@@ -223,6 +226,16 @@ https://github.com/user-attachments/assets/e82132e4-caf1-49db-9077-d6eade210a89
 所有导出都在客户端生成。没有任何内容经过服务器。
 
 https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 MCP 服务器（可选）
+
+[`apps/mcp-server`](../../apps/mcp-server/README.md) 中的独立 MCP 服务器通过本地 stdio 将你导出的 `.mimik` 文件提供给 AI 客户端（Claude Desktop、Cursor 等）。你的助手可以列出和搜索指南、完整阅读某个指南或步骤，并获取步骤截图——只读，且绝不包含你输入过的值。将其指向存放导出指南的文件夹，即可向你的文档提问。各客户端的设置方法（Claude Desktop、Claude Code、Cursor、VS Code、Windsurf 或你自己的智能体代码）以及可直接复制的配置示例，请参阅 [连接指南](../../apps/mcp-server/CONNECT.md)。
 
 <div align="right">
 

@@ -10,6 +10,8 @@
 
 Clica em gravar, faz o que precisa, e recebe um guia caprichado com capturas de tela anotadas. Edita, reproduz ou exporta.
 
+> **Novo:** O Mimik agora inclui um **servidor MCP** local opcional: conecte seu agente de IA ou cliente MCP aos seus guias exportados e deixe-o listar, pesquisar, ler e buscar capturas de tela deles. Veja [Servidor MCP](#-servidor-mcp-opcional) abaixo e o [guia de conexão](../../apps/mcp-server/CONNECT.md).
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
@@ -40,6 +42,7 @@ Clica em gravar, faz o que precisa, e recebe um guia caprichado com capturas de 
   - [✏️ Editor de guias](#️-editor-de-guias)
   - [🔊 Narração do vídeo (opcional)](#-narração-do-vídeo-opcional)
   - [📤 Exportação multi-formato](#-exportação-multi-formato)
+  - [🧩 Servidor MCP (opcional)](#-servidor-mcp-opcional)
 - [🔐 Privacidade e armazenamento](#-privacidade-e-armazenamento)
 - [🤝 Contribuir](#-contribuir)
 - [📜 Licença](#-licença)
@@ -232,6 +235,16 @@ Compartilha os guias no formato que melhor cabe no teu fluxo:
 Todas as exportações são geradas no cliente. Nada passa por servidor.
 
 https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 Servidor MCP (opcional)
+
+O servidor MCP independente em [`apps/mcp-server`](../../apps/mcp-server/README.md) expõe seus arquivos `.mimik` exportados para clientes de IA (Claude Desktop, Cursor, ...) via stdio local. Seu assistente pode listar e pesquisar seus guias, ler um guia ou etapa completa e buscar capturas de tela das etapas, somente leitura e sem nunca incluir os valores digitados. Aponte-o para uma pasta de guias exportados e faça perguntas sobre sua própria documentação. Veja o [guia de conexão](../../apps/mcp-server/CONNECT.md) para a configuração por cliente (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf ou seu próprio código de agente) e exemplos de configuração prontos para copiar.
 
 <div align="right">
 

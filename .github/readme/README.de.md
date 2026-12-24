@@ -10,6 +10,8 @@
 
 Auf Aufnahme drücken, die Sache einmal machen, und du bekommst eine saubere Anleitung mit beschrifteten Screenshots. Sprich sie ein, bearbeite sie danach, dann abspielen oder exportieren.
 
+> **Neu:** Mimik hat jetzt einen optionalen lokalen **MCP-Server** — verbinde deinen KI-Agenten oder MCP-Client mit deinen exportierten Anleitungen und lass ihn sie auflisten, durchsuchen, lesen und Screenshots davon abrufen. Siehe [MCP-Server](#-mcp-server-optional) unten und die [Verbindungsanleitung](../../apps/mcp-server/CONNECT.md).
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
@@ -41,6 +43,7 @@ Auf Aufnahme drücken, die Sache einmal machen, und du bekommst eine saubere Anl
   - [🔊 Video-Vertonung (optional)](#-video-vertonung-optional)
   - [📤 Export in viele Formate](#-export-in-viele-formate)
   - [📦 Eine Anleitung teilen](#-eine-anleitung-teilen)
+  - [🧩 MCP-Server (optional)](#-mcp-server-optional)
 - [🔐 Datenschutz & Speicherung](#-datenschutz--speicherung)
 - [🤝 Mitmachen](#-mitmachen)
 - [📜 Lizenz](#-lizenz)
@@ -269,6 +272,16 @@ für alles Sensible, das die Kamera erwischt hat.
 
 Zum Importieren öffne das Dashboard und klick auf **Importieren**, oder zieh eine `.mimik`-Datei
 auf deine Bibliothek. Du siehst, was der Absender entfernt hat, bevor etwas hinzugefügt wird.
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 MCP-Server (optional)
+
+Der eigenständige MCP-Server in [`apps/mcp-server`](../../apps/mcp-server/README.md) stellt deine exportierten `.mimik`-Dateien AI-Clients (Claude Desktop, Cursor, ...) über lokales stdio bereit. Dein Assistent kann deine Anleitungen auflisten und durchsuchen, eine Anleitung oder einen Schritt vollständig lesen und Schritt-Screenshots abrufen — schreibgeschützt und ohne jemals eingegebene Werte. Zeige ihn auf einen Ordner mit exportierten Anleitungen und stelle Fragen zu deiner eigenen Dokumentation. Die [Verbindungsanleitung](../../apps/mcp-server/CONNECT.md) erklärt die Einrichtung pro Client (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf oder dein eigener Agenten-Code) und enthält kopierfertige Konfigurationsbeispiele.
 
 <div align="right">
 

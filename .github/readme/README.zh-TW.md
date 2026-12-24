@@ -10,6 +10,8 @@
 
 按下錄製，把事情做一次，就能得到一份帶註解螢幕截圖的完整指南。邊做邊講，事後再編輯，然後重播或匯出。
 
+> **新功能:** Mimik 現已附帶一個選用的本機 **MCP 伺服器**：將你的 AI 智能體或 MCP 用戶端連接到匯出的指南，即可列出、搜尋、閱讀這些指南並取得步驟截圖。詳見下方 [MCP 伺服器](#-mcp-伺服器選用) 及 [連線指南](../../apps/mcp-server/CONNECT.md)。
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
@@ -41,6 +43,7 @@
   - [🔊 影片配音（選用）](#-影片配音選用)
   - [📤 多格式匯出](#-多格式匯出)
   - [📦 分享指南](#-分享指南)
+  - [🧩 MCP 伺服器（選用）](#-mcp-伺服器選用)
 - [🔐 隱私與儲存](#-隱私與儲存)
 - [🤝 參與貢獻](#-參與貢獻)
 - [📜 授權](#-授權)
@@ -258,6 +261,16 @@ https://github.com/user-attachments/assets/2a91221b-0f77-484d-9a47-74938a4ee585
 
 要匯入的話，打開儀表板點**匯入**，或把 `.mimik` 檔拖到你的指南庫上。在任何東西被加進來之前，
 你會先看到寄送者移除了哪些內容。
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 MCP 伺服器（選用）
+
+[`apps/mcp-server`](../../apps/mcp-server/README.md) 中的獨立 MCP 伺服器透過本機 stdio 將你匯出的 `.mimik` 檔案提供給 AI 用戶端（Claude Desktop、Cursor 等）。你的助理可以列出和搜尋指南、完整閱讀某個指南或步驟，並取得步驟截圖——唯讀，且絕不包含你輸入過的值。將其指向存放匯出指南的資料夾，即可向你的文件提問。各用戶端的設定方法（Claude Desktop、Claude Code、Cursor、VS Code、Windsurf 或你自己的智能體程式碼）以及可直接複製的設定範例，請參閱 [連線指南](../../apps/mcp-server/CONNECT.md)。
 
 <div align="right">
 
