@@ -3,7 +3,7 @@ import { CALLOUT_VARIANTS, calloutAccent, DEFAULT_CALLOUT_COLOR, variantLabel } 
 import { updateCallout } from '@mimik/core/guides/service';
 import type { CalloutVariant, Step } from '@mimik/core/guides/types';
 import { Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from '../../common/components/ConfirmDialog';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip';
 
@@ -18,10 +18,15 @@ interface BlockCardProps {
 export function BlockCard({ step, onDescriptionChange, onDelete, onChanged, readOnly }: BlockCardProps) {
   const [description, setDescription] = useState(step.description);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     setDescription(step.description);
   }, [step.description]);
+
+  useEffect(() => {
+    if (!readOnly && step.description === '') textareaRef.current?.focus();
+  }, [readOnly, step.description]);
 
   const isHeading = step.blockType === 'heading';
   const accent = calloutAccent(step);
@@ -35,6 +40,14 @@ export function BlockCard({ step, onDescriptionChange, onDelete, onChanged, read
   const pickColor = async (color: string) => {
     await updateCallout(step.id, 'custom', color);
     onChanged?.();
+  };
+
+  const handleDescriptionBlur = () => {
+    if (description.trim() === '') {
+      onDelete?.(step.id);
+      return;
+    }
+    if (description !== step.description) onDescriptionChange?.(step.id, description);
   };
 
   const textClass = isHeading
@@ -59,6 +72,7 @@ export function BlockCard({ step, onDescriptionChange, onDelete, onChanged, read
             value={description}
             rows={1}
             ref={(el) => {
+              textareaRef.current = el;
               if (el) {
                 el.style.height = '0';
                 el.style.height = `${el.scrollHeight}px`;
@@ -69,9 +83,7 @@ export function BlockCard({ step, onDescriptionChange, onDelete, onChanged, read
               e.target.style.height = '0';
               e.target.style.height = `${e.target.scrollHeight}px`;
             }}
-            onBlur={() => {
-              if (description !== step.description) onDescriptionChange?.(step.id, description);
-            }}
+            onBlur={handleDescriptionBlur}
             placeholder={isHeading ? i18n.t('blocks.headingPlaceholder') : i18n.t('blocks.calloutPlaceholder')}
           />
         )}
