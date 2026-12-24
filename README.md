@@ -41,6 +41,7 @@ Click record, do the thing, get a polished guide with annotated screenshots. Nar
   - [🔊 Video voice-over (optional)](#-video-voice-over-optional)
   - [📤 Multi-format export](#-multi-format-export)
   - [📦 Share a guide](#-share-a-guide)
+  - [🧩 MCP server (optional)](#-mcp-server-optional)
 - [🔐 Privacy & storage](#-privacy--storage)
 - [🤝 Contributing](#-contributing)
 - [⭐ Star History](#-star-history)
@@ -267,6 +268,20 @@ for anything sensitive that the camera caught.
 
 To import, open the dashboard and click **Import**, or drop a `.mimik` file onto your
 library. You'll see what the sender removed before anything is added.
+
+<div align="right">
+
+[![Back to top][back-to-top]](#readme-top)
+
+</div>
+
+### 🧩 MCP server (optional)
+
+The standalone MCP server in [`apps/mcp-server`](apps/mcp-server/README.md) exposes your exported
+`.mimik` files to AI clients (Claude Desktop, Cursor, ...) over local stdio. Your assistant can
+list and search your guides, read a guide or step in full, and fetch step screenshots — read-only,
+with typed values never included. Point it at a folder of exported guides and ask questions about
+your own documentation.
 
 <div align="right">
 
