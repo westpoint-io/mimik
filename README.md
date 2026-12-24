@@ -10,6 +10,8 @@
 
 Click record, do the thing, get a polished guide with annotated screenshots. Narrate it as you go, edit it after, then replay or export.
 
+> **New:** Mimik now ships an optional local **MCP server** — connect your AI agent or MCP client to your exported guides and let it list, search, read and screenshot them. See [MCP server](#-mcp-server-optional) below and the [connection guide](apps/mcp-server/CONNECT.md).
+
 <!-- SHIELD GROUP -->
 
 [![License][license-shield]][license-link]
