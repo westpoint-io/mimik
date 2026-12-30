@@ -8,13 +8,13 @@
     "./*": "./src/*"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^3.0.148",
-    "@ai-sdk/openai": "^3.0.149",
+    "@ai-sdk/anthropic": "^3.0.150",
+    "@ai-sdk/openai": "^3.0.150",
     "@fontsource/poppins": "^5.3.1",
-    "ai": "^6.0.348",
+    "ai": "^6.0.352",
     "css-selector-generator": "^3.9.5",
     "dexie": "^4.4.7",
-    "docx": "^9.17.0",
+    "docx": "^9.19.0",
     "fflate": "^0.8.4",
     "gifenc": "^1.0.3",
     "jspdf": "^4.2.1",

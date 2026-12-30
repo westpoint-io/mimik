@@ -23,8 +23,8 @@
     "dexie": "^4.4.7",
     "electron-updater": "^6.8.11",
     "get-windows": "^9.3.0",
-    "lucide-react": "^1.93.0",
-    "node-screenshots": "^0.2.8",
+    "lucide-react": "^1.96.0",
+    "node-screenshots": "^0.2.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "uiohook-napi": "^1.5.5",
@@ -36,13 +36,13 @@
     "@types/js-yaml": "^4.0.9",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8",
     "electron-vite": "^6.0.0",
     "js-yaml": "^4.3.3",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.4"
+    "vite": "^8.4.5"
   },
   "description": "Turns your clicks into step-by-step guides with annotated screenshots",
   "author": {

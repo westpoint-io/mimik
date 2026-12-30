@@ -22,7 +22,7 @@
     "@mimik/core": "workspace:*",
     "@mimik/ui": "workspace:*",
     "@webext-core/messaging": "^2.3.0",
-    "lucide-react": "^1.93.0",
+    "lucide-react": "^1.96.0",
     "p-queue": "^9.3.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -37,7 +37,7 @@
     "@wxt-dev/module-react": "^1.2.2",
     "size-limit": "^14.3.0",
     "typescript": "^5.9.3",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "web-ext": "^10.10.0",
     "wxt": "^0.21.5"
   },
