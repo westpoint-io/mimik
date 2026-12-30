@@ -36,7 +36,7 @@ function bail(error: unknown): never {
 setTimeout(() => bail(new Error('check did not finish within 120s')), 120_000).unref();
 
 protocol.registerSchemesAsPrivileged([
-  { scheme: SCREENSHOT_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } },
+  { scheme: SCREENSHOT_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } },
 ]);
 
 app.disableHardwareAcceleration();

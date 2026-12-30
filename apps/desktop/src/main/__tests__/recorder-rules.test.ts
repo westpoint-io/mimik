@@ -3,9 +3,11 @@ import { describe, expect, it, vi } from 'vitest';
 
 const DISPLAY = { x: 0, y: 0, width: 1920, height: 1080 };
 
+const readText = vi.hoisted(() => vi.fn(async () => ''));
+
 vi.mock('electron', () => ({
   app: { getPath: () => '/tmp' },
-  clipboard: { readText: () => '' },
+  clipboard: { readText },
   net: {},
   protocol: {},
   screen: {
@@ -193,6 +195,125 @@ describe('clicks', () => {
       width: 220,
       height: 200,
     });
+  });
+});
+
+describe('pasting', () => {
+  const PASTE = key(47, process.platform === 'darwin' ? { meta: true } : { ctrl: true });
+
+  function record() {
+    const requests: Record<string, unknown>[] = [];
+    let drained = () => {};
+    const done = new Promise<void>((resolve) => {
+      drained = resolve;
+    });
+    const recorder = new DesktopRecorder(
+      () => region,
+      (fn) => fn(),
+      async (request) => {
+        requests.push(request as unknown as Record<string, unknown>);
+      },
+      {
+        settings: () => ({ ...DEFAULT_CAPTURE_SETTINGS, recordKeys: true, recordTyping: true, screenshotDelayMs: 0 }),
+        grab: async () => async () => Promise.reject(new Error('no pixels')),
+        focused: async () => editor(null),
+        lookup: async () => null,
+        windowAt: async () => ({ ok: true, window: { title: null, app: { name: 'Editor' }, bounds: DISPLAY } }),
+        label: async () => 'V',
+        labelNow: () => 'V',
+        resolve: async () => '!',
+        reset: async () => {},
+        drained,
+      },
+    );
+    return { recorder, requests, done };
+  }
+
+  const LETTER = key(30);
+  const ENTER = key(28);
+  const CLICK = { kind: 'click', x: 300, y: 300, button: 1 } as Parameters<DesktopRecorder['onAction']>[0];
+
+  function pendingClipboard(): (text: string) => void {
+    let settle = (_text: string) => {};
+    readText.mockReturnValueOnce(
+      new Promise<string>((resolve) => {
+        settle = resolve;
+      }),
+    );
+    return (text) => settle(text);
+  }
+
+  const steps = (requests: Record<string, unknown>[]) =>
+    requests.map((request) => `${request.action}${request.inputValue ? `=${request.inputValue}` : ''}`);
+
+  it.each([
+    ['a click', (recorder: DesktopRecorder) => recorder.onAction(CLICK), ['input=hello', 'click']],
+    ['Enter', (recorder: DesktopRecorder) => recorder.onAction(ENTER), ['input=hello']],
+    ['a pause', (recorder: DesktopRecorder) => recorder.pause(), ['input=hello']],
+    ['a stop', (recorder: DesktopRecorder) => recorder.stop(), ['input=hello']],
+  ])('keeps pasted text in its own step when %s comes before the clipboard is read', async (_name, next, expected) => {
+    const settle = pendingClipboard();
+    const { recorder, requests, done } = record();
+
+    recorder.onAction(PASTE);
+    next(recorder);
+    settle('hello');
+    await done;
+
+    expect(steps(requests)).toEqual(expected);
+  });
+
+  it('does not carry pasted text into the typing that follows a pause', async () => {
+    const settle = pendingClipboard();
+    const { recorder, requests, done } = record();
+
+    recorder.onAction(PASTE);
+    recorder.pause();
+    recorder.onAction(LETTER);
+    recorder.pause();
+    settle('hello');
+    await done;
+
+    expect(steps(requests)).toEqual(['input=hello', 'input=!']);
+  });
+
+  it('keeps text pasted in the middle of typing in order', async () => {
+    const settle = pendingClipboard();
+    const { recorder, requests, done } = record();
+
+    recorder.onAction(LETTER);
+    recorder.onAction(PASTE);
+    recorder.onAction(LETTER);
+    recorder.pause();
+    settle('hello');
+    await done;
+
+    expect(steps(requests)).toEqual(['input=!hello!']);
+  });
+
+  it.each([
+    ['is empty', () => readText.mockResolvedValueOnce('')],
+    ['cannot be read', () => readText.mockRejectedValueOnce(new Error('denied'))],
+  ])('records the shortcut, not typing, when the clipboard %s', async (_name, arrange) => {
+    arrange();
+    const { recorder, requests, done } = record();
+
+    recorder.onAction(PASTE);
+    await done;
+
+    expect(steps(requests)).toEqual([expect.stringMatching(/^keydown:.*V$/)]);
+  });
+
+  it('records an empty paste before the click that follows it', async () => {
+    const settle = pendingClipboard();
+    const { recorder, requests, done } = record();
+
+    recorder.onAction(PASTE);
+    recorder.onAction(CLICK);
+    settle('');
+    await done;
+
+    expect(steps(requests)).toEqual([expect.stringMatching(/^keydown:.*V$/), 'click']);
   });
 });
 

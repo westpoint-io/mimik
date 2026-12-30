@@ -63,15 +63,16 @@ export class InputSession {
     this.snapshot = null;
     if (!this.active) return null;
     this.active = false;
+    const typed = this.appending.then(() => {
+      const text = this.buffer;
+      this.buffer = '';
+      return text;
+    });
+    this.appending = typed;
     return {
       field: snapshot ? snapshot.field : this.focused().catch(() => null),
       fresh: !snapshot || snapshot.keys === this.keys,
-      typed: async () => {
-        await this.appending;
-        const typed = this.buffer;
-        this.buffer = '';
-        return typed;
-      },
+      typed: () => typed,
     };
   }
 }

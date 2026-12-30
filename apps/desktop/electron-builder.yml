@@ -16,6 +16,7 @@ files:
   - "!out/THIRD_PARTY_NOTICES.txt"
   - package.json
   - "!packages/**"
+  - "!**/node_modules/@mimik/**"
   - from: staging/addon
     to: node_modules/@mimik/capture-native
     filter:
@@ -52,7 +53,7 @@ mac:
   entitlementsInherit: resources/entitlements.mac.plist
   extendInfo:
     NSMicrophoneUsageDescription: Mimik listens while you narrate a recording, when you turn narration on.
-    LSMinimumSystemVersion: "11.0"
+    LSMinimumSystemVersion: "13.0"
 win:
   target:
     - nsis

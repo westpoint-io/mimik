@@ -121,6 +121,7 @@ jobs:
           merged = dict(a)
           merged["files"] = a["files"] + b["files"]
           merged["releaseDate"] = max(a["releaseDate"], b["releaseDate"])
+          merged["minimumSystemVersion"] = "22.0.0"
 
           zips = [f["url"] for f in merged["files"] if f["url"].endswith(".zip")]
           if not any("arm64" in name for name in zips):
@@ -163,7 +164,7 @@ jobs:
             if [ "$MACOS" = success ]; then
               printf '\n\n### macOS\n\n'
               printf 'Pick the arm64 disk image on Apple silicon and the x64 one on an Intel Mac. '
-              printf 'macOS 11 Big Sur or later. The app is signed and notarised, so it opens without a security warning, '
+              printf 'macOS 13 Ventura or later. The app is signed and notarised, so it opens without a security warning, '
               printf 'and it asks for Accessibility and Screen Recording the first time you record.\n'
             fi
             printf '\n\n### Linux\n\n'

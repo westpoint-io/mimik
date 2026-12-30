@@ -29,7 +29,7 @@ function runRole(role: 'write' | 'read', guideId: string): Promise<CheckResult[]
       resolve(results);
     }
 
-    win.webContents.on('console-message', (_event, _level, message) => {
+    win.webContents.on('console-message', ({ message }) => {
       if (message.startsWith(TAG)) finish(JSON.parse(message.slice(TAG.length)));
     });
     win.webContents.on('did-fail-load', (_e, code, description) =>
