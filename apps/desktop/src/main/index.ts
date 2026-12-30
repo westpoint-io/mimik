@@ -132,7 +132,7 @@ function opensAtLogin(): boolean {
 }
 
 function setOpenAtLogin(enabled: boolean): void {
-  app.setLoginItemSettings({ openAtLogin: enabled, openAsHidden: enabled });
+  app.setLoginItemSettings({ openAtLogin: enabled });
   refreshTrayMenu();
 }
 
@@ -309,9 +309,7 @@ function createWindow(): void {
   });
 
   mainWindow.once('ready-to-show', () => {
-    closeSplash(() => {
-      if (!app.getLoginItemSettings().wasOpenedAsHidden) mainWindow?.show();
-    });
+    closeSplash(() => mainWindow?.show());
   });
 
   mainWindow.on('close', (event) => {
@@ -521,7 +519,7 @@ function quit(): void {
 }
 
 protocol.registerSchemesAsPrivileged([
-  { scheme: SCREENSHOT_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } },
+  { scheme: SCREENSHOT_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } },
   { scheme: APP_ICON_SCHEME, privileges: { standard: true, secure: true } },
 ]);
 
@@ -540,7 +538,7 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     mainI18n.setLocale(app.getLocale());
-    if (!app.getLoginItemSettings().wasOpenedAsHidden) openSplash();
+    openSplash();
     registerScreenshotProtocol();
     registerAppIconProtocol();
     registerAiFetch();

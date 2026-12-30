@@ -7,7 +7,6 @@ win:
     endpoint: https://eus.codesigning.azure.net/
     codeSigningAccountName: westpoint-signing
     certificateProfileName: mimik
-    TimestampRfc3161: http://timestamp.acs.microsoft.com
-    TimestampDigest: SHA256
-  signtoolOptions:
+    timestampRfc3161: http://timestamp.acs.microsoft.com
+    timestampDigest: SHA256
     publisherName: Westpoint Software Solutions Limited

@@ -259,6 +259,13 @@ function centreOf(element: ScreenElement | null): Point | null {
   return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
 }
 
+interface Paste {
+  action: KeyAction;
+  alone: boolean;
+  repeat: boolean;
+  empty: boolean;
+}
+
 export class DesktopRecorder {
   private hook = new InputHook();
   private queue: Promise<unknown> = Promise.resolve();
@@ -267,6 +274,7 @@ export class DesktopRecorder {
   private lastKey: { keycode: number; at: number } | null = null;
   private readonly input: InputSession;
   private passwordWatch: PasswordWatch | null = null;
+  private paste: Paste | null = null;
   private readonly grab: (point: Point) => Promise<Frame>;
   private readonly settings: () => CaptureSettings;
   private readonly ignores: (point: Point) => boolean;
@@ -450,10 +458,8 @@ export class DesktopRecorder {
 
     const primary = process.platform === 'darwin' ? action.meta : action.ctrl;
     if (primary && !action.alt && settings.recordTyping) {
-      const pasted = action.keycode === KEY.v ? clipboard.readText() : '';
-      if (pasted) {
-        this.input.append(() => pasted);
-        this.input.update(settings.typingDebounceMs);
+      if (action.keycode === KEY.v) {
+        this.onPaste(action, settings.typingDebounceMs);
         return;
       }
       if (action.keycode === KEY.a && this.input.active) {
@@ -490,16 +496,47 @@ export class DesktopRecorder {
     );
   }
 
+  private onPaste(action: KeyAction, debounceMs: number): void {
+    const at = Date.now();
+    const paste: Paste = {
+      action,
+      alone: !this.input.active || Boolean(this.paste?.alone),
+      repeat: isRepeatKey(this.lastKey, action.keycode, at),
+      empty: false,
+    };
+    this.paste = paste;
+    const reading = clipboard.readText().then(
+      (text) => text,
+      () => '',
+    );
+    this.input.append(async () => {
+      const text = await reading;
+      paste.empty = !text;
+      return text;
+    });
+    this.input.update(debounceMs);
+    void reading.then((text) => {
+      if (text) return;
+      this.lastKey = { keycode: action.keycode, at };
+      if (this.paste === paste) this.finalizeInput(true);
+    });
+  }
+
   private finalizeInput(readNow = false): void {
     this.closePassword();
     const closed = this.input.finalize(readNow);
+    const paste = this.paste;
+    this.paste = null;
     if (!closed) return;
     const frame = closed.field.then((found) => this.shoot(centreOf(found) ?? cursorPoint()));
     frame.catch(() => undefined);
     this.enqueue(async () => {
       const typed = await closed.typed();
       await this.reset();
-      await this.writeTyping(typed, { field: await closed.field, fresh: closed.fresh }, frame);
+      if (typed || !paste?.empty || !paste.alone) {
+        await this.writeTyping(typed, { field: await closed.field, fresh: closed.fresh }, frame);
+      }
+      if (paste?.empty && !paste.repeat && this.settings().recordKeys) await this.captureKey(paste.action);
     });
   }
 
